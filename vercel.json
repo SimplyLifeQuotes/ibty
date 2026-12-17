@@ -1,0 +1,5 @@
+{ "crons": [
+  { "path": "/api/cron?slot=am", "schedule": "10 13 * * *" },
+  { "path": "/api/cron?slot=noon", "schedule": "30 18 * * *" },
+  { "path": "/api/cron?slot=pm", "schedule": "30 0 * * *" }
+] }
