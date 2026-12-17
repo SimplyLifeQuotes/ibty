@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>I'm Better Than You</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%232D5BFF%27/%3E%3Cpath d=%27M10.5 8.5L21 16 10.5 23.5%27 fill=%27none%27 stroke=%27white%27 stroke-width=%274.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2725%27 cy=%2724.5%27 r=%273%27 fill=%27%23FFC21A%27/%3E%3C/svg%3E">
 <meta name="claude:search" content="A two-player self-improvement and looksmaxing tracker. Each player checks off a daily routine, logs water, workouts and sleep, earns XP and levels, and climbs Bronze to Platinum ranks on personal goals. A squad screen shows both players side by side with nudges, like a habit game with bold sports-drink colors.">
@@ -471,6 +471,41 @@ html[data-splash] main{max-width:none;padding:0;margin:0}
 nav i{position:relative}.ndot{position:absolute;top:2px;right:calc(50% - 16px);width:9px;height:9px;border-radius:99px;background:#FFC21A;border:2px solid var(--bg)}
 .gcal{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;margin-bottom:8px}
 .gcal span{background:var(--me);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:14px}
+
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+input,select,textarea{font-size:16px!important}
+.segx{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.segx::-webkit-scrollbar{display:none}.segx button{flex:none;white-space:nowrap}
+.pg{font-weight:600;color:var(--mut);font-size:12px;margin-left:6px}
+.wkchip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.2);border-radius:99px;padding:2px 10px}
+.wkchip svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.wxfx{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.55}
+.wxfx i{position:absolute;display:block}
+.fx-sun{right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.75) 0%,rgba(255,220,120,.25) 45%,transparent 70%);animation:fxpulse 6s ease-in-out infinite}
+.fx-sun.small{width:120px;height:120px}
+.fx-moon{right:24px;top:18px;width:38px;height:38px;border-radius:50%;box-shadow:-9px 6px 0 0 rgba(255,255,255,.7)}
+.fx-star{width:3px;height:3px;border-radius:50%;background:#fff;animation:fxtw 3s ease-in-out infinite}
+.fx-cloud{width:150px;height:46px;border-radius:40px;background:rgba(255,255,255,.35);filter:blur(2px);animation:fxdrift 28s linear infinite}
+.fx-cloud::before,.fx-cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.fx-cloud::before{width:70px;height:70px;left:22px;top:-32px}.fx-cloud::after{width:52px;height:52px;left:78px;top:-22px}
+.fx-cloud.c1{top:26px;left:-160px}.fx-cloud.c2{top:92px;left:-160px;animation-delay:-14s;transform:scale(.8)}
+.fx-drop{top:-20px;width:1.5px;height:16px;background:linear-gradient(transparent,rgba(255,255,255,.8));animation:fxrain 1s linear infinite}
+.fx-flake{top:-10px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.9);animation:fxsnow 5s linear infinite}
+.fx-flash{inset:0;background:#fff;opacity:0;animation:fxflash 7s infinite}
+@keyframes fxpulse{50%{transform:scale(1.08)}}
+@keyframes fxtw{50%{opacity:.2}}
+@keyframes fxdrift{to{transform:translateX(calc(100vw + 340px))}}
+@keyframes fxrain{to{transform:translateY(340px)}}
+@keyframes fxsnow{to{transform:translate(20px,340px)}}
+@keyframes fxflash{0%,93%,100%{opacity:0}94%{opacity:.35}96%{opacity:0}97%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.wxfx i{animation:none!important}}
+
+#msgban{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:60;transform:translateY(-140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#msgban.on{transform:none}
+.mb-open{width:100%;display:flex;align-items:center;gap:10px;border:0;border-radius:20px;padding:10px 12px;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.25);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.mb-open .av{width:36px;height:36px;border-radius:99px;color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+.mb-t{flex:1;min-width:0;display:flex;flex-direction:column}.mb-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut);font-size:14px}
+.mb-r{background:var(--me);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:14px}
+@media (max-width:430px){header .who .wn{display:none}header .who{padding:3px!important;gap:0!important}}
 </style>
 <script>
 {
@@ -937,7 +972,7 @@ function changeDay(fn,msg){const d=myDay(ui.pd==day()?day():ui.pd);fn(d);recordH
 function changeMe(fn,msg,undo){const before=JSON.stringify(P_(L.me));fn(P_(L.me));touch("squad/"+L.me);render();if(msg)toast(msg,undo?()=>{L.people[L.me]=JSON.parse(before);touch("squad/"+L.me);render()}:null)}
 
 /* ========== Icons ========== */
-const I={chat:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 13v4M10 15h4"/>',journal:'<path d="M20.5 3.5C13 4.5 7.5 10 5.5 20.5"/><path d="M20.5 3.5c-.5 7-5 11.5-12.5 12.5"/><path d="M9.5 11.5l4-1.5"/><path d="M3.5 21.5l2-1"/>',today:'<path d="M2.5 18.5h19"/><path d="M6.5 18.5a5.5 5.5 0 0 1 11 0"/><path d="M12 4.5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6"/><path d="M9 22h6"/>',
+const I={alarm:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M4 5.5l3-2.5M20 5.5l-3-2.5"/>',chat:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 13v4M10 15h4"/>',journal:'<path d="M20.5 3.5C13 4.5 7.5 10 5.5 20.5"/><path d="M20.5 3.5c-.5 7-5 11.5-12.5 12.5"/><path d="M9.5 11.5l4-1.5"/><path d="M3.5 21.5l2-1"/>',today:'<path d="M2.5 18.5h19"/><path d="M6.5 18.5a5.5 5.5 0 0 1 11 0"/><path d="M12 4.5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6"/><path d="M9 22h6"/>',
  squad:'<path d="M4 3.5l10.5 10.5M20 3.5L9.5 14"/><path d="M4 3.5h3.5M4 3.5V7M20 3.5h-3.5M20 3.5V7"/><path d="M7 13.5l3.5 3.5M17 13.5l-3.5 3.5"/><path d="M5.5 18.5l2.5-2.5M18.5 18.5L16 16"/><circle cx="4.5" cy="19.5" r="1.5"/><circle cx="19.5" cy="19.5" r="1.5"/>',
  goals:'<path d="M2.5 20.5l6.5-10 3.5 5 2.5-3.5 6.5 8.5z"/><path d="M12.5 15.5V3.5l5 2-5 2"/>',
  glow:'<circle cx="12" cy="9" r="6.5"/><path d="M12 15.5v6M9 21.5h6"/><path d="M9 7.5a3.5 3.5 0 0 1 3-2.5"/>',
@@ -1065,12 +1100,21 @@ function whiteboard(p){const ym=day().slice(0,7),A=P_(p).monthly[ym]||[];
 const MOODS=[["happy","😄","Happy"],["energized","⚡","Energized"],["calm","😌","Calm"],["anxious","😟","Anxious"],["lonely","🫥","Lonely"],["down","😔","Down"]];
 function weekCheats(p){const c={drink:0,meal:0,dessert:0},m=monday(day());for(let i=0;i<7;i++){const x=getDay(p,addD(m,i));for(const k in c)c[k]+=(x.cheats||{})[k]||0;if(x.cheat&&!(x.cheats||{}).meal)c.meal++}return c}
 function ironFor(to){const k=monday(day())+"_"+to;return (L.iron||{})[k]}
+function wxFx(w,sun){if(!w)return "";const c=w.code,now=new Date(),h=now.getHours()+now.getMinutes()/60,night=sun&&(h<sun.rise||h>sun.set);
+ const k=c>=95?"storm":(c>=51&&c<=67)||(c>=80&&c<=82)?"rain":(c>=71&&c<=77)||c==85||c==86?"snow":c==45||c==48||c==3?"cloud":c==2?"part":night?"night":"sun";
+ let inner="";if(k=="sun")inner='<i class="fx-sun"></i>';
+ else if(k=="night")inner='<i class="fx-moon"></i>'+Array.from({length:9},(_,i)=>`<i class="fx-star" style="left:${8+i*11}%;top:${12+(i*37)%55}%;animation-delay:${i*.4}s"></i>`).join("");
+ else if(k=="part")inner='<i class="fx-sun small"></i><i class="fx-cloud c1"></i>';
+ else if(k=="cloud")inner='<i class="fx-cloud c1"></i><i class="fx-cloud c2"></i>';
+ else{const n=k=="snow"?22:28;inner=(k!="snow"?'<i class="fx-cloud c1"></i>':"")+Array.from({length:n},(_,i)=>`<i class="fx-${k=="snow"?"flake":"drop"}" style="left:${(i*37)%100}%;animation-delay:${((i*0.37)%1.6).toFixed(2)}s;animation-duration:${k=="snow"?(4+(i%5)*.6):(0.9+(i%4)*.15)}s"></i>`).join("")+(k=="storm"?'<i class="fx-flash"></i>':"")}
+ return `<div class="wxfx ${k}" aria-hidden="true">${inner}</div>`}
 PG.today=()=>{const me=P_(L.me),td=day(),d=ui.pd,x=getDay(L.me,d),xp=totalXP(L.me),lv=lvlFrom(xp),fl=lvlFloor(lv),nx=lvlFloor(lv+1),sc=dayScore(L.me,d),sun=sunTimes(td),stk=streak(L.me),rk=rankInfo(L.me),ts=tscore(L.me,d);
  const wGoal=me.water||128,wp=Math.min(100,Math.round(x.water/wGoal*100)),steps=visibleSteps(L.me,d,x),wk=workoutToday(L.me,d),vs=verseOf(td),wx=Weather.now(),o=other();
  const nudges=(L.nudges||[]).filter(n=>!n.seen),btl=me.bottle||(L.me=="silas"?64:43),tmr=getDay(L.me,addD(td,1)),wc=weekCheats(L.me),ir=ironFor(L.me),yd=addD(td,-1),fz=freezes(L.me),bl=bedLine();
- return `<section class="hero"><div class="htop"><div><p class="big dw">${fd(td,{weekday:"long"})}</p><p class="dd">${fd(td,{month:"long",day:"numeric"})}</p></div><div class="clk"><b id="clock">${clock()}</b><span>${wx?Math.round(wx.t)+"° · "+WMO(wx.code):"Franklin"}</span></div></div>
+ const tw=getDay(L.me,addD(td,1)).wake,wake=x.wake&&nowMin()<tm(x.wake)+10?`Up at <b>${t12(x.wake)}</b> today`:tw?`Up at <b>${t12(tw)}</b> tomorrow`:"";
+ return `<section class="hero">${wxFx(wx,sun)}<div class="htop"><div><p class="big dw">${fd(td,{weekday:"long"})}</p><p class="dd">${fd(td,{month:"long",day:"numeric"})}</p></div><div class="clk"><b id="clock">${clock()}</b><span>${wx?Math.round(wx.t)+"° · "+WMO(wx.code):"Franklin"}</span></div></div>
  <div class="hstats">${ring(sc.pct)}<div class="lvl"><div class="l1">${rankBadge(rk.i)} <span>Lv ${lv}</span> ${stk?`<span class="streak">${svgI(I.flame)}${stk}</span>`:""}<span class="tchip">T ${ts}</span></div><div class="xpbar"><i style="width:${Math.round((xp-fl)/(nx-fl)*100)}%"></i></div><small>${rk.week}/4 consistent days this week</small></div></div>
- <div class="sunrow"><span>Sunrise <b>${tfmt(sun.rise)}</b></span><span>Sunset <b>${tfmt(sun.set)}</b></span>${bl?`<span id="bedcd">${bl}</span>`:""}</div></section>
+ <div class="sunrow">${wake?`<span class="wkchip">${svgI(I.alarm||I.flame)}${wake}</span>`:""}<span>Sunrise <b>${tfmt(sun.rise)}</b></span><span>Sunset <b>${tfmt(sun.set)}</b></span>${bl?`<span id="bedcd">${bl}</span>`:""}</div></section>
  <div class="verse"><p>${esc(vs[1])} <span class="vr">${esc(vs[0])}</span></p></div>
  ${overslept(o,td)?`<div class="alert"><p><b>${ME[o].name} overslept.</b> Wake him up.</p><button class="btn sm ink" data-a="nudge" data-v="${o}">Nudge</button></div>`:""}
  ${nudges.map(n=>`<div class="nudge"><p><b>${esc(ME[n.from]?.name||"")}:</b> ${esc(n.msg)}</p><button class="btn sm ink" data-a="seen" data-id="${esc(n.id)}">OK</button></div>`).join("")}
@@ -1316,7 +1360,7 @@ const Vault=(()=>{let key=null,items=[],kind="Face",picking=false,meta=null,stat
  function pinView(){const st=pinStage(),t={enter:"Enter passcode",new:"Create a 4-digit passcode",confirm:"Type it again"}[st];
   return `<div class="pinbox" id="pinbox"><svg class="pinlock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><p class="pint">${t}</p><div class="pindots" aria-live="polite" aria-label="${pin.length} of 4 digits">${[0,1,2,3].map(i=>`<i class="${i<pin.length?"on":""}"></i>`).join("")}</div><p class="pine" role="alert">${perr||(st=="new"?"Locks your progress photos on this phone. There's no reset, so pick one you'll remember.":"")}</p>
   <div class="pinpad">${["1","2","3","4","5","6","7","8","9","","0","x"].map(d=>d==""?"<span></span>":d=="x"?`<button class="pk pkx" data-a="pinx" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h10a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 18H9l-6-6z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>`:`<button class="pk" data-a="pin" data-v="${d}">${d}</button>`).join("")}</div></div>`}
- function paint(){const b=document.getElementById("pinbox");if(!b)return render();b.outerHTML=pinView()}
+ function paint(){const b=document.getElementById("pinbox");if(!b)return render();morph(b.parentNode,b.parentNode.innerHTML.replace(b.outerHTML,pinView()))}
  function shake(){requestAnimationFrame(()=>{const d=document.querySelector(".pindots");if(d){d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")}})}
  async function pinDone(){const st=pinStage(),p=pin;pin="";
   if(st=="new"){first=p;stage="confirm";perr="";return paint()}
@@ -1325,7 +1369,8 @@ const Vault=(()=>{let key=null,items=[],kind="Face",picking=false,meta=null,stat
   if(Date.now()<waitTill){perr="Wait a few seconds.";paint();return shake()}
   working=true;perr="Unlocking…";paint();try{const k=await derive(p,meta.salt);await openRec(meta.check,k);key=k;fails=0}catch(x){working=false;fails++;if(fails>=5){waitTill=Date.now()+30000;fails=0;perr="Too many tries. Wait 30 seconds."}else perr="Wrong passcode.";paint();return shake()}
   const raw=await idb("vault","readonly",s=>s.getAll());items=(await Promise.all(raw.map(async r=>({id:r.id,...await openRec(r)})))).sort((a,b)=>a.at-b.at);working=false;perr="";render()}
- function pinKey(d){if(working)return;if(d=="x"){pin=pin.slice(0,-1);return paint()}if(pin.length>=4)return;pin+=d;perr="";paint();if(pin.length==4)setTimeout(pinDone,120)}
+ function dots(){const b=document.getElementById("pinbox");if(!b)return paint();b.querySelectorAll(".pindots i").forEach((e,i)=>e.classList.toggle("on",i<pin.length));const e=b.querySelector(".pine");if(e&&perr!==null)e.textContent=perr||(pinStage()=="new"?"Locks your progress photos on this phone. There's no reset, so pick one you'll remember.":"")}
+ function pinKey(d){if(working)return;if(d=="x"){pin=pin.slice(0,-1);return dots()}if(pin.length>=4)return;pin+=d;perr="";dots();if(pin.length==4)setTimeout(pinDone,120)}
  document.addEventListener("keydown",e=>{if(!document.getElementById("pinbox")||$("#sheet").classList.contains("open"))return;if(/^\d$/.test(e.key)){e.preventDefault();pinKey(e.key)}else if(e.key=="Backspace"){e.preventDefault();pinKey("x")}});
  function lock(){key=null;items=[];pin="";perr=""}
  document.addEventListener("submit",async e=>{if(e.target.id!="vform")return;e.preventDefault();const p=$("#vp1").value,err=t=>$("#verr").textContent=t;
@@ -1372,10 +1417,15 @@ function patchNode(a,b){if(a.nodeType===3||a.nodeType===8){if(a.nodeValue!==b.no
  if(tag==="IMG")return;
  patchKids(a,b)}
 let lastRendered="";
+/* No zooming: block double-tap and pinch zoom everywhere */
+(()=>{let last=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-last<350&&!e.target.closest("input,textarea,select,[contenteditable]")){e.preventDefault()}last=n},{passive:false});
+ for(const ev of ["gesturestart","gesturechange","gestureend"])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+ document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
+ document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();
 function render(){if(!L.me){chooser();return}delete document.documentElement.dataset.splash;const h=document.documentElement,tab=PARENT[page]||page;if(day()!=lastDay){if(ui.pd==lastDay||ui.pd<day())ui.pd=day();ui.open={};setTimeout(()=>{subAll();Weather.get?.()},0)}lastDay=day();
  h.dataset.who=page=="squad"?L.me:who();$("meta[name=theme-color]").content=ME[h.dataset.who].col;
  {const m=$("#main"),html=PG[page]();if(lastRendered===page&&m.firstChild)morph(m,html);else m.innerHTML=html;lastRendered=page}
- morph($("#top"),(PARENT[page]?`<button class="back" data-go="${PARENT[page]}">${svgI(I.back)}${TITLES2[PARENT[page]]||"Back"}</button>`:`<span class="mark"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--me)"/><path d="M10.5 8.5L21 16 10.5 23.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="24.5" r="3" fill="#FFC21A"/></svg><b>I'm better than you<i>.</i></b></span>`)+`${page=="today"&&!ro()?`<button class="hbtn" data-a="gcal" aria-label="Add today's tasks to Google Calendar">${svgI(I.cal)}</button>`:""}<button class="who" data-a="profile" aria-label="Profile and settings"><span class="av ${ME[L.me].cls}">${ME[L.me].name[0]}</span>${ME[L.me].name}</button>`);
+ morph($("#top"),(PARENT[page]?`<button class="back" data-go="${PARENT[page]}">${svgI(I.back)}${TITLES2[PARENT[page]]||"Back"}</button>`:`<span class="mark"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--me)"/><path d="M10.5 8.5L21 16 10.5 23.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="24.5" r="3" fill="#FFC21A"/></svg><b>I'm better than you<i>.</i></b></span>`)+`${page=="today"&&!ro()?`<button class="hbtn" data-a="gcal" aria-label="Add today's tasks to Google Calendar">${svgI(I.cal)}</button>`:""}<button class="who" data-a="profile" aria-label="Profile and settings"><span class="av ${ME[L.me].cls}">${ME[L.me].name[0]}</span><span class="wn">${ME[L.me].name}</span></button>`);
  morph($("#nav"),TABS.map(t=>`<button data-go="${t[0]}" class="${t[0]==tab?"on":""}" ${t[0]==tab?'aria-current="page"':""}><i>${svgI(I[t[0]])}${t[0]=="squad"&&unread()?'<em class="ndot"></em>':""}</i><span>${t[1]}</span></button>`).join(""))}
 function chooser(){document.documentElement.dataset.splash="1";$("#top").innerHTML="";$("#nav").innerHTML="";lastRendered="";
  $("#main").innerHTML=`<section class="splash"><div class="sp-top"><svg class="sp-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#141416"/><path class="sp-chev" d="M10.5 8.5L21 16 10.5 23.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><circle class="sp-dot" cx="25" cy="24.5" r="3" fill="#FFC21A"/></svg>
@@ -1634,12 +1684,94 @@ const VERSES=[
 
 /* ========== Food ========== */
 const FOOD_RULES=["Protein every meal.","Carbs high, fat low.","Fruit and vegetables every day.","Whole foods, little processed stuff.","No starving, no calorie counting.","Chew each bite 20–30 times.","Each week: 2 cheat meals, 2 cheat drinks, 2 cheat desserts."];
-const STORES={
- silas:[["Aldi","Basics",["Eggs, 2–3 dozen","Greek yogurt","Chicken breasts or thighs","93% lean ground beef","Bananas, berries, apples","Bagged salad, frozen broccoli","Oats","Rice, potatoes"]],["Trader Joe's","Ready protein",["Grilled chicken strips","Frozen rice packs","Frozen berries for shakes","Salmon","Sardines"]],["Kroger","Meat counter",["Sirloin or flank steak","Turkey breast","Fresh salsa","Tortillas","Beef jerky, low sugar"]],["Walmart","Bulk",["Grass-fed whey","Creatine","Rice cakes","Natural peanut butter","Unflavored electrolytes"]]],
- preston:[["Aldi","Basics",["Eggs, 2–3 dozen","Chicken breasts or thighs","93% lean ground beef","Bananas, berries, apples","Bagged salad, frozen broccoli","Oats or bagels","Rice, potatoes"]],["Trader Joe's","Ready protein",["Grilled chicken strips","Frozen rice packs","Frozen berries for shakes","Salmon","Teriyaki chicken (frozen)"]],["Kroger","Meat counter",["Sirloin or flank steak","Fresh salsa","Tortillas","Beef jerky, low sugar","Honey"]],["Walmart","Bulk",["Whey protein","Creatine","Rice cakes","Peanut butter","Unflavored electrolytes"]]]};
-const MEALS={
- silas:[["Breakfast","4 eggs, oats with berries, whey shake"],["Yogurt bowl","Greek yogurt, berries, granola, honey"],["Chicken rice bowl","Chicken, rice, salsa, avocado"],["Steak plate","Sirloin, potatoes, broccoli"],["Burrito bowl","93% beef, rice, beans, peppers"],["Salmon plate","Salmon, rice, green beans"],["Pre-gym","Banana, rice cakes, yogurt"]],
- preston:[["Breakfast","4 eggs, toast or a bagel, fruit, shake"],["Chicken rice bowl","Chicken, rice, salsa"],["Steak plate","Sirloin, potatoes, broccoli"],["Burrito bowl","93% beef, rice, peppers, warm tortillas"],["Teriyaki bowl","Teriyaki chicken, rice, vegetables"],["Salmon plate","Salmon, rice, green beans"],["Snack","Jerky, fruit, peanut-butter rice cakes"]]};
+/* ========== Groceries: one complete list per store, in walking order ========== */
+/* item: [name, who ("b" both, "s" Silas, "p" Preston), {store: where/brand note}] */
+const GROC_STORES=["Aldi","Trader Joe's","Kroger","Walmart"];
+const GROC_LAYOUT={
+ "Aldi":"Small store, one loop. Produce on the left as you walk in, bread and cereal in the middle aisles, meat and dairy coolers along the back wall, frozen in the last aisles. Bring a quarter for the cart and your own bags.",
+ "Trader Joe's":"Produce up front, bread and snacks in the middle, meat, fish and dairy on the back wall, frozen down the long freezer aisle. No whey protein here, so bring yours from home.",
+ "Kroger":"Produce first, bakery next to it, meat counter and packaged meat on the back wall, dairy and eggs in the back corner, frozen in the middle aisles, protein powder in the health and nutrition aisle near the pharmacy. Simple Truth is the clean store brand.",
+ "Walmart":"Grocery side of the Supercenter. Produce up front, meat and dairy along the back, frozen in the middle, protein powder in the health and nutrition aisle by the pharmacy. Great Value is the store brand."};
+const GROC=[
+ ["Produce",[
+  ["Bananas, 2 bunches","b",{"Aldi":"Front left, by the door.","Trader Joe's":"Sold per banana. Grab 12.","Kroger":"Front of produce.","Walmart":"Front of produce."}],
+  ["Berries: blueberries and strawberries","b",{"Aldi":"Produce wall, cheapest berries around.","Trader Joe's":"Produce, top shelf.","Kroger":"Produce, berry case.","Walmart":"Produce, berry case."}],
+  ["Apples, a bag","b",{"Aldi":"Produce, bagged apples.","Trader Joe's":"Bagged Honeycrisp or Gala.","Kroger":"Produce, bagged apples.","Walmart":"Produce, bagged apples."}],
+  ["Potatoes, 5 lb bag","b",{"Aldi":"Produce, bottom shelf.","Trader Joe's":"Small bag of baby potatoes.","Kroger":"Produce, potato bins.","Walmart":"Produce, potato bins."}],
+  ["Sweet potatoes, 4","b",{}],
+  ["Spinach or a big bag of salad","b",{"Trader Joe's":"Bagged greens in the cold case."}],
+  ["Bell peppers and onions","b",{"Aldi":"Peppers come in a 3-pack.","Trader Joe's":"Peppers in a 3-pack, onions in a bag."}],
+  ["Broccoli and green beans","b",{"Trader Joe's":"Pre-cut broccoli florets in a bag."}],
+  ["Avocados, 3","s",{}],
+  ["Lemons and limes","b",{}],
+  ["Garlic and fresh cilantro","b",{}]]],
+ ["Bread and grains",[
+  ["Oats, large canister","b",{"Aldi":"Millville oats, cereal aisle.","Trader Joe's":"Rolled oats, cereal shelf.","Kroger":"Cereal aisle, Simple Truth oats.","Walmart":"Cereal aisle, Great Value oats."}],
+  ["Jasmine rice, 5 lb bag","b",{"Aldi":"Rice and pasta aisle.","Trader Joe's":"Frozen organic jasmine rice in the freezer aisle instead. 3 min in the microwave.","Kroger":"Rice aisle.","Walmart":"Rice aisle."}],
+  ["Bagels or whole wheat bread","b",{"Aldi":"Bread aisle, L'oven Fresh.","Trader Joe's":"Bread wall, Everything or plain bagels.","Kroger":"Bakery or bread aisle.","Walmart":"Bread aisle."}],
+  ["Flour or high-protein tortillas","b",{"Trader Joe's":"Bread wall, flour tortillas.","Kroger":"By the bread or in the deli cooler.","Walmart":"Bread aisle or the deli cooler."}],
+  ["Rice cakes","b",{"Aldi":"Snack aisle.","Trader Joe's":"Snack aisle.","Kroger":"Snack aisle, Quaker.","Walmart":"Snack aisle, Quaker."}],
+  ["Pasta, 2 boxes","b",{}]]],
+ ["Meat and fish",[
+  ["Chicken breasts, family pack (3–5 lb)","b",{"Aldi":"Back wall meat cooler, Kirkwood.","Trader Joe's":"Back wall, organic chicken breasts.","Kroger":"Back wall, family packs are cheapest per pound.","Walmart":"Back wall, family packs."}],
+  ["93% lean ground beef, 2 lb","b",{"Aldi":"Back wall, ground beef section.","Trader Joe's":"Back wall, grass-fed 93/7.","Kroger":"Back wall, Simple Truth 93/7.","Walmart":"Back wall, 93/7 chubs."}],
+  ["99% lean ground turkey","b",{}],
+  ["Sirloin or flank steak","b",{"Aldi":"Back wall, steak section.","Trader Joe's":"Back wall, small selection.","Kroger":"Meat counter. Ask them to slice it thin for stir-fry.","Walmart":"Back wall, steak section."}],
+  ["Salmon fillets","b",{"Aldi":"Frozen salmon portions are cheaper than fresh.","Trader Joe's":"Frozen wild salmon in the freezer aisle.","Kroger":"Seafood counter or frozen bags.","Walmart":"Frozen seafood bags."}],
+  ["Cooked grilled chicken strips","b",{"Aldi":"Deli cooler.","Trader Joe's":"Just Grilled Chicken Strips, cold case by the deli.","Kroger":"Deli cooler.","Walmart":"Deli cooler."}],
+  ["Turkey deli meat, low sodium","b",{}],
+  ["Beef jerky","b",{"Aldi":"Snack aisle.","Trader Joe's":"Snack aisle.","Kroger":"By the chips or checkout.","Walmart":"Snack aisle."}]]],
+ ["Eggs and dairy",[
+  ["Eggs, 3 dozen","b",{"Aldi":"Back right, cheapest eggs around.","Trader Joe's":"Dairy wall.","Kroger":"Back corner, dairy.","Walmart":"Dairy wall."}],
+  ["Liquid egg whites","b",{"Aldi":"Dairy, next to the eggs.","Trader Joe's":"Dairy wall, carton of egg whites.","Kroger":"Dairy, next to the eggs.","Walmart":"Dairy, next to the eggs."}],
+  ["Nonfat Greek yogurt, large tub","s",{"Aldi":"Dairy, Friendly Farms.","Trader Joe's":"Dairy wall, nonfat plain.","Kroger":"Dairy, Oikos or Fage 0%.","Walmart":"Dairy, Great Value or Oikos Pro."}],
+  ["Fat-free milk or Fairlife","b",{"Trader Joe's":"Regular milk only. Fairlife is at Kroger or Walmart."}]]],
+ ["Frozen",[
+  ["Frozen berries, big bag (for shakes)","b",{"Aldi":"Frozen fruit.","Trader Joe's":"Frozen aisle, mixed berries.","Kroger":"Frozen fruit.","Walmart":"Frozen fruit."}],
+  ["Frozen broccoli and stir-fry vegetables","b",{}],
+  ["Frozen rice packs","b",{"Trader Joe's":"Organic jasmine or fried rice."}],
+  ["Teriyaki chicken, frozen","p",{"Trader Joe's":"Chicken Teriyaki in the freezer aisle.","Aldi":"Frozen meals section when they have it.","Kroger":"Frozen meals, look for over 25 g protein.","Walmart":"Frozen meals, look for over 25 g protein."}]]],
+ ["Pantry",[
+  ["Black beans, 4 cans","b",{}],
+  ["Tuna, 4 cans (in water)","b",{}],
+  ["Salsa","b",{"Trader Joe's":"Chunky salsa from the cold case or the jar shelf."}],
+  ["Teriyaki and low-sugar BBQ sauce","b",{}],
+  ["Honey","b",{}],
+  ["Peanut butter, small jar","b",{}],
+  ["Olive oil spray","b",{}],
+  ["Seasonings: garlic powder, paprika, cumin, everything bagel","b",{"Trader Joe's":"Everything But The Bagel seasoning."}]]],
+ ["Protein and snacks",[
+  ["Whey protein, 2 lb","b",{"Aldi":"Elevation whey when in stock, health aisle.","Trader Joe's":"Not sold here.","Kroger":"Health and nutrition aisle.","Walmart":"Health and nutrition aisle by the pharmacy."}],
+  ["Creatine monohydrate","b",{"Aldi":"Rarely carried, order online.","Trader Joe's":"Not sold here.","Kroger":"Health and nutrition aisle.","Walmart":"Health and nutrition aisle."}],
+  ["Protein bars","b",{"Aldi":"Elevation bars, snack aisle.","Trader Joe's":"Snack aisle.","Kroger":"Nutrition aisle.","Walmart":"Nutrition aisle."}],
+  ["Dark chocolate (dessert)","b",{}]]]];
+function grocList(store,p){const who=p=="silas"?"s":"p";return GROC.map(([sec,items])=>[sec,items.filter(it=>it[1]=="b"||it[1]==who).map(it=>[it[0],it[2][store]||""])]).filter(s=>s[1].length)}
+
+/* ========== Meals: tap to see how to make it. No air fryer. ========== */
+/* [name, when, protein g, who, ingredients[], steps[]] */
+const RECIPES=[
+ ["Big egg scramble + toast","Breakfast",40,"b",["4 eggs + ½ cup egg whites","Handful of spinach","2 slices whole wheat toast or a bagel","Fruit on the side"],["Heat a pan on medium with olive oil spray.","Wilt the spinach for 30 sec.","Pour in the eggs and whites. Stir slowly with a spatula until just set, about 2 min.","Salt, pepper, everything bagel seasoning. Toast on the side."]],
+ ["Protein oats","Breakfast",35,"b",["1 cup oats","1 scoop whey","1 banana","Handful of berries","1 tsp honey"],["Microwave oats with 1½ cups water for 2 min.","Let it cool 1 min, then stir in the whey (stirring it in hot makes it clump).","Top with sliced banana, berries and honey."]],
+ ["Breakfast burritos (make 6)","Breakfast",38,"b",["12 eggs + 1 cup egg whites","1 lb 93% beef or turkey","6 tortillas","Peppers and onions","Salsa"],["Brown the meat with garlic powder and paprika. Set aside.","Soften chopped peppers and onions in the same pan.","Scramble the eggs and whites, then mix everything together.","Spoon into tortillas, roll tight, wrap each in foil.","Fridge for 4 days or freezer for a month. Reheat 2 min in the microwave."]],
+ ["Greek yogurt bowl","Breakfast",35,"s",["1½ cups nonfat Greek yogurt","Berries","¼ cup granola or oats","Honey"],["Yogurt in a bowl, berries on top, granola and a drizzle of honey."]],
+ ["Bagel egg sandwich","Breakfast",32,"p",["Bagel","3 eggs","2 slices turkey","Hot sauce"],["Toast the bagel.","Fry the eggs in a little spray, flip once.","Warm the turkey in the same pan for 30 sec.","Stack it up with hot sauce."]],
+ ["Chicken rice bowl","Lunch",50,"b",["8 oz chicken breast","1½ cups cooked jasmine rice","Broccoli","Salsa or teriyaki"],["Pound the chicken to an even thickness so it cooks evenly.","Season with salt, garlic powder and paprika.","Medium-high pan, 5–6 min a side until 165°F inside.","Rest 5 min, slice, serve over rice with broccoli and sauce."]],
+ ["Teriyaki chicken stir-fry","Lunch",48,"b",["8 oz chicken breast, cubed","Frozen stir-fry vegetables","Teriyaki sauce","Rice"],["Hot pan, cook the chicken cubes 6–7 min until no pink.","Add frozen vegetables, cook 4 min.","Add ¼ cup teriyaki, toss 1 min.","Serve over rice."]],
+ ["Burrito bowl","Lunch",48,"b",["6 oz 93% ground beef","Rice","½ can black beans","Peppers and onions","Salsa, lime, cilantro"],["Brown the beef with cumin, garlic powder and salt. Drain any fat.","Warm the beans in the microwave.","Sauté peppers and onions 5 min.","Bowl: rice, beef, beans, veggies, salsa, lime, cilantro."]],
+ ["Turkey taco wraps","Lunch",42,"b",["8 oz 99% ground turkey","2 tortillas","Lettuce, salsa","Taco seasoning"],["Brown the turkey with taco seasoning and a splash of water, 8 min.","Warm the tortillas in a dry pan.","Fill with turkey, lettuce and salsa."]],
+ ["Tuna rice bowl","Lunch",40,"b",["2 cans tuna in water","Rice","Cucumber or bagged salad","Soy sauce, sriracha"],["Drain the tuna, mix with a splash of soy and sriracha.","Serve over rice with cucumber or salad."]],
+ ["Grilled chicken wrap","Lunch",40,"b",["Cooked grilled chicken strips","Tortilla","Spinach, peppers","Salsa"],["Warm the strips 1 min in the microwave.","Wrap with spinach, peppers and salsa. Done in 3 minutes."]],
+ ["Steak, potatoes, broccoli","Dinner",50,"b",["8 oz sirloin","Potatoes","Broccoli"],["Oven 425°F. Cube potatoes, spray, salt, roast 30 min, flip halfway.","Pat the steak dry, salt both sides.","Very hot pan, 3–4 min a side for medium. Rest 5 min.","Steam or microwave the broccoli. Slice the steak against the grain."]],
+ ["Sheet-pan salmon","Dinner",42,"b",["6–8 oz salmon","Green beans","Sweet potato","Lemon"],["Oven 400°F. Cube the sweet potato, roast 15 min.","Add the salmon and green beans to the same pan, lemon slices on the fish.","Roast 12–14 min more until the salmon flakes."]],
+ ["Beef and rice skillet","Dinner",46,"b",["1 lb 93% beef (makes 2–3 servings)","2 cups cooked rice","Peppers, onions","Salsa"],["Brown the beef, drain.","Add peppers and onions, cook 5 min.","Stir in rice and ½ cup salsa, heat through. Leftovers keep 4 days."]],
+ ["Chicken pasta","Dinner",50,"b",["8 oz chicken breast","2 oz dry pasta","Marinara (low sugar)","Spinach"],["Boil the pasta per the box.","Cook cubed chicken 6–7 min.","Add marinara and spinach to the chicken, simmer 3 min.","Toss with the pasta."]],
+ ["Stuffed sweet potato","Dinner",40,"b",["1 large sweet potato","6 oz ground turkey or beef","Black beans","Salsa"],["Poke the sweet potato, microwave 8–10 min until soft.","Brown the meat with taco seasoning.","Split the potato, stuff with meat, beans and salsa."]],
+ ["Meal-prep chicken (5 days)","Meal prep",45,"b",["3 lb chicken breast","Seasoning","Rice for the week"],["Oven 425°F. Pound the chicken even.","Season, lay on a sheet pan, bake 18–22 min until 165°F.","Rest 10 min, slice, split into 5 containers with rice and a vegetable."]],
+ ["Chili (big pot)","Meal prep",40,"b",["2 lb 93% beef","2 cans black beans","Can of diced tomatoes","Onion, chili powder, cumin"],["Brown the beef with the onion, drain.","Add beans, tomatoes, 2 tbsp chili powder, 1 tbsp cumin and a cup of water.","Simmer 30 min. Freezes well."]],
+ ["Pre-gym snack","Snack",20,"b",["Banana","2 rice cakes","1 tbsp honey or jelly","Whey shake (optional)"],["Eat 45–60 min before you lift. Fast carbs, almost no fat, so you don't feel heavy or lightheaded."]],
+ ["Shake","Snack",40,"b",["1 scoop whey","1 cup fat-free milk or Fairlife","Frozen berries","Banana","½ cup oats"],["Blend everything 30 sec. Add ice if you want it thicker."]],
+ ["Jerky + fruit","Snack",15,"b",["Beef jerky","Apple or banana"],["Grab and go between meals."]]];
+
 const MAP=q=>"https://maps.apple.com/?q="+encodeURIComponent(q);
 const CAM={
  preston:{cam:"Sony FX30 + 16–35mm",set:["S-Log3, Cine EI or Flexible ISO at base 800 (2500 at night)","Expose 1.5 stops over. Zebras help.","4K 24p at 1/50. 120p at 1/250 for slow-mo.","ND filter outside so you can keep 1/50."],edit:["Final Cut Pro: select clips → Info → Camera LUT → Sony S-Log3/S-Gamut3.Cine.","Then exposure, white balance, a touch of saturation.","Light film grain, cut on the beat."]},
@@ -1664,10 +1796,13 @@ const CONTENT={
   ["Building the team","Talking head about one lesson from the week.","B-roll of calls and notes. No income claims."]]}};
 const SHOOT=["Face + physique, same spot, same light","Outfit of the month","Morning routine B-roll","A gym clip","Golden-hour portrait","Talking-to-camera clip"];
 const EATOUT={
- "Spring Hill":[["Saladworks","5199 Port Royal Rd","Any salad or wrap with double grilled chicken. Protein bites for later."],["Chipotle","Spring Hill","Double chicken or steak bowl, fajita veggies, salsa, light rice."],["T-op Poke Bowl","Spring Hill","Salmon and tuna, half rice half greens."],["Chick-fil-A","Spring Hill","12-count grilled nuggets plus a side salad or fruit cup."],["Chicken Salad Chick","Spring Hill","A scoop of chicken salad over greens instead of bread."],["Pita Way","Spring Hill","Chicken shawarma plate, extra salad."],["Panera","2012 Crossings Blvd","Greek salad with double chicken."]],
- "Franklin and Cool Springs":[["Flower Child","1560 W McEwen Dr","Bowls with grilled chicken or steak. Easy to double the protein."],["CoreLife Eatery","401 Cool Springs Blvd","Grain bowl or salad with double chicken or steak."],["Herban Market","3078 Maddux Way","Prepared foods, bowls and a market for groceries."],["E+ROSE Wellness Cafe","9200 Carothers Pkwy","Superfood bowls and smoothies. Add protein."],["Clean Juice","2000 Meridian Blvd","Protein smoothie or acai bowl with protein."],["First Watch","McEwen","Egg-heavy plates, skip the pancakes."],["Newk's Eatery","535 Cool Springs Blvd","Salad with grilled chicken."],["Truce","1809 Mallory Ln, Brentwood","Kind-of-healthy dinner spot with real plates."]],
- "Westhaven":[["Coal Town Public House","Westhaven Town Center","Grilled fish or steak with vegetables instead of fries."],["Downtown Franklin","3 miles down Hwy 96","Over 20 restaurants. Order a protein plus a vegetable anywhere."]],
- "Nashville":[["True Food Kitchen","Green Hills","Bowls and grilled proteins. Built around healthy eating."],["Burger Up","12 South","Chopped kale salad topped with a burger patty."],["Cafe Roze","East Nashville","The egg bowl for protein."],["Calypso Cafe","Berry Hill","Rotisserie chicken plates."],["AVO","Nashville","Plant-forward salads. Add protein where you can."],["The Pharmacy","East Nashville","Cheat meal: the 100 G burger."]]};
+ "Legacy":[["Truce","1809 Mallory Ln, Brentwood","Grain power bowls, salmon or grass-fed steak. Closest real-food dinner to Legacy."],["First Watch","Carothers Pkwy, Franklin","Egg-heavy plates, skip the pancakes."],["E+ROSE Wellness Cafe","9200 Carothers Pkwy","Bowls and smoothies. Add protein."],["CoreLife Eatery","401 Cool Springs Blvd","Grain bowl or salad with double chicken or steak."],["Clean Juice","2000 Meridian Blvd","Protein smoothie or acai bowl with protein."],["Chipotle","Cool Springs, Franklin","Double chicken bowl, fajita veggies, salsa."],["Connors Steak & Seafood","Cool Springs, Franklin","Cheat-night steak or fish."]],
+ "Cool Springs":[["Flower Child","1560 W McEwen Dr","Bowls with grilled chicken or steak. Easy to double the protein."],["Herban Market","3078 Maddux Way","Prepared foods, bowls and a market for groceries."],["Newk's Eatery","535 Cool Springs Blvd","Salad with grilled chicken."],["P.F. Chang's","Cool Springs Galleria, Franklin","Ginger chicken with broccoli, steamed rice."]],
+ "Downtown Franklin":[["Taziki's Mediterranean Cafe","428 Main St, Franklin","Grilled chicken plate or salad with a healthy side."],["Perenn","Main St, Franklin","Riverside bakery-bistro. Egg plates in the morning."],["Radish Kitchen","Franklin","Build a salad or bowl with double protein."],["Gray's on Main","332 Main St, Franklin","Order a grilled protein with vegetables."],["Merridee's Breadbasket","110 4th Ave S, Franklin","Egg breakfast. Bread is the cheat."],["Cork & Cow","403 Main St, Franklin","Cheat-night steak."]],
+ "Brentwood":[["Chopt","211 Franklin Rd, Brentwood","Salad or bowl with double chicken or steak."],["E+ROSE Wellness Cafe","700 Old Hickory Blvd, Brentwood","Bowls, smoothies, cold-pressed juice."],["Firebirds Wood Fired Grill","Brentwood","Wood-fired steak or salmon with vegetables."],["Kebab Gyros","Brentwood","Chicken gyro salad with hummus."],["Del Frisco's Grille","Brentwood","Cheat-night steak."]],
+ "Spring Hill":[["Saladworks","5199 Port Royal Rd","Any salad or wrap with double grilled chicken."],["Chipotle","Spring Hill","Double chicken or steak bowl, fajita veggies, salsa, light rice."],["T-op Poke Bowl","Spring Hill","Salmon and tuna, half rice half greens."],["Chick-fil-A","Spring Hill","12-count grilled nuggets plus a side salad or fruit cup."],["Pita Way","Spring Hill","Chicken shawarma plate, extra salad."],["Panera","2012 Crossings Blvd","Greek salad with double chicken."]],
+ "Westhaven":[["Coal Town Public House","Westhaven Town Center","Grilled fish or steak with vegetables instead of fries."]],
+ "Nashville":[["True Food Kitchen","Green Hills","Bowls and grilled proteins. Built around healthy eating."],["Burger Up","12 South","Chopped kale salad topped with a burger patty."],["Calypso Cafe","Berry Hill","Rotisserie chicken plates."],["The Pharmacy","East Nashville","Cheat meal: the burger."]]};
 
 /* ========== Content ========== */
 const BIZ={
@@ -1684,10 +1819,14 @@ const moneyTarget=(p,ym)=>{if(p!="preston")return null;if(ym<"2027-01")return 10
 
 /* ========== Life tab ========== */
 PG.life=()=>{const v=ui.lv||"Food",p=who();let b="";
- if(v=="Food")b=`<div class="card"><ul class="rules">${FOOD_RULES.map(r=>`<li>${r}</li>`).join("")}</ul></div>
-  <h2>Groceries</h2>${STORES[p].map(([s,why,items])=>`<details class="fold" ${ui.open["st"+s]?"open":""} data-fold="st${s}"><summary><span style="flex:1">${s}</span><small>${why}</small></summary><div class="in">${items.map(it=>`<label class="step ${L.local.groc[s+it]?"done":""}"><input type="checkbox" class="ck" data-groc="${esc(s+it)}" ${L.local.groc[s+it]?"checked":""}><span class="t"><b>${esc(it)}</b></span></label>`).join("")}</div></details>`).join("")}<button class="mini" data-a="grocclear">Clear checks</button>
-  <h2>Meals</h2><div class="meals2">${MEALS[p].map(m=>`<div class="meal2"><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}</div>`;
- if(v=="Eat out"){const a=ui.area||"Spring Hill";b=`<div class="seg">${Object.keys(EATOUT).map(k=>`<button class="${k==a?"on":""}" data-a="area" data-v="${esc(k)}">${k.replace(" and Cool Springs","")}</button>`).join("")}</div>
+ if(v=="Food"){const st=GROC_STORES.includes(ui.gst)?ui.gst:"Aldi",G=grocList(st,p),R=RECIPES.filter(r=>r[3]=="b"||r[3]==(p=="silas"?"s":"p")),W=["Breakfast","Lunch","Dinner","Meal prep","Snack"];
+  b=`<div class="card"><ul class="rules">${FOOD_RULES.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+  <h2>Groceries</h2><div class="seg segx">${GROC_STORES.map(k=>`<button class="${k==st?"on":""}" data-a="gst" data-v="${esc(k)}">${k}</button>`).join("")}</div>
+  <p class="mut sm" style="margin:8px 2px 4px">${GROC_LAYOUT[st]} Everything below is at ${st}.</p>
+  ${G.map(([sec,items])=>`<p class="k" style="margin:14px 2px 4px">${sec}</p><div class="list">${items.map(([it,where])=>{const key=st+"|"+it;return `<label class="step ${L.local.groc[key]?"done":""}"><input type="checkbox" class="ck" data-groc="${esc(key)}" ${L.local.groc[key]?"checked":""}><span class="t"><b>${esc(it)}</b>${where?`<small>${esc(where)}</small>`:""}</span></label>`}).join("")}</div>`).join("")}<button class="mini" data-a="grocclear">Clear checks</button>
+  <h2>Meals</h2><p class="mut sm" style="margin:0 2px 8px">${R.length} meals. Tap one for how to make it. No air fryer needed.</p>
+  ${W.map(w=>{const L2=R.filter(r=>r[1]==w);return L2.length?`<p class="k" style="margin:14px 2px 4px">${w}</p>`+L2.map((r,i)=>fold("rc"+w+i,`${r[0]} <small class="pg">${r[2]} g protein</small>`,`<p class="k">You need</p><ul>${r[4].map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="k">How to make it</p><ol>${r[5].map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`)).join(""):""}).join("")}`}
+ if(v=="Eat out"){const a=EATOUT[ui.area]?ui.area:"Legacy";b=`<div class="seg segx">${Object.keys(EATOUT).map(k=>`<button class="${k==a?"on":""}" data-a="area" data-v="${esc(k)}">${k}</button>`).join("")}</div>
   ${EATOUT[a].map(r=>`<div class="eat"><div style="flex:1"><b>${esc(r[0])}</b><p>${esc(r[2])}</p></div><a class="btn sm ghost" href="${MAP(r[0]+" "+r[1]+(r[1].includes("TN")?"":", TN"))}" target="_blank" rel="noopener noreferrer">Maps</a></div>`).join("")}
   <p class="mut sm">Anywhere: double protein, sauce on the side, water to drink.</p>`}
  if(v=="Style"){if(closet===null)loadCloset();b=`${seg("sv",["Looks","Closet","Discover"],ui.sv)}${ui.sv=="Closet"?closetView():ui.sv=="Discover"?discView():looksView()}`}
@@ -1753,9 +1892,15 @@ async function ironDone(){const k=monday(day())+"_"+L.me,doc=L.iron[k];if(!doc)r
 /* Messages between the two of you */
 const msgsAll=()=>Object.values(L.msgs||{}).sort((a,b)=>a.at-b.at);
 const unread=()=>msgsAll().filter(m=>m.to==L.me&&m.at>(L.local.msgSeen||0)).length;
-function subMsgs(){if(!db||subs.msgs)return;try{subs.msgs=db.collection("msgs").onSnapshot(qs=>{L.msgs=L.msgs||{};let nw=false;for(const d of qs.docs){const r=d.data();if(r?.id&&!L.msgs[r.id]){L.msgs[r.id]=JSON.parse(JSON.stringify(r));nw=true}}if(nw){save();if(ui.chat)paintChat();else soft()}},()=>{})}catch(e){}}
+function subMsgs(){if(!db||subs.msgs)return;try{subs.msgs=db.collection("msgs").onSnapshot(qs=>{L.msgs=L.msgs||{};let nw=false,first=!subMsgs.ready;subMsgs.ready=1;const fresh=[];for(const d of qs.docs){const r=d.data();if(r?.id&&!L.msgs[r.id]){L.msgs[r.id]=JSON.parse(JSON.stringify(r));nw=true;if(r.to==L.me&&!first)fresh.push(r)}}if(nw){save();if(ui.chat)paintChat();else{soft();const m=fresh.pop();if(m)msgBanner(m)}}appBadge()},()=>{})}catch(e){}}
 function chatHTML(){const M=msgsAll().slice(-80);let last="";return M.map(m=>{const d=new Date(m.at).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}),hd=d!==last?`<p class="cday">${d}</p>`:"";last=d;return hd+`<div class="bub ${m.from==L.me?"me":"them"}" style="--c:${ME[m.from].col}"><span>${esc(m.text)}</span><small>${new Date(m.at).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</small></div>`}).join("")||`<p class="mut" style="text-align:center;margin:30px 0">Say something to ${ME[other()].name}.</p>`}
-function paintChat(){const el=$("#chatlist");if(!el)return;el.innerHTML=chatHTML();el.scrollTop=el.scrollHeight;L.local.msgSeen=Date.now();save()}
+function appBadge(){try{const n=unread();if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
+function msgBanner(m){let b=document.getElementById("msgban");if(!b){b=document.createElement("div");b.id="msgban";document.body.appendChild(b)}
+ b.innerHTML=`<button class="mb-open" data-a="chat"><span class="av" style="background:${ME[m.from].col}">${ME[m.from].name[0]}</span><span class="mb-t"><b>${esc(ME[m.from].name)}</b><span>${esc(m.text)}</span></span><span class="mb-r">Reply</span></button>`;
+ b.classList.remove("on");void b.offsetWidth;b.classList.add("on");clearTimeout(msgBanner.t);msgBanner.t=setTimeout(()=>b.classList.remove("on"),6000);
+ try{navigator.vibrate?.(60)}catch(e){}
+ try{if(document.hidden&&"Notification" in window&&Notification.permission=="granted")navigator.serviceWorker?.ready.then(r=>r.showNotification(ME[m.from].name,{body:m.text,tag:"ibty-msg",icon:"icon-192.png"}))}catch(e){}}
+function paintChat(){const el=$("#chatlist");if(!el)return;el.innerHTML=chatHTML();el.scrollTop=el.scrollHeight;L.local.msgSeen=Date.now();save();appBadge();try{if(HOSTED&&"Notification" in window&&Notification.permission=="default")Notification.requestPermission()}catch(e){}}
 function openChat(){ui.chat=1;sheet(ME[other()].name,`<div id="chatlist" class="chatlist"></div><form id="chatform" class="chatform"><input name="m" autocomplete="off" placeholder="Message ${ME[other()].name}" aria-label="Message" maxlength="500"><button class="btn go" aria-label="Send">Send</button></form>`);paintChat();setTimeout(()=>$("#chatform input")?.focus(),250)}
 async function sendMsg(text){const at=Date.now(),id=at+"_"+L.me,m={id,from:L.me,to:other(),text,at};L.msgs=L.msgs||{};L.msgs[id]=m;save();paintChat();if(db){try{await db.doc("msgs/"+id).set(m)}catch(e){toast("Couldn't send. Check your connection.")}}}
 /* Google Calendar: add today's own tasks */
@@ -1778,7 +1923,8 @@ const RK_SHEET=()=>sheet("The 12 ranks",`<p class="mut">Move up one rank on the 
 Object.assign(A,{
  ranks:RK_SHEET,report:reportSheet,
  pin(D){Vault.pinKey(D.v)},pinx(){Vault.pinKey("x")},
- chat(){openChat()},gcal(){gcalSheet()},
+ chat(){document.getElementById("msgban")?.classList.remove("on");openChat()},gcal(){gcalSheet()},
+ gst(D){ui.gst=D.v;render()},
  jphoto(){ui.jv="Photos";go("journal")},
  verse(){document.querySelector(".verse")?.classList.toggle("open")},
  minday(){changeDay(x=>{x.min=x.min?0:1})},
