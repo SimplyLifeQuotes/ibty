@@ -32,11 +32,11 @@ async function pushDoc(col, id) {
 }
 
 async function handler(req, res) {
-  L.cors(res);
+  L.cors(res, req);
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const b = L.body(req);
-  if (!L.codeOK(b.code)) return res.status(403).json({ error: "bad code" });
+  if (!(await L.memberOK(b))) return res.status(403).json({ error: "not in the squad" });
   try {
     if (TEXT[b.kind]) {
       if (!/^[\w.-]{1,80}$/.test(String(b.id || ""))) return res.status(400).json({ error: "bad id" });

@@ -86,13 +86,19 @@ async function runTick(nowDate = new Date()) {
   }
 
   // 1. Heartbeat last, so it also proves the whole run finished.
-  await d.doc("meta/heartbeat").set({ t: nowDate.getTime(), ct: now.stamp, sent: log.sent.length, safety: log.safety.length });
+  const hb = { t: nowDate.getTime(), ct: now.stamp, sent: log.sent.length, safety: log.safety.length };
+  if (log.sent.length || log.safety.length) hb.lastSent = nowDate.getTime();
+  await d.doc("meta/heartbeat").set(hb, { merge: true });
   return log;
 }
 
 async function handler(req, res) {
   if (!L.secretOK(req)) return res.status(401).json({ error: "unauthorized" });
-  try { return res.status(200).json(await runTick()); }
+  try {
+    if (!process.env.CRON_SECRET) { // no secret: allow one run per 50 s
+      const ok = await L.db().runTransaction(async t => { const r = L.db().doc("server/ticklock"), s = await t.get(r), now = Date.now(); if (s.exists && now - s.data().t < 50000) return false; t.set(r, { t: now }); return true; });
+      if (!ok) return res.status(200).json({ skipped: "ran recently" });
+    } return res.status(200).json(await runTick()); }
   catch (e) { return res.status(500).json({ error: String(e.message || e).slice(0, 300) }); }
 }
 module.exports = handler;

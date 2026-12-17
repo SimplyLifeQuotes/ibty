@@ -48,14 +48,28 @@ function stampAt(date, min) { let d = date; while (min >= 1440) { min -= 1440; d
 const NAME = { silas: "Silas", preston: "Preston" };
 const other = w => (w === "silas" ? "preston" : "silas");
 
-function cors(res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+const ORIGINS = ["https://simplylifequotes.github.io"];
+function cors(res, req) {
+  const o = req && req.headers && req.headers.origin;
+  res.setHeader("Access-Control-Allow-Origin", o && ORIGINS.includes(o) ? o : ORIGINS[0]);
+  res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
 }
 function body(req) { let b = req.body; if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = {}; } } return b || {}; }
+/* Who may call: a phone signed in to the squad (Firebase ID token whose uid is in members/),
+   or the squad code if SQUAD_CODE is set. Nothing secret has to be typed into Vercel for this. */
+let _verify = async t => (await admin.auth().verifyIdToken(t)).uid;
+function setVerifier(f) { _verify = f; }
 const codeOK = c => !!process.env.SQUAD_CODE && c === process.env.SQUAD_CODE;
-const secretOK = req => !!process.env.CRON_SECRET && (req.headers.authorization === "Bearer " + process.env.CRON_SECRET);
+async function memberOK(b) {
+  if (codeOK(b.code)) return true;
+  if (!b.token) return false;
+  try { const uid = await _verify(b.token); return (await db().doc("members/" + uid).get()).exists; } catch (e) { return false; }
+}
+/* The every-minute tick. With CRON_SECRET set it needs that header; without it, anyone may poke it,
+   but it only runs once per 50 seconds and only ever sends what the squad already scheduled. */
+const secretOK = req => !process.env.CRON_SECRET || (req.headers.authorization === "Bearer " + process.env.CRON_SECRET);
 
 /* Preferences: which alert types are off, quiet hours, present mode. */
 async function prefsOf(who) {
@@ -102,4 +116,4 @@ async function sendTo(who, payload, opts = {}) {
 }
 const delivered = r => r.held ? false : r.results.some(x => x.status >= 200 && x.status < 300);
 
-module.exports = { vapidKeys, db, setDb, setSender, ct, addDays, tmin, hm, t12, stampAt, NAME, other, cors, body, codeOK, secretOK, prefsOf, held, sendTo, delivered, INSTANT };
+module.exports = { memberOK, setVerifier, vapidKeys, db, setDb, setSender, ct, addDays, tmin, hm, t12, stampAt, NAME, other, cors, body, codeOK, secretOK, prefsOf, held, sendTo, delivered, INSTANT };

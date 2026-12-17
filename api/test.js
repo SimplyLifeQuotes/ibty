@@ -2,11 +2,11 @@
    Apple's (or Google's) status code for each saved phone. 201 means delivered to the push service. */
 const L = require("./_lib");
 module.exports = async (req, res) => {
-  L.cors(res);
+  L.cors(res, req);
   if (req.method === "OPTIONS") return res.status(204).end();
   const b = L.body(req);
   const viaSecret = L.secretOK(req);
-  if (!viaSecret && !L.codeOK(b.code)) return res.status(403).json({ error: "bad code" });
+  if (!viaSecret && !(await L.memberOK(b))) return res.status(403).json({ error: "not in the squad" });
   const whoList = b.who ? [b.who] : ["silas", "preston"];
   if (!whoList.every(w => L.NAME[w])) return res.status(400).json({ error: "bad who" });
   try {

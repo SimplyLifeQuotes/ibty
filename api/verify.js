@@ -2,10 +2,10 @@
    Body: { code, img: "data:image/jpeg;base64,...", dare: "Hold up 3 fingers" } → { ok, reason } */
 const L = require("./_lib");
 module.exports = async (req, res) => {
-  L.cors(res);
+  L.cors(res, req);
   if (req.method === "OPTIONS") return res.status(204).end();
   const b = L.body(req);
-  if (!L.codeOK(b.code)) return res.status(403).json({ error: "bad code" });
+  if (!(await L.memberOK(b))) return res.status(403).json({ error: "not in the squad" });
   const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.img || ""));
   if (!m || m[2].length > 1500000) return res.status(400).json({ error: "bad image" });
   const dare = String(b.dare || "").slice(0, 60);
