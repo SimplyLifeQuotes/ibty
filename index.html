@@ -134,6 +134,27 @@ html[data-splash] .sp-card,html[data-splash] .sp-pick,html[data-splash] .sp-pick
 .ldrow{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line)}.ldl{flex:1;display:flex;align-items:center;gap:10px}.ldrow input[type=time]{width:120px;min-height:38px}
 #main>h1,#main>div>h1{font-size:40px!important;margin:10px 0 2px!important;line-height:1}
 .cib .cib-o{white-space:nowrap}@media (max-width:380px){.cib-me{font-size:14px}.cib .cib-o{font-size:12px;padding:3px 8px}}
+
+/* sections: big title + dropdown arrow, smooth open/close, roomy rows */
+.gsec{margin:14px 0 0;background:var(--card);border-radius:22px;padding:4px 16px 6px}
+.gsh{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;border:0;background:none;color:var(--ink);padding:6px 0;text-align:left;cursor:pointer}
+.gst{flex:1;font:900 26px/1.05 Archivo,system-ui,sans-serif;font-stretch:72%;letter-spacing:-.01em}
+.gsc{font-weight:800;font-size:14px;color:var(--mut);white-space:nowrap}.gsec.full .gsc{color:var(--ok)}
+.gchev{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s cubic-bezier(.2,.8,.2,1);flex:none}
+.gsec.open .gchev{transform:rotate(180deg)}
+.gsbar{display:block;height:5px;border-radius:9px;background:var(--fill);overflow:hidden;margin:0 0 4px}.gsbar i{display:block;height:100%;background:var(--me);border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}.gsec.full .gsbar i{background:var(--ok)}
+.gbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1)}.gsec.open .gbody{grid-template-rows:1fr}
+.gin{overflow:hidden;min-height:0;visibility:visible;transition:visibility 0s}.gsec:not(.open) .gin{visibility:hidden;transition:visibility 0s .3s}
+.gsec .row{min-height:60px;gap:14px;padding:6px 0}.gsec .row:last-child{border-bottom:0}
+.gsec .row .ck{width:30px;height:30px;min-width:30px;min-height:30px;border-radius:9px}.gsec .ck:checked{background-size:18px 18px}
+.rt{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.rtl{display:flex;align-items:center;gap:6px;max-width:100%}.rtt{font-weight:700;font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rsub{font-size:13px;font-weight:500;color:var(--mut);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;text-align:left}.rsub.full{-webkit-line-clamp:unset}
+.row.done .rtt{color:var(--mut);text-decoration:line-through;text-decoration-thickness:2px}
+.row .ck{transition:transform .15s}.row .ck:active{transform:scale(.9)}
+.card{padding:16px;margin:12px 0}.card.slim{padding:12px 14px}.gym.slim{min-height:68px;margin:12px 0}.cib{margin:12px 0;min-height:58px}
+h2.sh{font-size:26px;margin:24px 0 8px}
+.trow{min-height:52px}.trow .tt{font-size:16px}.trow .ck{width:28px;height:28px;min-width:28px;min-height:28px}
 </style></head><body>
 <style>
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) max(14px,calc((100% - 680px)/2 + 14px)) 8px;background:var(--bg)}
@@ -1352,7 +1373,7 @@ function ciBar(){const d=calDay(),x=getDay(L.me,d),o=other(),ox=getDay(o,d),on=M
  let me,cls="",b="",live="";
  if(x.ci&&x.ci.v=="fail"){me="Photo didn't pass";cls="late";b=btn("Retake","re")}
  else if(x.ci){me=`✓ Up · ${esc(x.ci.t)}${x.ci.v=="checking"?" · checking":""}`;cls="ok";b=btn("Redo","re")}
- else if(!x.wake){me="Wake check-in";b=btn("Check in")}
+ else if(!x.wake){me="Check-in";b=btn("Check in")}
  else{const w=tm(x.wake);if(n<w-15)me="Check-in at "+t12(x.wake);else if(n>w+10){me="Overslept · −30 XP";cls="late";b=btn("Check in late")}else{me=`Check in now <b id="cicd"></b>`;cls="live";live=` data-wake="${esc(x.wake)}"`;b=btn("Camera")}}
  return `<div class="cib ci ${cls}"${live}><span class="cib-me">${me}</span>${them}${b}</div>`}
 function seenBy(p,d){const y=getDay(p==L.me?other():L.me,d),x=getDay(p,d);return x.ci&&y.saw&&y.saw.ci>=(x.ci.u||x.ci.at)?y.saw.t:""}
@@ -1456,7 +1477,7 @@ function autoDone(p,t,x,d){const tmr=getDay(p,addD(d,1));
  return null}
 function curBlock(d,blocks){if(d!=calDay())return blocks.findIndex(b=>b.g=="night");const n=nowMin();let i=blocks.findIndex(b=>n<BLOCK_END[b.g]);if(i<0)i=blocks.length-1;while(i<blocks.length-1&&blocks[i].dn==blocks[i].l.length)i++;return i}
 function stepRow(p,t,x,d){const a=autoDone(p,t,x,d),on=a?a.on:!!x.done[t.id],foc=(P_(p).focus||[]).some(f=>f.id==t.id),note=HEAT.includes(t.id)?saunaNote(t.id):t.n;
- return `<div class="row ${on?"done":""}"><input type="checkbox" class="ck" ${a?"disabled":`data-done="${esc(t.id)}"`} ${on?"checked":""} aria-label="${esc(t.t)}"><button class="rt" data-a="note" data-id="${esc(t.id)}"><span>${esc(t.t)}</span>${t.ess?'<i class="rtag rk1">KEY</i>':""}${foc?'<i class="rtag foc">FOCUS</i>':""}${a?`<i class="rtag auto">auto</i>`:""}</button></div>${ui.note==t.id&&(note||a)?`<p class="rnote">${esc(note||"")}${a?(note?" · ":"")+"Checks itself "+a.why+".":""}</p>`:""}`}
+ return `<div class="row ${on?"done":""}"><input type="checkbox" class="ck" ${a?"disabled":`data-done="${esc(t.id)}"`} ${on?"checked":""} aria-label="${esc(t.t)}"><button class="rt" data-a="note" data-id="${esc(t.id)}"><span class="rtl"><span class="rtt">${esc(t.t)}</span>${t.ess?'<i class="rtag rk1">KEY</i>':""}${foc?'<i class="rtag foc">FOCUS</i>':""}${a?`<i class="rtag auto">auto</i>`:""}</span>${note||a?`<small class="rsub ${ui.note==t.id?"full":""}">${esc(note||"")}${a?(note?" · ":"")+"Checks itself "+a.why+".":""}</small>`:""}</button></div>`}
 function prestonNight(d,x){if(L.me!="preston")return "";let h="";const ly=P_("preston").lily||{};
  if((ly.days||[]).includes(dow(d))){const done=ly.log?.[d];h+=`<div class="row ${done?"done":""}"><input type="checkbox" class="ck" disabled ${done?"checked":""} aria-label="Bible with Lily"><button class="rt" data-a="note" data-id="lily"><span>Bible with Lily · ${esc(lilyRef(done?ly.i-1:ly.i||0))}</span><i class="rtag">${t12(ly.time||"20:00")}</i></button>${done?"":`<button class="btn sm go" data-a="lilyread">Read together</button>`}</div>${ui.note=="lily"?`<p class="rnote">John, then Proverbs, then Philippians, one chapter each time. Tip: start a YouVersion Plan with Friends so Lily can follow along.</p>`:""}`}
  if(isWorkday("preston",addD(d,1))){const tk=x.truck||{},all=["m1","m2","sh","fr","el"].every(k=>tk[k]);h+=`<div class="truck ${all?"done":""}"><p class="k">Packed for the truck</p><div class="tchk">${[["m1","Protein meal"],["m2","Protein meal 2"],["sh","Shake"],["fr","Fruit"],["el","Electrolytes"]].map(([k,l])=>`<label class="mchk ${tk[k]?"on":""}"><input type="checkbox" data-truck="${k}" ${tk[k]?"checked":""}>${l}</label>`).join("")}</div></div>`}
@@ -1466,11 +1487,10 @@ const todayPage=()=>{const me=P_(L.me),td=day(),d=td,x=getDay(L.me,d),xp=totalXP
  const nudges=(L.nudges||[]).filter(n=>!n.seen),btl=me.bottle||(L.me=="silas"?64:43),tmr=getDay(L.me,addD(td,1)),wc=weekCheats(L.me),ir=ironFor(L.me),yd=addD(td,-1),fz=freezes(L.me),bl=bedLine(),pt=proteinTarget(L.me),fire=fireLine();
  const blocks=GROUPS.map(([g,label])=>{const all=steps.filter(t=>t.g==g),l=all.filter(t=>!isExtra(L.me,t)),ex=all.filter(t=>isExtra(L.me,t)),on=t=>{const a=autoDone(L.me,t,x,d);return a?a.on:!!x.done[t.id]};return{g,label,l,ex,dn:l.filter(on).length}}).filter(b=>b.l.length||b.ex.length||(b.g=="night"&&L.me=="preston"));
  const ci=curBlock(d,blocks),open=k=>ui.blk?.[k],planDue=!weekPlanned(L.me,planWeek())&&(dow(d)==0||dow(d)==1||(dow(d)==6&&nowMin()>=1020));
- const blockHTML=(b,i)=>{const full=b.dn==b.l.length,isCur=i==ci;
-  if(!isCur&&!open(b.g))return i<ci?`<button class="blk ${full?"ok":""}" data-a="blk" data-v="${b.g}"><b>${b.label}</b><span>${full?"✓ "+b.dn+"/"+b.l.length:(b.l.length-b.dn)+" left"}</span></button>`:"";
-  return `<div class="grp ${full?"full":""}"><button class="ghead" data-a="blk" data-v="${b.g}" aria-expanded="true"><h3>${b.label}</h3><span class="gcount">${b.dn}/${b.l.length}</span><span class="gbar"><i style="width:${b.l.length?b.dn/b.l.length*100:0}%"></i></span></button>
-  ${b.l.map(t=>stepRow(L.me,t,x,d)).join("")}${b.g=="night"?prestonNight(d,x):""}${b.ex.length?fold("ex"+b.g,`Extras · ${b.ex.filter(t=>x.done[t.id]).length}/${b.ex.length}`,b.ex.map(t=>stepRow(L.me,t,x,d)).join("")):""}</div>`};
- const later=blocks.map((b,i)=>({b,i})).filter(({b,i})=>i>ci&&!open(b.g));
+ const isOpen=(b,i)=>ui.blk?.[b.g]??(i==ci);
+ const blockHTML=(b,i)=>{const full=b.dn==b.l.length,op=isOpen(b,i),cnt=b.l.length?b.dn+"/"+b.l.length:"";
+  return `<section class="gsec ${op?"open":""} ${full&&b.l.length?"full":""}"><button class="gsh" data-a="blk" data-v="${b.g}" data-o="${op?1:0}" aria-expanded="${op}"><span class="gst">${b.label}</span><span class="gsc">${full&&b.l.length?"✓ Done":cnt}</span><svg class="gchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="gsbar"><i style="width:${b.l.length?b.dn/b.l.length*100:0}%"></i></span>
+  <div class="gbody"><div class="gin">${b.l.map(t=>stepRow(L.me,t,x,d)).join("")}${b.g=="night"?prestonNight(d,x):""}${b.ex.length?fold("ex"+b.g,`Extras · ${b.ex.filter(t=>x.done[t.id]).length}/${b.ex.length}`,b.ex.map(t=>stepRow(L.me,t,x,d)).join("")):""}</div></div></section>`};
  return `<section class="hero hs"><div class="hrow"><div class="hd"><p class="dw2">${fd(td,{weekday:"long"})}</p><p class="dd2">${fd(td,{month:"long",day:"numeric"})} · <b id="clock">${clock()}</b>${wx?` · ${Math.round(wx.t)}°`:""}</p></div>${ring(sc.pct,54)}</div>
  <div class="hrow2">${rankBadge(rk.i)}<span class="lvn">Lv ${lv}</span>${stk?`<span class="streak">${svgI(I.flame)}${stk}</span>`:""}<span class="tchip">T ${ts}</span><button class="pres ${presentOn()?"on":""}" data-a="present" aria-pressed="${presentOn()}">${presentOn()?"Present · End":"Present"}</button></div>
  <div class="xpbar"><i style="width:${Math.round((xp-fl)/(nx-fl)*100)}%"></i></div>${fire?`<p class="fire">${esc(fire)}</p>`:""}${bl?`<p class="bedl" id="bedcd">${bl}</p>`:""}</section>
@@ -1487,7 +1507,6 @@ const todayPage=()=>{const me=P_(L.me),td=day(),d=td,x=getDay(L.me,d),xp=totalXP
  <button class="gym slim ${x.trained?"gold":""}" data-go="train"><span class="t"><b>${x.trained&&x.workout?esc(x.workout=="Rest"?"Rest day":x.workout):wk=="Rest"?"Rest day":esc(wk)}</b><small>${wk!="Rest"&&lt?"Lift at "+t12(lt)+" · ":""}${lw.done}/${lw.planned} lift days this week</small></span><span class="go2">${x.trained?"✓ Done":wk=="Rest"?"Recover":"Start"}</span></button>
  ${weighCard(L.me,d)}
  ${blocks.map(blockHTML).join("")}
- ${later.length?`<div class="later"><span>Later</span>${later.map(({b})=>`<button data-a="blk" data-v="${b.g}">${b.label} <b>${b.dn}/${b.l.length}</b></button>`).join("")}</div>`:""}
  <button class="mini" data-a="minday">${x.min?"Minimum day is on · turn off":"Slammed today? Minimum day"}</button>
  <h2 class="sh">Tasks</h2><form id="taskadd" class="addbar"><input name="t" placeholder="Add a task" aria-label="New task" autocomplete="off" enterkeyhint="done"><label class="tmin ${ui.ttime?"on":""}" aria-label="Optional time">${ui.ttime?t12(ui.ttime):"⏰"}<input type="time" name="tm" data-ttime value="${esc(ui.ttime||"")}"></label><button class="btn go sm">Add</button></form>
  <div class="tlist">${(x.tasks||[]).slice().sort((a,b)=>(a.done-b.done)||((a.time||"99")<(b.time||"99")?-1:1)).map(t=>`<div class="trow ${t.done?"done":""}" data-tid="${esc(t.id)}"><input type="checkbox" class="ck" data-task="${esc(t.id)}" ${t.done?"checked":""} aria-label="${esc(t.text)}"><span class="tt">${esc(t.text)}</span>${t.time?`<span class="tm">${t12(t.time)}</span>`:""}<button class="x2" data-a="tdel" data-id="${esc(t.id)}" aria-label="Delete task">×</button></div>`).join("")}</div>
@@ -2513,7 +2532,7 @@ Object.assign(A,{
  sgdel(D){sharedSet(S=>{S.goals=S.goals.filter(g=>g.id!=D.id)})},
  spopen(D){const x=SP[D.id];if(x)sheet(ME[x.who].name+" · "+new Date(x.at).toLocaleDateString("en-US",{month:"long",day:"numeric"}),`<img class="demo" src="${esc(x.img)}" alt="">${x.w?`<p class="mut">${x.w} lb</p>`:""}`)},
  note(D){ui.note=ui.note==D.id?null:D.id;render()},
- blk(D){ui.blk??={};ui.blk[D.v]=!ui.blk[D.v];render()},
+ blk(D){ui.blk??={};ui.blk[D.v]=D.o!="1";render()},
  vopen2(){ui.vopen=!ui.vopen;render()},
  present(){const pr=prefsOf(),on=presentOn();if(on){const mins=Math.round((Date.now()-(pr.presentFrom||Date.now()))/60000);changeMe(p=>{p.nprefs.present=0;const ws=sunday(calDay());(p.present??={})[ws]=(p.present[ws]||0)+Math.max(0,mins)},"Present mode off. "+mins+" min logged.")}else changeMe(p=>{p.nprefs.present=Date.now()+12*36e5;p.nprefs.presentFrom=Date.now()},"Present mode on. Notifications held until you end it.");pushPlan(1)},
  lilyread(){const d=day();changeDay(x=>{x.done.lily=1});changeMe(p=>{p.lily??={i:0,log:{}};p.lily.log??={};if(!p.lily.log[d]){p.lily.log[d]=lilyRef(p.lily.i||0);p.lily.i=(p.lily.i||0)+1}},"Read together. Next: "+lilyRef((P_(L.me).lily?.i||0)+1));confetti()},
