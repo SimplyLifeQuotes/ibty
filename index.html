@@ -672,11 +672,11 @@ const G_SHARED=[
  ["Your room",`<ol><li>Blackout curtains or a sleep mask.</li><li>Warm amber bulbs for night.</li><li>HEPA air purifier; window cracked when the weather's nice.</li><li>Clean pillowcase twice a week (silk if you can).</li><li>Phone charging away from the bed.</li></ol>`],
  ["Lymph flow",`<ol><li>Hop lightly for 1 minute.</li><li>10 slow belly breaths.</li><li>Fingertips or gua sha: neck down to the collarbone, then jaw, cheeks, brows outward.</li></ol><p class="mut sm">Takes down morning puffiness for a few hours.</p>`]];
 const G_SILAS=[
- ["Skin: morning, exactly",`<ol><li>Oil cleanser on a <b>dry</b> face, 60 sec. Rinse.</li><li>Gentle cleanser on a wet face, 60 sec. Rinse lukewarm.</li><li>Pat dry with your own clean face towel. Don't rub.</li><li>Shave with the grain. Rinse cool.</li><li>Hyaluronic acid on a still-damp face.</li><li>Vitamin C, 3–4 drops. Wait a minute.</li><li>La Roche-Posay Double Repair UV SPF 30 (moisturizer and SPF in one), two finger-lengths.</li><li>Eye cream, then lip SPF.</li></ol>`],
+ ["Skin: morning, exactly",`<ol><li>Oil cleanser on a <b>dry</b> face, 60 sec. Rinse.</li><li>Gentle cleanser on a wet face, 60 sec. Rinse lukewarm.</li><li>Pat dry with your own clean face towel. Don't rub.</li><li>Growing the beard: no shaving. Neckline only, every 3–4 days (see Look → Beard).</li><li>Hyaluronic acid on a still-damp face.</li><li>Vitamin C, 3–4 drops. Wait a minute.</li><li>La Roche-Posay Double Repair UV SPF 30 (moisturizer and SPF in one), two finger-lengths.</li><li>Eye cream, then lip SPF.</li></ol>`],
  ["Skin: night, exactly",`<ol><li>Gentle cleanser 60 sec, pat dry.</li><li>Wait until your face is fully dry (about 5 min). Wet skin plus adapalene stings.</li><li>Adapalene, pea-size, whole face, skip the eyes and lips.</li><li>10 min later, barrier cream.</li><li>Mon / Wed / Fri: mix 2–3 tanning drops into the barrier cream. Wash your hands.</li><li>Lash serum at the root.</li></ol><p class="mut sm">Adapalene: 3 nights a week to start, nightly by week 6. Acne can purge for a few weeks, then clears by week 8–12.</p>`],
  ["Tan that looks real",`<ol><li>Tanologist face drops, 2–3 drops in your night cream, 3 nights a week.</li><li>Build slowly. More drops = darker.</li><li>Blend into your hairline, ears and neck.</li><li>Wash your hands right after.</li><li>It's not sun protection. SPF stays every morning.</li></ol>`],
  ["Teeth",`<ol><li>Sensodyne Pronamel twice a day. Spit, don't rinse.</li><li>Floss at night, scrape your tongue in the morning.</li><li>Mouthwash after lunch, not right after brushing.</li><li>Whitening: 2 weeks on Pronamel first, then strips for the days on the box. Twice a year.</li><li>Check with your dentist first. Stop if it hurts.</li></ol>`],
- ["Beard",`<ol><li>Sunday: 0.5 mm stamp, soaked in alcohol before and after.</li><li>Clean, dry skin. Stamp, lift, move. Never drag.</li><li>No adapalene or vitamin C that night or the next morning.</li><li>New stamp every ~10 uses. Photo every 6 weeks.</li></ol><p class="mut sm">Evidence for beard growth is thin. Genetics decide a lot.</p>`],
+ ["Beard microneedling (optional)",`<ol><li>Sunday: 0.5 mm stamp, soaked in alcohol before and after.</li><li>Clean, dry skin. Stamp, lift, move. Never drag.</li><li>No adapalene or vitamin C that night or the next morning.</li><li>New stamp every ~10 uses. Photo every 6 weeks.</li></ol><p class="mut sm">Evidence for beard growth is thin. Genetics decide a lot.</p>`],
  ["Hair",`<ol><li>Shampoo every other day, conditioner on the ends.</li><li>2-min scalp massage in the shower.</li><li>Low heat. Trim every 6–8 weeks.</li></ol>`],
  ["Gym after work",`<ol><li>Train 3–5 PM.</li><li>Snack at 2 PM: banana or rice cakes + yogurt.</li><li>16–20 oz water in the hour before.</li><li>Still lightheaded? Stop, sit, and mention it to a doctor.</li></ol>`]];
 const G_PRESTON=[
@@ -686,6 +686,52 @@ const G_PRESTON=[
  ["Hair",`<ol><li>Towel dry, a little salt spray at the roots.</li><li>Blow dry on low, pushing it back and up with your fingers.</li><li>Shape it every 8–10 weeks.</li></ol>`]];
 const BARBER_BRIEF="Scissor cut, no fade. Keep 4–6 inches on top and leave it textured, not blunt. Soft layers so it moves. Leave length over the ears and at the neck, tapered by hand. It should look grown out on purpose, not freshly cut. I'll style it with salt spray and a low blow dry pushed back.";
 const BARBERS=[];
+/* Personal look plans: Glow → Look */
+const LOOK={
+ silas:[
+  ["Beard: the 12-week grow-out",`<p><b>The goal:</b> a short, boxed beard. Tight on the cheeks, a little fuller at the chin. It makes the jaw look longer and squarer and fits the Ralph Lauren look.</p>
+  <ol><li><b>Weeks 1–4: don't touch it.</b> Only the neckline. It will look rough and itch around week 2. That's the point where most guys quit. Don't.</li>
+  <li><b>Itch fix:</b> beard wash 2–3× a week (not regular shampoo), then 3–4 drops of beard oil every morning on damp hair, rubbed into the skin underneath.</li>
+  <li><b>Brush it</b> every morning with a boar-bristle brush, down and slightly back. Trains the hairs and spreads the oil.</li>
+  <li><b>Week 5: first shape-up</b> at the barber. Use the brief below.</li>
+  <li><b>Weeks 6–12:</b> trim the sides every 7–10 days with a #2 to #3 guard (6–9 mm). Leave the chin about 3 mm longer than the sides.</li>
+  <li><b>Week 12: judge it</b> with a photo in the same spot and light as week 0. Patchy at week 12? Go to a tight 3–5 mm stubble. It hides patches and still sharpens the jaw.</li></ol>`],
+  ["Beard: the lines",`<ol><li><b>Neckline:</b> one to two fingers above the Adam's apple. Draw a soft U from there to just behind each earlobe. Shave everything below. Too high is the #1 mistake and it makes a double chin.</li>
+  <li><b>Cheek line:</b> leave it natural. Only clean the strays clearly below it. A drawn-on straight cheek line looks fake.</li>
+  <li><b>Mustache:</b> trim it so it doesn't hang over the lip.</li>
+  <li>Trim dry, never wet. Wet hair looks longer, so you'll cut too much.</li></ol>`],
+  ["Beard: what to buy",`<ol><li>Philips Norelco OneBlade or a trimmer with 1–10 mm guards.</li><li>Beard wash (Jack Black or Every Man Jack).</li><li>Unscented jojoba beard oil (Honest Amish or Jack Black).</li><li>Boar-bristle beard brush.</li></ol><p class="mut sm">Minoxidil for beards is a drug with side effects. Talk to a doctor before trying it.</p>`],
+  ["Haircut that fits the beard",`<p><b>Classic taper, scissor on top, no skin fade.</b> With a beard, the sides of your head should be a little shorter than the beard, never shorter than skin. A bald fade next to a beard makes the head look bottom-heavy.</p>
+  <ul><li><b>Option 1, old money:</b> 3–4 inches on top, side part, pushed back with matte cream. Taper #3 at the sides, scissors over the ears.</li>
+  <li><b>Option 2, textured crop:</b> 2–3 inches, messy texture forward with sea salt spray. Easier day to day.</li>
+  <li><b>Option 3, grown out:</b> 5+ inches, tucked behind the ears. Only once the beard is full.</li></ul>`],
+  ["Look better this month",`<ol><li><b>Posture:</b> chin slightly down and forward, shoulders back. Photos and in person, it's the fastest change there is.</li>
+  <li><b>Brows:</b> only clean between them. Brush them up with clear gel.</li>
+  <li><b>Fit:</b> tailor one pair of trousers and two shirts. A $20 hem beats a $200 brand.</li>
+  <li><b>Colors near your face:</b> navy, cream, olive and forest green. Bright knits pop against a beard.</li>
+  <li><b>Lean down slowly:</b> the bulk is on, but keep the waist in check. The jaw shows below about 15% body fat.</li>
+  <li><b>No salt and alcohol at night</b> before photos. Puffiness is mostly water.</li></ol>`]],
+ preston:[
+  ["Clean shave, exactly",`<ol><li>Shave right after the shower. Warm skin, soft hair.</li>
+  <li>Shave cream or gel, not foam. Let it sit 1 minute.</li>
+  <li>A sharp razor: a 5-blade with a guard, like Gillette SkinGuard, or a safety razor once you're good. Change blades every 5–7 shaves.</li>
+  <li><b>With the grain first.</b> If you want closer, re-lather and go across, never straight against.</li>
+  <li>Rinse cold, pat dry, alcohol-free aftershave balm.</li>
+  <li>Every 1–2 days keeps the jaw sharp and stops the shadow.</li></ol>
+  <p class="mut sm">Bumps? The salicylic cleanser at night helps. Skip adapalene the night after a close shave if it stings.</p>`],
+  ["Neck and edges",`<ol><li>Clean the neck every shave, down to the collar.</li><li>Ask the barber to clean up behind the ears and the back of the neck between cuts.</li><li>Brows: only clean between them. Brush up with clear gel.</li></ol>`],
+  ["Haircut options",`<p>Keep the grown-out look from your barber brief as the main plan. If you want to switch it up:</p>
+  <ul><li><b>Option 1, surfer flow (current):</b> 4–6 inches, scissor-cut, pushed back with salt spray. Best with the clean shave.</li>
+  <li><b>Option 2, middle part:</b> same length, parted down the middle, falls to both sides. Grow the front to the eyebrows first.</li>
+  <li><b>Option 3, textured fringe:</b> shorter, 2–3 inches, pushed forward and messy. Low taper on the sides, scissors on top. Easiest morning.</li></ul>`],
+  ["Look better this month",`<ol><li><b>Posture:</b> chin slightly down and forward, shoulders back.</li>
+  <li><b>Sun:</b> you're outside detailing all day. SPF every morning keeps the skin even and the tan from going blotchy.</li>
+  <li><b>Fit:</b> boxy on top, straight or wide on the bottom. Tailor the length of every pair of pants.</li>
+  <li><b>Colors near your face:</b> cream, washed blue, olive and chocolate.</li>
+  <li><b>Hands:</b> you work with them. Trim and file nails weekly. Hand cream at night.</li>
+  <li><b>No salt and alcohol at night</b> before shoot days.</li></ol>`]]};
+const BARBER_SILAS="Classic taper, no skin fade. Keep 3–4 inches on top, scissor cut, styled back with a side part. Sides a #3 taper, scissors over the ears. Keep the sides of my head a little shorter than my beard. Beard: short boxed shape, #2–3 on the sides and a little longer at the chin. Neckline one to two fingers above my Adam's apple. Keep my natural cheek line.";
+
 
 /* Products: [id, name, brand/note, category, link, owned by default] */
 const AZ=s=>"https://www.amazon.com/s?k="+encodeURIComponent(s);
@@ -806,6 +852,18 @@ const allLooks=OLD_MONEY.concat(P_LOOKS);
 const BONE="#F0ECE3",INK="#141513";
 const D=(id,c,t,w,u,tags,m,v,p)=>({id,c,t,w,u,tags,m,v,p});
 const DISC=[
+ D("c1","Coast","Morning line-up","Clean set, nobody out. This is the feeling to chase: early, quiet, cold water.","https://unsplash.com/photos/1530870110042-98b2cb110834",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1530870110042-98b2cb110834",["#8295A5","#F0ECE3","#26314A"]),
+ D("c2","Coast","Golden hour shoreline","The light for fit checks and portraits. The hour before sunset, sun behind you or to the side.","https://unsplash.com/photos/1507525428034-b723cf961d3e",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1507525428034-b723cf961d3e",["#8295A5","#F0ECE3","#26314A"]),
+ D("c3","Coast","Paddle out","Turquoise water and one board. Simple frames like this are what a surf feed is built on.","https://unsplash.com/photos/1559627755-42212e5c5fdf",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1559627755-42212e5c5fdf",["#8295A5","#F0ECE3","#26314A"]),
+ D("c4","Coast","Sunset wave","Shoot surf at sunset at 120p. Backlit spray is the shot.","https://unsplash.com/photos/1771197265637-3ed8f0039e20",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1771197265637-3ed8f0039e20",["#8295A5","#F0ECE3","#26314A"]),
+ D("c5","Coast","One palm, white sand","Minimal frame: one subject, lots of empty space. Works as a carousel opener.","https://unsplash.com/photos/1603477849227-705c424d1d80",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1603477849227-705c424d1d80",["#8295A5","#F0ECE3","#26314A"]),
+ D("c6","Coast","Island water","Blue on blue. Use as a mood reference for the summer trip.","https://unsplash.com/photos/1535262412227-85541e910204",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1535262412227-85541e910204",["#8295A5","#F0ECE3","#26314A"]),
+ D("c7","Coast","Last wave","Silhouette against the sky. Expose for the sky, let the surfer go dark.","https://unsplash.com/photos/1513569143478-b38b2c0ef97f",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1513569143478-b38b2c0ef97f",["#8295A5","#F0ECE3","#26314A"]),
+ D("c8","Coast","From above","Drone or a high cliff. Top-down shots stop the scroll because nobody sees the world from there.","https://unsplash.com/photos/1527731149372-fae504a1185f",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1527731149372-fae504a1185f",["#8295A5","#F0ECE3","#26314A"]),
+ D("c9","Coast","Palm coast","Aerial palms and shoreline. A strong first frame for a travel reel.","https://unsplash.com/photos/1541417904950-b855846fe074",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1541417904950-b855846fe074",["#8295A5","#F0ECE3","#26314A"]),
+ D("c10","Coast","Carving","Mid-turn, spray in the air. Shoot fast shutter, 1/1000 or more, for stills like this.","https://unsplash.com/photos/1526342122811-2a9c8512023d",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1526342122811-2a9c8512023d",["#8295A5","#F0ECE3","#26314A"]),
+ D("c11","Coast","Palm silhouettes","Dusk, warm sky, dark palms. Great background for a Morning Word verse card.","https://unsplash.com/photos/1561571994-3c61c554181a",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1561571994-3c61c554181a",["#8295A5","#F0ECE3","#26314A"]),
+ D("c12","Coast","Beach day","Palms and shoreline, nothing else. Easy wallpaper energy.","https://unsplash.com/photos/1586500036065-bdaeac7a4feb",["surf","beach","travel"],"photo","https://images.unsplash.com/photo-1586500036065-bdaeac7a4feb",["#8295A5","#F0ECE3","#26314A"]),
  D("rl","Brands","Ralph Lauren","The core of the old-money wardrobe: cable knits, oxfords, quarter-zips, polos and wool trousers. Buy the basics in navy, grey and cream, then add one bright knit.","https://www.ralphlauren.com",["brand","oldmoney","knit"],"type","",["#26314A",BONE,"#B3262E"]),
  D("brightknit","Fits","One bright knit near the face","Kelly green, cobalt or cherry cashmere over neutral trousers. Color close to your face makes your features pop.","",["style","oldmoney","color","knit"],"swatch","",["#1E6B45","#2F55D4","#B3262E"]),
  D("loafer","Objects","Suede loafers in chocolate","Pairs with cords, chinos, wool trousers and denim. The most useful shoe in the closet.","https://www.grailed.com/shop?query=suede%20penny%20loafer",["shoes","oldmoney","object","texture"],"object","shoe",["#E9E1CF","#50392E","#26314A"]),
@@ -828,7 +886,7 @@ const DISC=[
  D("ink","Ink","The potter's mark","A fine-line vessel on the wheel, one side collapsed and the other re-formed in dotwork, a thumbprint in the clay. Jeremiah 18:4.","https://www.biblegateway.com/passage/?search=Jeremiah+18%3A1-6&version=ESV",["ink","faith"],"line","vessel",["#F0ECE3","#141513","#B5AFA3"]),
  D("wave","Ink","One line, Psalm 93:4","A breaking wave in a single continuous line, shaded in dotwork. The verse is about God being mightier than the sea.","https://www.biblegateway.com/passage/?search=Psalm+93&version=ESV",["ink","faith","surf"],"line","wave",["#E9E1CF","#26314A","#8295A5"]),
  D("contour","Ink","A contour line you earned","The elevation lines of a mountain or coast you actually reached, with the coordinates underneath in small type.","",["ink","travel"],"line","contour",["#B5AFA3","#141513","#F0ECE3"])];
-const DCATS=["Brands","Fits","Objects","Hair","Ink"];
+const DCATS=["Coast","Brands","Fits","Objects","Hair","Ink"];
 
 /* About texts for the Ask Claude prompt */
 const ABOUT_S=`I'm Silas, from Middle Tennessee. This is about how I look, feel and dress.
@@ -1073,7 +1131,7 @@ function flatlay(l){const Pc=l.pieces,tops=Pc.filter(p=>TOPS.includes(p[0])).sor
  acc.forEach(a=>o+=a[0]=="chain"?g(a,188,36,10,.78):g(a,250,104,0,1));
  return `<svg viewBox="0 0 300 375" role="img" aria-label="${esc(l.name)}, flat lay"><defs><filter id="sh${l.id}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".24"/></filter></defs><rect width="300" height="375" fill="${l.bg}"/><g filter="url(#sh${l.id})">${o}</g></svg>`}
 const SERIF="Georgia,serif";
-function cover(x,H=300){const W=300,[bg,fg,ac]=x.p,r=rng(hash(x.id));let g="";
+function cover(x,H=300){if(x.m=="photo")return `<img src="${x.v}?w=700&q=70&auto=format&fit=crop" alt="${esc(x.t)}" loading="lazy" style="width:100%;height:${H}px;object-fit:cover;display:block">`;const W=300,[bg,fg,ac]=x.p,r=rng(hash(x.id));let g="";
  if(x.m=="type"){const Lt=x.t.replace(/^(the|a|an)\s*/i,"")[0];g=`<circle cx="${W*.32}" cy="${H*.34}" r="${H*.2}" fill="${ac}"/><text x="${W-12}" y="${H-16}" text-anchor="end" font-family="${SERIF}" font-size="${Math.round(H*.8)}" fill="${fg}">${esc(Lt)}</text>`}
  if(x.m=="swatch"){const ws=[.46,.3,.24];let xx=0;g=x.p.map((c,i)=>{const s=`<rect x="${xx.toFixed(1)}" y="0" width="${(W*ws[i]+1).toFixed(1)}" height="${H}" fill="${c}"/>`;xx+=W*ws[i];return s}).join("")}
  if(x.m=="object"){const cx=W/2;
@@ -1106,7 +1164,7 @@ const lookPic=l=>{const own=lookPhotos["look:"+l.id];return own?`<img src="${own
 
 /* ========== UI ========== */
 let page="today";
-const ui={pd:day(),view:null,gv:"Plan",pf:"All",sv:"Looks",ck:"All",dc:"For you",wk:null,open:{},pick:new Set(),scroll:{}};
+const ui={pd:day(),view:null,gv:"Look",pf:"All",sv:"Looks",ck:"All",dc:"For you",wk:null,open:{},pick:new Set(),scroll:{}};
 const who=()=>ui.view||L.me,ro=()=>who()!=L.me;
 const TABS=[["today","Today"],["squad","Squad"],["goals","Goals"],["glow","Glow"],["life","Life"],["journal","Journal"]];
 const PARENT={train:"today",cal:"today"};
@@ -1388,8 +1446,9 @@ function goalForm(g){const t=g?.type||"metric";sheet(g?"Edit goal":"New goal",`<
 function allProds(p){const per=P_(p);return (p=="silas"?PROD_S:PROD_P).concat(per.custom||[])}
 const hasP=(p,x)=>P_(p).own[x[0]]??x[5];
 function dailyPick(p){const need=allProds(p).filter(x=>!hasP(p,x)&&x[4]),i=hash(day()+p);if(need.length){const x=need[i%need.length];return{n:x[1],w:x[2],u:x[4]}}const e=EXTRA_PICKS[i%EXTRA_PICKS.length];return{n:e[0],w:e[1],u:e[2]}}
-PG.glow=()=>{const p=who(),v=["Plan","Shop","Scent","Photos"].includes(ui.gv)?ui.gv:"Plan";let b="";
- if(v=="Plan")b=(p=="silas"?G_SILAS:G_PRESTON).concat(G_SHARED).map(g=>fold(p+g[0],g[0],g[1])).join("")+(p=="preston"?fold("brief","Barber brief",`<p>${BARBER_BRIEF}</p><button class="btn go sm" data-a="brief">Copy</button>`):"");
+PG.glow=()=>{const p=who(),v=["Look","Plan","Shop","Scent","Photos"].includes(ui.gv)?ui.gv:"Look";let b="";
+ if(v=="Look"){const br=p=="silas"?BARBER_SILAS:BARBER_BRIEF;b=`<div class="card"><p class="k">${p=="silas"?"Growing the beard":"Clean-shaven"}</p><p class="big" style="font-size:24px;margin:2px 0 0">${p=="silas"?"Short boxed beard, classic taper":"Sharp jaw, grown-out flow"}</p></div>`+LOOK[p].map((g,i)=>fold("lk"+p+i,g[0],g[1])).join("")+fold("brief"+p,"Barber brief",`<p>${br}</p><button class="btn go sm" data-a="brief">Copy</button>`)}
+ if(v=="Plan")b=(p=="silas"?G_SILAS:G_PRESTON).concat(G_SHARED).map(g=>fold(p+g[0],g[0],g[1])).join("");
  if(v=="Shop"){const A=allProds(p),F=(ui.pf||"All").replace(/ \(\d+\)$/,""),list=A.filter(x=>F=="All"||(F=="Need"?!hasP(p,x):hasP(p,x))),need=A.filter(x=>!hasP(p,x)).length,dp=dailyPick(p);
   b=`<div class="pick1"><p class="k">Today's pick</p><p class="big" style="font-size:24px;margin:2px 0 4px">${esc(dp.n)}</p><p style="margin:0 0 10px">${esc(dp.w)}</p>${/^https:\/\//.test(dp.u)?`<a class="btn sm ink" href="${esc(dp.u)}" target="_blank" rel="noopener noreferrer">Shop</a>`:""}</div>
   ${seg("pf",["All","Need ("+need+")","Have"].map(s=>s),F=="Need"?"Need ("+need+")":F)}
@@ -1400,7 +1459,7 @@ PG.glow=()=>{const p=who(),v=["Plan","Shop","Scent","Photos"].includes(ui.gv)?ui
   ${ro()?"":`<form id="scentadd" class="add"><input name="t" placeholder="Another scent you own" aria-label="Scent" required><button class="btn">Add</button></form>`}<div class="list">${per.scents.map(x=>`<div class="li"><span class="t">${esc(x.text)}</span>${ro()?"":`<button class="x2" data-a="scentdel" data-id="${esc(x.id)}" aria-label="Remove">×</button>`}</div>`).join("")}</div>
   <p class="mut sm" style="margin-top:12px">2–3 sprays, neck and chest. Don't rub.</p>`}
  if(v=="Photos")b=ro()?'<p class="ro">Progress photos stay private on each phone.</p>':`<p class="mut sm" style="margin-top:14px">Every Friday at least: one face, one physique. Same spot, same light. Saved small, private to this phone.</p>`+Vault.view();
- return `<h1 style="font-size:56px;margin:14px 0 2px">Glow</h1>${peek()}${seg("gv",["Plan","Shop","Scent","Photos"],v)}${b}`};
+ return `<h1 style="font-size:56px;margin:14px 0 2px">Glow</h1>${peek()}${seg("gv",["Look","Plan","Shop","Scent","Photos"],v)}${b}`};
 
 /* Style helpers */
 function looksView(){const p=who(),Lk=looksFor(p),f=Lk[0],per=P_(p),wear=per.wear[day()];
@@ -1589,7 +1648,7 @@ const A={
   const sp=P_(L.me).split;if(sp.mode=="rot"&&(ui.wk||workoutToday(L.me,d))!="Rest"){changeMe(p=>{p.split.rot=(p.split.rot+(was?-1:1)+p.split.seq.length)%p.split.seq.length})}if(!was){flyXP(el,50);(toast("Workout logged. +50 XP"),confetti())}},
  goal(D){goalSheet(D.id)},goaladd(){goalForm(null)},goaledit(D){goalForm(P_(L.me).goals.find(g=>g.id==D.id))},
  async goaldel(D){if(!await confirmIt("Delete this goal?","Delete"))return;changeMe(p=>{p.goals=p.goals.filter(g=>g.id!=D.id)},"Goal deleted",1)},
- brief(){copyText(BARBER_BRIEF).then(ok=>toast(ok?"Brief copied":"Couldn't copy"))},
+ brief(){copyText(who()=="silas"?BARBER_SILAS:BARBER_BRIEF).then(ok=>toast(ok?"Brief copied":"Couldn't copy"))},
  async shoplist(){const per=P_(L.me),A2=(L.me=="silas"?PROD_S:PROD_P).concat(per.custom||[]).filter(x=>!(per.own[x[0]]??x[5]));toast(await copyText(A2.map(x=>"- "+x[1]).join("\n"))?"List copied":"Couldn't copy")},
  prodadd(){sheet("Add a product",`<form id="prodform"><label class="f">Product<input name="n" required></label><label class="f">Note<input name="b"></label><label class="f">Category<select name="c">${["Skin","Teeth","Hair and body","Beard and lashes","Sleep and recovery","Style"].map(c=>`<option>${c}</option>`).join("")}</select></label><label class="f">Link (optional)<input name="u" type="url" placeholder="https://"></label><button class="btn go wide" style="margin-top:14px">Add</button></form>`)},
  sample(D){changeMe(p=>{const i=p.sample.indexOf(D.v);i<0?p.sample.push(D.v):p.sample.splice(i,1)})},
@@ -1600,7 +1659,7 @@ const A={
  wear(D){changeMe(p=>{const d=day();if(p.wear[d]==D.v)delete p.wear[d];else p.wear[d]=D.v});if($("#sheet").classList.contains("open")&&!D.v.startsWith("fit:"))A.look({v:D.v})},
  lsave(D){changeMe(p=>{const i=p.saved.indexOf(D.v);i<0?p.saved.push(D.v):p.saved.splice(i,1)});A.look({v:D.v})},
  dopen(D){const x=DISC.find(i=>i.id==D.v);if(!x)return;const per=P_(who()),s=per.saved9.includes(x.id);
-  sheet(x.c,`<div class="cover">${cover(x,300)}</div><h2 style="margin:16px 0 8px">${esc(x.t)}</h2><p>${esc(x.w)}</p>${x.u?`<a class="btn sm ghost" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">Open link</a>`:""}${ro()?"":`<div class="row2"><button class="btn ${s?"on":""}" data-a="dsave" data-v="${esc(x.id)}" aria-pressed="${s}">${s?"Saved":"Save"}</button><button class="btn ghost" data-a="dno" data-v="${esc(x.id)}">Not my style</button></div>`}`)},
+  sheet(x.c,`<div class="cover">${cover(x,300)}</div><h2 style="margin:16px 0 8px">${esc(x.t)}</h2><p>${esc(x.w)}</p>${x.u?`<a class="btn sm ghost" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${x.m=="photo"?"Photo on Unsplash (free to use)":"Open link"}</a>`:""}${ro()?"":`<div class="row2"><button class="btn ${s?"on":""}" data-a="dsave" data-v="${esc(x.id)}" aria-pressed="${s}">${s?"Saved":"Save"}</button><button class="btn ghost" data-a="dno" data-v="${esc(x.id)}">Not my style</button></div>`}`)},
  dsave(D){const x=DISC.find(i=>i.id==D.v);changeMe(p=>{const i=p.saved9.indexOf(D.v),k=i<0?1.5:-1.5;i<0?p.saved9.push(D.v):p.saved9.splice(i,1);x.tags.forEach(t=>p.aff[t]=Math.max(-6,Math.min(8,(p.aff[t]||0)+k)))});A.dopen({v:D.v})},
  dno(D){const x=DISC.find(i=>i.id==D.v);closeSheet();changeMe(p=>{p.saved9=p.saved9.filter(i=>i!=D.v);if(!p.hidden9.includes(D.v))p.hidden9.push(D.v);x.tags.forEach(t=>p.aff[t]=Math.max(-6,(p.aff[t]||0)-1.5))},"Hidden. Less like this.",1)},
  ck(D){ui.ck=D.v;render()},
@@ -1867,24 +1926,50 @@ const CAM={
  preston:{cam:"Sony FX30 + 16–35mm",set:["S-Log3, Cine EI or Flexible ISO at base 800 (2500 at night)","Expose 1.5 stops over. Zebras help.","4K 24p at 1/50. 120p at 1/250 for slow-mo.","ND filter outside so you can keep 1/50."],edit:["Final Cut Pro: select clips → Info → Camera LUT → Sony S-Log3/S-Gamut3.Cine.","Then exposure, white balance, a touch of saturation.","Light film grain, cut on the beat."]},
  silas:{cam:"Sony A6700 + Sigma 18–50mm f/2.8",set:["S-Log3, ISO 800 or higher","Expose 1.5 stops over. Turn on Gamma Display Assist so the screen looks normal.","4K 24p at 1/50. 120p at 1/250 for slow-mo.","f/2.8 at 50mm for blurry backgrounds."],edit:["CapCut desktop: Adjust → LUT → import Sony's S-Log3 to Rec.709 .cube file.","Then exposure, contrast, warmth.","Keep cuts under 2 seconds. Captions on."]}};
 const CONTENT={
- preston:{lanes:["Reflections Perfection","Lifestyle","Travel","Fashion","Skate and surf","Faith"],ideas:[
-  ["60-second detail","Wide 16mm walkaround dirty → close-ups of foam, steam, extractor → slow 120p reveal clean.","Hard cut on the beat at the reveal. Ends on the price."],
-  ["Morning routine, no talking","Tripod at 16mm: wake, sunlight, gua sha, coffee, van keys.","Each clip 1–2 sec, warm grade, ambient sound up."],
-  ["Fit check, one jacket three ways","Same wall, same light, 35mm, step in and out of frame.","Jump cuts, text label per fit."],
-  ["Surf or skate short film","Low angle 16mm, 120p for tricks, one wide establishing shot.","Slow-mo on the best moment, music drop."],
-  ["What God is teaching me","Talk to camera at 35mm, window light, 60 sec.","Captions, one B-roll insert per sentence."],
-  ["Customer reaction","Second camera on their face at handoff.","Reaction first, then the before/after."],
-  ["Travel diary","One 3-second clip every hour of the trip.","String them chronologically, one song."],
-  ["Gym with Silas","Wide set-up shot, then close-ups of the PR attempt.","Ramp speed into the lift, real sound on the rep."]]},
- silas:{lanes:["Morning Word","Lifestyle","Gym","Style","With the boys","Building the team"],ideas:[
-  ["Morning Word","50mm, window light, eye level. One verse, one takeaway.","Under 60 sec. Captions. Verse on screen."],
-  ["Day in the life","18mm on a small tripod: Bible, sunlight, shower, calls, gym, dinner.","Fast cuts, timestamps on screen."],
-  ["Old-money fit check","50mm at f/2.8, golden hour, walking toward camera.","Slow-mo on the turn, warm grade."],
-  ["Glow-up log","Same spot, same light every Friday. Face and physique.","Monthly side-by-side with the slider."],
-  ["Gym with Preston","18mm wide set-up, 50mm close on the rep.","Ramp speed, real sound on the last rep."],
-  ["Vlog with the boys","Handheld 18mm, mix wide shots with talking moments.","Cut dead air, keep the laughs."],
-  ["Building the team","Talking head about one lesson from the week.","B-roll of calls and notes. No income claims."]]}};
-const SHOOT=["Face + physique, same spot, same light","Outfit of the month","Morning routine B-roll","A gym clip","Golden-hour portrait","Talking-to-camera clip"];
+ preston:{lanes:["Reflections Perfection","Surf and skate","Travel","Fashion","Faith","Duo with Silas"],ideas:[
+  ["The 3-second reveal","Lock the camera on a tripod at 16mm, same angle before and after. Shoot the dirtiest interior you get this month. One 120p slow pan across the finished seat.","Open on the clean result for 1 second, smash cut to the dirty start, then 15 seconds of fast process, back to the reveal. Loop the last frame into the first.","\"This is the same car.\" on screen over the clean shot","Reveal-first beats before-first. People stay to see how. The loop makes them watch twice."],
+  ["Satisfying ASMR detail, no music","35mm close-ups: foam cannon, brush in vents, extractor pulling dirty water, steam on leather. Clip a mic to the tool.","Real sound only, turned up. 1–2 sec per shot. 25–30 seconds total.","None. First frame is the extractor hitting a stain.","Original audio is getting pushed in 2026, and this is the most watched format in detailing."],
+  ["What $300 gets you","Walk the car with your phone on a gimbal, call out each step on camera as you do it.","Price on screen at the start, checklist ticking off on screen as you go.","\"What a $300 detail actually includes\"","Answers the question every customer has. It gets saved and sent to people who need a detail."],
+  ["Gross car of the month","Phone, vertical, your real reaction opening the door.","Reaction first, then a 10-second sped-up clean, then the result. Text the customer for OK before posting.","\"I wasn't ready for this one.\"","Reaction plus disgust plus payoff is the strongest hook in car content. People send it to the friend with the dirty car."],
+  ["Yes… but (detailing)","Split screen: left the dream (\"own your own business\"), right the reality (4 AM, 110° in the van, scrubbing car seats).","Same timing both sides. Funny, not complaining.","\"Yes, I'm my own boss… but\"","The \"Yes… but\" split is a current trend and it makes the business feel real."],
+  ["Surf session short film","16mm low and wide from the sand. 120p on the best wave. One shot of waxing the board and one of the walk back.","40 seconds. Music drop on the best wave. Film grain. No talking.","Best 1.5 seconds of the session first, then cut back to the start","Surf content gets sent. One great wave first keeps people for the whole clip."],
+  ["Skate line, one take","Follow cam on a board or a friend's, 16mm close to the ground.","Real sound of the wheels. No cuts if you land it.","Open mid-trick","One-take clips get replays, and replays count as watch time."],
+  ["Netflix-doc style: the business","Interview-style: sit by a window, look off-camera, 35mm. B-roll of the van, early mornings, the logo.","Letterbox crop, cinematic music, lower-third title \"Reflections Perfection, Franklin TN\".","\"I started detailing cars at 17 with $400.\" (use your real story)","Documentary style is a 2026 trend for small businesses. It turns the business into a story people follow."],
+  ["Fit check: one jacket, three ways","Same wall, same light, 35mm. Step in and out of frame.","Jump cut on the beat, label each fit.","\"Rate 1, 2 or 3\"","Asking for a vote gets comments, and comments push it to more people."],
+  ["What God's teaching me this week","Talk to camera at 35mm by a window, 45 seconds max.","Captions. One B-roll clip per sentence (beach, hands on the wheel, sunrise).","Start with the conclusion, not the setup","Faith content gets saved and sent. Short and honest beats preachy."],
+  ["Travel diary, one clip an hour","3 seconds every hour of a trip, always the same framing habit.","In order, one song, the time stamped in the corner.","\"Every hour of 24 hours in [place]\"","Easy to make and the format keeps people watching to the end."],
+  ["Winter Arc: the van at 5 AM","Tripod in the van: alarm, coffee, dark road, first car of the day.","Moody grade, voiceover about why you're doing it. 30 seconds.","\"Winter Arc, day 1\"","The Winter Arc trend is still going into January. Make it a numbered series."]]},
+ silas:{lanes:["Morning Word","Lifestyle","Gym and glow-up","Old money style","Marriage and faith","Building the business"],ideas:[
+  ["Morning Word, one verse","50mm, window light, eye level. Phone on a tripod by the Bible.","One verse on screen, one takeaway, under 45 seconds. Captions. End on the verse reference.","Say the takeaway first: \"You're not behind. You're being built.\"","Short faith clips get saved and sent to friends who need them. Make it a numbered daily series so people come back."],
+  ["Winter Arc: bulk edition","Same angle every week: weigh-in, plate of food, one heavy set.","Numbered series with the weight on screen. Real sound on the last rep.","\"Winter Arc, week 3. Up 5 lb.\" (your real number)","The Winter Arc trend this season is about bulking: heavier lifts, bigger meals. A number that goes up keeps people following."],
+  ["10/10 habits","Six quick clips of your real habits: Bible, sunlight, water, gym, skin, journal.","Each clip 1.5 seconds with the habit as text. End with \"Save this.\"","\"10/10 habits that changed my 2026\"","Self-improvement lists get saved. Saves and watch time are what Instagram is ranking."],
+  ["Old-money fit check","50mm at f/2.8, golden hour, walk toward the camera then turn.","Slow-mo on the turn, warm grade. List the pieces in the caption with words people search for.","\"How to dress old money on a budget\"","People search Instagram by words in captions now. Put \"old money outfit men\" in the caption."],
+  ["Beard grow-out log","Same spot, same light, every 2 weeks from day 0.","Numbered series, \"Day 0 → Day 84\". The last one is the side-by-side.","\"Day 14 of not shaving. It gets ugly before it gets good.\"","Transformation series give people a reason to follow. Week 2 ugliness is relatable."],
+  ["Glow-up, 90 days in 15 seconds","Your Friday progress photos, same frame every time.","Fast flip through every week, then hold on now. One song.","\"90 days of doing everything right.\"","Transformation content still has the highest watch-through of anything in self-improvement."],
+  ["What I learned in 2026","Talk to camera, 35mm, or B-roll of the year with text.","5 lessons, one per beat. Mission trip, marriage, business, gym, faith.","\"Things 2026 taught me at 19\"","Year-end reflection posts are trending right now and it's the one week a year everyone posts them."],
+  ["Day in the life of a 19-year-old agent","Small tripod at 18mm: Bible, calls, gym, dinner with your wife.","Fast cuts with timestamps. No income claims. Talk about the work, not the money.","\"Day in my life: married at 19, running my own agency\"","Day-in-the-life is evergreen. The married-at-19 angle is what makes people stop."],
+  ["Married young, honest","Sit together or alone by a window, 35mm.","One question, one honest answer, 30 seconds.","\"Getting married young was the best decision I made.\"","Strong opinion opener. It gets comments from both sides, and comments push reach."],
+  ["Gym POV","Phone on the bench at chest height, 18mm.","Real sound, one set, text with the weight and the date.","\"POV: you stopped skipping legs\"","Short, loops easily, gets replays."],
+  ["Netflix-doc style: why I sell insurance","Interview style, look off camera, B-roll of calls and notes.","Letterbox crop, cinematic music, your name and \"Spring Hill, TN\" as a lower third.","\"My grandpa's family had nothing when he died. That's why I do this.\" (use your real reason)","Story first, no pitch. Keep it compliant: no income or product claims."],
+  ["Ask me anything Sunday","Stories question box Saturday, film answers Sunday.","Answer 3, one per clip.","Their question on screen","Turns followers into a community. Replies count for the algorithm."]]},
+ duo:[
+  ["I'm Better Than You: the weekly scoreboard","Film your app's Squad screen each Sunday, then each of you gives one excuse.","Numbered series. Loser does the punishment on camera.","\"Week 6. Preston's losing again.\"","A rivalry series with a running score is the best reason for people to follow you both. Use Collab so it posts on both accounts."],
+  ["Two friends, two vibes","Same activity, two styles: old money vs surf. Split screen.","Same timing both sides. Put your handles on screen.","\"Him vs me getting ready for the same dinner\"","Contrast formats get sent to friend groups. Two accounts, double the reach."],
+  ["Yes… but (self-improvement)","Left: the glow-up. Right: the 5 AM alarm, the sauna, the cold plunge.","Funny, not preachy.","\"Yes, we look better… but\"","A current trend that fits your whole app."],
+  ["Rate the fit, strangers decide","Downtown Franklin, ask people to rate both of you, 1–10.","Fast cuts, the score on screen, reveal the winner.","\"We asked strangers who dresses better\"","Street interviews get comments and lots of sends."],
+  ["Trial Reel testing","Every risky idea: post as a Trial Reel first, to non-followers only.","Keep the winners, archive the losers.","—","Trial Reels show it to non-followers first, so a flop doesn't hurt your main account."]]};
+const PLAYBOOK=`<ol><li><b>The first 1.5 seconds decide everything.</b> No intros, no \"hey guys\". Open on the best moment, with text on screen and movement.</li>
+<li><b>Watch time is the #1 signal.</b> Keep most Reels 15–45 seconds and make the end loop back into the start.</li>
+<li><b>Sends beat likes.</b> DM shares count more than likes for reaching new people. Ask yourself: who would send this, and to who?</li>
+<li><b>Captions are search.</b> Write the words people type: \"morning routine for men\", \"car detailing Franklin TN\". 3–5 hashtags max.</li>
+<li><b>Series beat one-offs.</b> Number them (\"Day 14\", \"Week 6\"). People follow to see the next one.</li>
+<li><b>Original sound grows you.</b> Voiceover and real sound for growth. Trending songs for B-roll and fit checks.</li>
+<li><b>Trial Reels</b> for anything risky. If it flops with strangers, archive it.</li>
+<li><b>Post 4 Reels and 1 carousel a week.</b> Stories every day. Reply to every comment in the first hour.</li>
+<li><b>Check every Sunday:</b> 3-second hold rate, average watch time, sends per reach. Make more of what wins.</li></ol>`;
+const WEEK_PLAN={silas:[["Sun","Morning Word + Ask me anything answers"],["Mon","Morning Word"],["Tue","Winter Arc or gym POV"],["Wed","Morning Word"],["Thu","Old-money fit check"],["Fri","Glow-up or beard log"],["Sat","Duo series with Preston"]],
+ preston:[["Sun","What God's teaching me"],["Mon","Detailing reveal"],["Tue","Surf or skate clip"],["Wed","ASMR detail, no music"],["Thu","Fit check"],["Fri","Gross car of the month or $300 breakdown"],["Sat","Duo series with Silas"]]};
+const SHOOT=["Face + physique, same spot, same light","Outfit of the month","Morning routine B-roll","A gym clip with real sound","Golden-hour portrait","Talking-to-camera clip","One Trial Reel test","Duo series episode","10 seconds of B-roll every day (sky, hands, food, road)","Year or month recap carousel"];
 const EATOUT={
  "Legacy":[["Truce","1809 Mallory Ln, Brentwood","Grain power bowls, salmon or grass-fed steak. Closest real-food dinner to Legacy."],["First Watch","Carothers Pkwy, Franklin","Egg-heavy plates, skip the pancakes."],["E+ROSE Wellness Cafe","9200 Carothers Pkwy","Bowls and smoothies. Add protein."],["CoreLife Eatery","401 Cool Springs Blvd","Grain bowl or salad with double chicken or steak."],["Clean Juice","2000 Meridian Blvd","Protein smoothie or acai bowl with protein."],["Chipotle","Cool Springs, Franklin","Double chicken bowl, fajita veggies, salsa."],["Connors Steak & Seafood","Cool Springs, Franklin","Cheat-night steak or fish."]],
  "Cool Springs":[["Flower Child","1560 W McEwen Dr","Bowls with grilled chicken or steak. Easy to double the protein."],["Herban Market","3078 Maddux Way","Prepared foods, bowls and a market for groceries."],["Newk's Eatery","535 Cool Springs Blvd","Salad with grilled chicken."],["P.F. Chang's","Cool Springs Galleria, Franklin","Ginger chicken with broccoli, steamed rice."]],
@@ -1924,7 +2009,10 @@ PG.life=()=>{const v=ui.lv||"Food",p=who();let b="";
   b=`<div class="cnt"><div><b>${posted}/${per.cweek||4}</b><span>Posted this week</span></div><div><b>${(per.content||[]).filter(c=>c.st<3).length}</b><span>In progress</span></div></div>
   ${ro()?"":`<form id="cadd" class="add"><input name="t" placeholder="New video idea" aria-label="Video idea" required><button class="btn go">Add</button></form>`}
   <div class="list">${(per.content||[]).slice().sort((a,b)=>a.st-b.st).map(c=>`<div class="li"><button class="stc s${c.st}" data-a="cst" data-id="${esc(c.id)}" ${ro()?"disabled":""}>${ST[c.st]}</button><span class="t">${esc(c.t)}</span>${ro()?"":`<button class="x2" data-a="cdel" data-id="${esc(c.id)}" aria-label="Remove">×</button>`}</div>`).join("")}</div>
-  <h2>Ideas</h2>${C.ideas.map((it,i)=>fold("ci"+p+i,it[0],`<p><b>Shoot:</b> ${esc(it[1])}</p><p><b>Edit:</b> ${esc(it[2])}</p>${ro()?"":`<button class="btn sm go" data-a="cidea" data-v="${esc(it[0])}">Add to my board</button>`}`)).join("")}
+  <h2>This week's plan</h2><div class="rep">${WEEK_PLAN[p].map(([d,t])=>`<div class="rr"><span>${d}</span><b>${t}</b></div>`).join("")}</div>
+  ${fold("pbk","How to blow up in 2026: the rules",PLAYBOOK)}
+  <h2>Ideas that are working now</h2>${C.ideas.map((it,i)=>fold("ci"+p+i,it[0],`${it[3]&&it[3]!="—"?`<p><b>Hook:</b> ${esc(it[3])}</p>`:""}<p><b>Shoot:</b> ${esc(it[1])}</p><p><b>Edit:</b> ${esc(it[2])}</p>${it[4]?`<p class="mut sm"><b>Why it works:</b> ${esc(it[4])}</p>`:""}${ro()?"":`<button class="btn sm go" data-a="cidea" data-v="${esc(it[0])}">Add to my board</button>`}`)).join("")}
+  <h2>Duo series with ${ME[other()].name}</h2>${CONTENT.duo.map((it,i)=>fold("cd"+p+i,it[0],`${it[3]&&it[3]!="—"?`<p><b>Hook:</b> ${esc(it[3])}</p>`:""}<p><b>Shoot:</b> ${esc(it[1])}</p><p><b>Edit:</b> ${esc(it[2])}</p>${it[4]?`<p class="mut sm"><b>Why it works:</b> ${esc(it[4])}</p>`:""}${ro()?"":`<button class="btn sm go" data-a="cidea" data-v="${esc(it[0])}">Add to my board</button>`}`)).join("")}
   <h2>${fd(day(),{month:"long"})} shoot list</h2><div class="list">${SHOOT.map((s,i)=>`<label class="step ${sh[i]?"done":""}"><input type="checkbox" class="ck" data-shoot="${i}" ${sh[i]?"checked":""} ${ro()?"disabled":""}><span class="t"><b>${s}</b></span></label>`).join("")}</div>
   ${fold("cam"+p,K.cam+" · log settings",`<p class="k">Shoot</p><ul>${K.set.map(s=>`<li>${esc(s)}</li>`).join("")}</ul><p class="k">Edit</p><ul>${K.edit.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`)}`}
  if(v=="Money"){const B=BIZ[p],per=P_(p),ym=day().slice(0,7),mo=per.money||{},cur=mo[ym]||{},t=cur.t??moneyTarget(p,ym),a=cur.a||0;
@@ -2036,7 +2124,7 @@ Object.assign(A,{
  pin(D){Vault.pinKey(D.v)},pinx(){Vault.pinKey("x")},
  chat(){document.getElementById("msgban")?.classList.remove("on");openChat()},gcal(){gcalSheet()},
  gst(D){ui.gst=D.v;render()},
- vbackup(){Vault.backup()},pinclose(){if(page=="glow"){ui.gv="Plan";render()}else{ui.jv="Days";go(page=="journal"?"journal":"today")}},pinrecover(){Vault.recover()},
+ vbackup(){Vault.backup()},pinclose(){if(page=="glow"){ui.gv="Look";render()}else{ui.jv="Days";go(page=="journal"?"journal":"today")}},pinrecover(){Vault.recover()},
  streakinfo(){sheet("How streaks work",`<p><b>A day counts when you finish 80% of that day’s checklist.</b> You don’t have to hit everything. Miss the sauna or one step and you’re still good.</p><p><b>Rough day?</b> Turn on a minimum day: the 5 basics plus half your water still count.</p><p><b>Streak freeze:</b> every perfect 7-day week earns one. It covers a missed day automatically.</p><p><b>T</b> is your daily testosterone score (0–100): sleep, sunlight, steps, lifting, water, screens off, no cheats.</p>`)},
  jphoto(){ui.jv="Photos";go("journal")},
  verse(){document.querySelector(".verse")?.classList.toggle("open")},
