@@ -885,9 +885,16 @@ function migrateP(p){let ch=false;
  return ch}
 function blank(){return{me:null,people:{silas:makePerson("silas"),preston:makePerson("preston")},days:{},nudges:[],iron:{},msgs:{},local:{notes:"",kept:[],ask:"",share:{about:1,routine:1,goals:1,today:0},groc:{}}}}
 let L;
-function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+function load(raw){let s=raw||null;if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
  const b=blank();if(!s)s=b;s.people??=b.people;for(const k of ["silas","preston"]){s.people[k]=Object.assign(makePerson(k),s.people[k]||{});migrateP(s.people[k])}s.days??={};s.nudges??=[];s.iron??={};s.local=Object.assign(b.local,s.local||{});return s}
-let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}},150)}
+/* Saving: the phone's large storage (IndexedDB) first, with a small copy in localStorage while it fits. */
+let saveT,idbOK=true;function trimOld(){const cut=addD(day(),-30);for(const k in L.days){const x=L.days[k];if(x.date<cut&&x.ci?.img){x.ci.img="";x.ci.trim=1}}}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{trimOld();const j=JSON.stringify(L);
+ if(idbOK)idb("state","readwrite",st=>st.put({at:Date.now(),j},"L")).catch(()=>{idbOK=false});
+ try{localStorage.setItem(KEY,j)}catch(e){try{localStorage.removeItem(KEY)}catch(_){}}},150)}
+addEventListener("pagehide",()=>{try{clearTimeout(saveT);const j=JSON.stringify(L);idb("state","readwrite",st=>st.put({at:Date.now(),j},"L")).catch(()=>{});localStorage.setItem(KEY,j)}catch(e){}});
+async function loadState(){let raw=null;try{const r=await Promise.race([idb("state","readonly",st=>st.get("L")),new Promise(ok=>setTimeout(()=>ok(null),1500))]);if(r?.j)raw=JSON.parse(r.j)}catch(e){idbOK=false}
+ if(!raw){try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}}return load(raw)}
 const P_=id=>L.people[id];
 const dkey=(p,d)=>p+"_"+d;
 function getDay(p,d){return L.days[dkey(p,d)]||{p,date:d,done:{},water:0,tasks:[],sets:{},trained:0,sleep:0,cheat:0,rec:{},updatedAt:0}}
@@ -961,7 +968,8 @@ function onRemote(path,s){if(!s.exists){if(!s.metadata?.fromCache&&mine(path)){d
  save();soft()}
 function sub(path){if(!db||subs[path])return;try{subs[path]=db.doc(path).onSnapshot(s=>onRemote(path,s),()=>{})}catch(e){}}
 function subAll(){if(!db||!L.me)return;subMsgs();for(const p of ["silas","preston"])sub("squad/"+p);
- if(!subs.days){try{subs.days=db.collection("days").onSnapshot(qs=>{for(const d of qs.docs){const r=JSON.parse(JSON.stringify(d.data()));if(!r?.p||!r?.date)continue;const id=dkey(r.p,r.date);if(mergeDay(id,r)&&r.p==L.me){dirty.add("days/"+id)}}flush();for(const k in L.days){const x=L.days[k];if(x.p==L.me)recordHist(L.me,x.date)}save();soft()},()=>{})}catch(e){}}
+ if(!subs.days&&HOSTED&&!L.local.backfill){db.collection("days").get().then(qs=>{for(const d of qs.docs){const r=JSON.parse(JSON.stringify(d.data()));if(r?.p&&r?.date)mergeDay(dkey(r.p,r.date),r)}L.local.backfill=Date.now();save();soft()}).catch(()=>{})}
+ if(!subs.days){try{subs.days=(HOSTED?db.collection("days").where("date",">=",addD(day(),-45)):db.collection("days")).onSnapshot(qs=>{for(const d of qs.docs){const r=JSON.parse(JSON.stringify(d.data()));if(!r?.p||!r?.date)continue;const id=dkey(r.p,r.date);if(mergeDay(id,r)&&r.p==L.me){dirty.add("days/"+id)}}flush();for(const k in L.days){const x=L.days[k];if(x.p==L.me)recordHist(L.me,x.date)}save();soft()},()=>{})}catch(e){}}
  subIron();if(!subs.nudges){try{subs.nudges=db.collection("nudges").where("to","==",L.me).onSnapshot(qs=>{L.nudges=qs.docs.map(d=>({...d.data(),id:d.data().id||d.id}));save();soft()},()=>{})}catch(e){}}}
 function touch(path){if(path.startsWith("squad/"))L.people[path.slice(6)].updatedAt=Date.now();else{const k=path.slice(5);if(L.days[k])L.days[k].updatedAt=Date.now()}
  dirty.add(path);save();flush()}
@@ -1040,7 +1048,7 @@ function cover(x,H=300){const W=300,[bg,fg,ac]=x.p,r=rng(hash(x.id));let g="";
  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect width="${W}" height="${H}" fill="${bg}"/>${g}</svg>`}
 
 /* ========== Local photo stores (stay on this phone) ========== */
-const DB={vision:["p01-vision","p",{keyPath:"id"}],closet:["p01-closet","s"],covers:["p01-covers","c"],vault:["p01-vault","p",{keyPath:"id"}],vaultMeta:["p01-vault","m"]};
+const DB={state:["p01-state","s"],vision:["p01-vision","p",{keyPath:"id"}],closet:["p01-closet","s"],covers:["p01-covers","c"],vault:["p01-vault","p",{keyPath:"id"}],vaultMeta:["p01-vault","m"]};
 function openDB(name){return new Promise((ok,no)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>{const d=r.result;if(name=="p01-vault"){d.createObjectStore("p",{keyPath:"id"});d.createObjectStore("m")}else{const x=Object.values(DB).find(v=>v[0]==name);d.createObjectStore(x[1],x[2])}};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 async function idb(k,mode,fn){const [name,st]=DB[k],d=await openDB(name);return new Promise((ok,no)=>{const t=d.transaction(st,mode),r=fn(t.objectStore(st));t.oncomplete=()=>{d.close();ok(r&&r.result)};t.onerror=()=>{d.close();no(t.error)}})}
 async function idbAll(k){const [keys,vals]=await Promise.all([idb(k,"readonly",s=>s.getAllKeys()),idb(k,"readonly",s=>s.getAll())]);return keys.map((x,i)=>[x,vals[i]])}
@@ -1354,7 +1362,7 @@ const Vault=(()=>{let key=null,items=[],kind="Face",picking=false,meta=null,stat
   if(!key)return pinView();
   const A=items.filter(x=>x.kind===kind);
   return `${seg("vkind",["Face","Physique"],kind)}<div class="row2"><label class="btn go">Take today's photo<input type="file" accept="image/*" capture="${kind=="Face"?"user":"environment"}" data-vfile hidden></label><label class="btn ghost">From library<input type="file" accept="image/*" data-vfile hidden></label></div>
-  ${A.length?`<div class="pics">${A.slice().reverse().map(x=>`<button data-a="vopen" data-id="${esc(x.id)}" aria-label="Photo from ${new Date(x.at).toLocaleDateString()}"><img src="${esc(x.src)}" alt=""></button>`).join("")}</div>`:'<p class="mut" style="margin-top:12px">No photos yet.</p>'}<div class="row2"><button class="btn sm go" data-a="compare">Before / after</button><button class="btn sm ghost" data-a="vlock">Lock</button></div>`}
+  ${A.length?`<div class="pics">${A.slice().reverse().map(x=>`<button data-a="vopen" data-id="${esc(x.id)}" aria-label="Photo from ${new Date(x.at).toLocaleDateString()}"><img src="${esc(x.src)}" alt=""></button>`).join("")}</div>`:'<p class="mut" style="margin-top:12px">No photos yet.</p>'}<div class="row2"><button class="btn sm go" data-a="compare">Before / after</button><button class="btn sm ghost" data-a="vlock">Lock</button></div><button class="btn sm ghost wide" style="margin-top:8px" data-a="vbackup">Save all photos to my camera roll</button><p class="mut sm" style="margin:6px 2px 0">Photos live only on this phone. Back them up once a month.</p>`}
  let pin="",stage=null,first="",perr="",fails=0,waitTill=0,working=false;
  function pinStage(){return stage||(meta?"enter":"new")}
  function pinView(){const st=pinStage(),t={enter:"Enter passcode",new:"Create a 4-digit passcode",confirm:"Type it again"}[st];
@@ -1383,7 +1391,10 @@ const Vault=(()=>{let key=null,items=[],kind="Face",picking=false,meta=null,stat
   sheet("Quick check-in",`<p class="mut" style="margin:0">${new Date().toLocaleString("en-US",{weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})}</p><form id="phq"><label class="f">Weight today (optional)<input name="w" type="number" inputmode="decimal" step="0.1" placeholder="lb"></label><p class="f" style="margin:14px 0 0">How do you look and feel?</p><div class="feel">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="feel" value="${n}"><span>${n}</span></label>`).join("")}</div><label class="f">Note (optional)<input name="note" placeholder="Pumped, bloated, new haircut…"></label><button class="btn go wide" style="margin-top:14px">Save photo</button></form>`)});
  async function commit(meta){if(!pending)return;const {f,k}=pending;pending=null;try{const src=await toData(await shrink(f,1080)),o={kind,at:Date.now(),src,...meta},r={id:uid()+uid(),...await seal(o,k)};await idb("vault","readwrite",s=>s.put(r));if(key!==k)return;items.push({id:r.id,...o});render();toast("Saved")}catch(x){toast("That photo didn't save")}}
  document.addEventListener("visibilitychange",()=>{if(document.hidden&&!picking&&key){lock();if(page=="glow"||page=="journal")render()}});
- return {view,lock,commit,pinKey,list:()=>items.slice(),kind(k){kind=k;render()},
+ async function backup(){if(!items.length)return toast("No photos yet");const files=await Promise.all(items.map(async(x,i)=>{const b=await (await fetch(x.src)).blob();return new File([b],`ibty-${x.kind||"photo"}-${new Date(x.at).toISOString().slice(0,10)}-${i+1}.jpg`,{type:"image/jpeg"})}));
+  try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files});return}}catch(e){if(e.name=="AbortError")return}
+  for(const f of files){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}toast("Photos saved")}
+ return {view,lock,commit,pinKey,backup,list:()=>items.slice(),kind(k){kind=k;render()},
   open(id){const x=items.find(x=>x.id==id);if(x)sheet(new Date(x.at).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}),`<p class="mut" style="margin:0">${new Date(x.at).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}${x.w?" · "+x.w+" lb":""}${x.feel?" · feel "+x.feel+"/5":""}</p>${x.note?`<p>${esc(x.note)}</p>`:""}<img class="demo" src="${esc(x.src)}" alt=""><button class="btn ghost warn" style="margin-top:12px" data-a="vdel" data-id="${esc(id)}">Delete photo</button>`)},
   async del(id){if(!await confirmIt("Delete this photo? This can't be undone.","Delete"))return;await idb("vault","readwrite",s=>s.delete(id));items=items.filter(x=>x.id!==id);closeSheet();render()}}})();
 
@@ -1892,7 +1903,7 @@ async function ironDone(){const k=monday(day())+"_"+L.me,doc=L.iron[k];if(!doc)r
 /* Messages between the two of you */
 const msgsAll=()=>Object.values(L.msgs||{}).sort((a,b)=>a.at-b.at);
 const unread=()=>msgsAll().filter(m=>m.to==L.me&&m.at>(L.local.msgSeen||0)).length;
-function subMsgs(){if(!db||subs.msgs)return;try{subs.msgs=db.collection("msgs").onSnapshot(qs=>{L.msgs=L.msgs||{};let nw=false,first=!subMsgs.ready;subMsgs.ready=1;const fresh=[];for(const d of qs.docs){const r=d.data();if(r?.id&&!L.msgs[r.id]){L.msgs[r.id]=JSON.parse(JSON.stringify(r));nw=true;if(r.to==L.me&&!first)fresh.push(r)}}if(nw){save();if(ui.chat)paintChat();else{soft();const m=fresh.pop();if(m)msgBanner(m)}}appBadge()},()=>{})}catch(e){}}
+function subMsgs(){if(!db||subs.msgs)return;try{subs.msgs=(HOSTED?db.collection("msgs").where("at",">=",Date.now()-60*864e5):db.collection("msgs")).onSnapshot(qs=>{L.msgs=L.msgs||{};let nw=false,first=!subMsgs.ready;subMsgs.ready=1;const fresh=[];for(const d of qs.docs){const r=d.data();if(r?.id&&!L.msgs[r.id]){L.msgs[r.id]=JSON.parse(JSON.stringify(r));nw=true;if(r.to==L.me&&!first)fresh.push(r)}}if(nw){save();if(ui.chat)paintChat();else{soft();const m=fresh.pop();if(m)msgBanner(m)}}appBadge()},()=>{})}catch(e){}}
 function chatHTML(){const M=msgsAll().slice(-80);let last="";return M.map(m=>{const d=new Date(m.at).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}),hd=d!==last?`<p class="cday">${d}</p>`:"";last=d;return hd+`<div class="bub ${m.from==L.me?"me":"them"}" style="--c:${ME[m.from].col}"><span>${esc(m.text)}</span><small>${new Date(m.at).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</small></div>`}).join("")||`<p class="mut" style="text-align:center;margin:30px 0">Say something to ${ME[other()].name}.</p>`}
 function appBadge(){try{const n=unread();if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
 function msgBanner(m){let b=document.getElementById("msgban");if(!b){b=document.createElement("div");b.id="msgban";document.body.appendChild(b)}
@@ -1925,6 +1936,7 @@ Object.assign(A,{
  pin(D){Vault.pinKey(D.v)},pinx(){Vault.pinKey("x")},
  chat(){document.getElementById("msgban")?.classList.remove("on");openChat()},gcal(){gcalSheet()},
  gst(D){ui.gst=D.v;render()},
+ vbackup(){Vault.backup()},
  jphoto(){ui.jv="Photos";go("journal")},
  verse(){document.querySelector(".verse")?.classList.toggle("open")},
  minday(){changeDay(x=>{x.min=x.min?0:1})},
@@ -1985,8 +1997,9 @@ setInterval(()=>{const c=$("#cicd"),box=c?.closest(".ci");if(!c)return;const w=t
 setInterval(()=>{const b=$("#bedcd");if(b){const h=bedLine();if(h)b.innerHTML=h}},30000);
 
 /* ========== Boot ========== */
-L=load();if(L.me)for(const k in L.days){const x=L.days[k];if(x.p==L.me)recordHist(L.me,x.date)}render();Weather.get();
-(async()=>{const fb=await startFirebase();if(fb){db=fb;syncState="Synced";subAll();soft();return}
+L=load();(async()=>{L=await loadState();if(L.me)for(const k in L.days){const x=L.days[k];if(x.p==L.me)recordHist(L.me,x.date)}render();Weather.get();save();
+ try{if(HOSTED&&navigator.storage?.persist)navigator.storage.persist()}catch(e){}
+ const fb=await startFirebase();if(fb){db=fb;syncState="Synced";subAll();soft();return}
  window.claude?.use?.("db").then(d=>{if(!d){syncState="Local only";return}db=d;syncState="Synced";subAll();soft()}).catch(()=>{})})();
 setInterval(()=>Weather.get(),18e5);
 }
