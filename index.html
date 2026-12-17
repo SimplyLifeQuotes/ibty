@@ -27,7 +27,7 @@ header .mark i{font-style:normal;color:var(--me)}
 .av.s{background:#2D5BFF}.av.p{background:#FF3D2E}
 .back{border:0;background:none;color:var(--ink);font:600 16px Archivo,system-ui,sans-serif;min-height:44px;padding:0 8px 0 0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin-right:auto}
 main{max-width:680px;margin:auto;padding:0 16px calc(110px + env(safe-area-inset-bottom))}
-main.in{animation:rise .32s cubic-bezier(.2,.8,.2,1)}
+main.in{animation:fadein .18s ease-out}@keyframes fadein{from{opacity:.4}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px max(6px,calc((100% - 680px)/2)) calc(6px + env(safe-area-inset-bottom))}
 nav button{border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11px Archivo,system-ui,sans-serif;min-height:52px;cursor:pointer}
@@ -329,7 +329,7 @@ details.fold .in ol,details.fold .in ul{padding-left:20px;margin:4px 0 6px}detai
 .ba .aft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ba input{position:absolute;inset:auto 0 10px 0;width:90%;margin:auto;background:none;accent-color:#fff}
 /* motion */
-main.in>*{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+main.in>*{animation:none}
 main.in>*:nth-child(2){animation-delay:.03s}main.in>*:nth-child(3){animation-delay:.06s}main.in>*:nth-child(4){animation-delay:.09s}main.in>*:nth-child(5){animation-delay:.12s}main.in>*:nth-child(6){animation-delay:.15s}
 nav button.on i{animation:bump .35s}
 @keyframes bump{50%{transform:scale(1.12)}}
@@ -506,6 +506,12 @@ input,select,textarea{font-size:16px!important}
 .mb-t{flex:1;min-width:0;display:flex;flex-direction:column}.mb-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut);font-size:14px}
 .mb-r{background:var(--me);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:14px}
 @media (max-width:430px){header .who .wn{display:none}header .who{padding:3px!important;gap:0!important}}
+
+.wxc{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.75}
+.wxfx{display:none}
+.pinforgot{background:none;border:0;color:var(--mut);font:600 13px Archivo,system-ui,sans-serif;text-decoration:underline;margin:-4px 0 12px;cursor:pointer}
+nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg)!important}
+.pk{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 </style>
 <script>
 {
@@ -1110,12 +1116,28 @@ function weekCheats(p){const c={drink:0,meal:0,dessert:0},m=monday(day());for(le
 function ironFor(to){const k=monday(day())+"_"+to;return (L.iron||{})[k]}
 function wxFx(w,sun){if(!w)return "";const c=w.code,now=new Date(),h=now.getHours()+now.getMinutes()/60,night=sun&&(h<sun.rise||h>sun.set);
  const k=c>=95?"storm":(c>=51&&c<=67)||(c>=80&&c<=82)?"rain":(c>=71&&c<=77)||c==85||c==86?"snow":c==45||c==48||c==3?"cloud":c==2?"part":night?"night":"sun";
- let inner="";if(k=="sun")inner='<i class="fx-sun"></i>';
- else if(k=="night")inner='<i class="fx-moon"></i>'+Array.from({length:9},(_,i)=>`<i class="fx-star" style="left:${8+i*11}%;top:${12+(i*37)%55}%;animation-delay:${i*.4}s"></i>`).join("");
- else if(k=="part")inner='<i class="fx-sun small"></i><i class="fx-cloud c1"></i>';
- else if(k=="cloud")inner='<i class="fx-cloud c1"></i><i class="fx-cloud c2"></i>';
- else{const n=k=="snow"?22:28;inner=(k!="snow"?'<i class="fx-cloud c1"></i>':"")+Array.from({length:n},(_,i)=>`<i class="fx-${k=="snow"?"flake":"drop"}" style="left:${(i*37)%100}%;animation-delay:${((i*0.37)%1.6).toFixed(2)}s;animation-duration:${k=="snow"?(4+(i%5)*.6):(0.9+(i%4)*.15)}s"></i>`).join("")+(k=="storm"?'<i class="fx-flash"></i>':"")}
- return `<div class="wxfx ${k}" aria-hidden="true">${inner}</div>`}
+ return `<canvas id="wxc" class="wxc" data-k="${k}" aria-hidden="true"></canvas>`}
+/* Weather engine: one canvas, ~30 fps, pauses when hidden or off screen */
+const WX=(()=>{let k="",P=[],clouds=[],cloudImg=null,last=0,flash=0,W=0,H=0,dpr=1,t0=performance.now();
+ function cloudSprite(){const c=document.createElement("canvas");c.width=360;c.height=150;const g=c.getContext("2d");
+  const puffs=[[90,95,62],[150,70,70],[215,85,60],[270,100,48],[60,110,40],[180,110,70]];for(const [x,y,r] of puffs){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,"rgba(255,255,255,.55)");gr.addColorStop(.6,"rgba(255,255,255,.22)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}return c}
+ function init(kind){k=kind;P=[];clouds=[];const n=kind=="rain"||kind=="storm"?90:kind=="snow"?70:kind=="night"?45:0;
+  for(let i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,z:.4+Math.random()*.6,s:Math.random()*6.28});
+  if(["cloud","part","rain","storm"].includes(kind)){cloudImg=cloudImg||cloudSprite();const m=kind=="part"?2:kind=="cloud"?4:3;for(let i=0;i<m;i++)clouds.push({x:Math.random()*W*1.2-W*.2,y:(10+Math.random()*70)*dpr,sc:(.7+Math.random()*.7)*dpr,v:(.06+Math.random()*.08)*dpr,a:kind=="part"?.7:.45+Math.random()*.35})}}
+ function frame(ts){requestAnimationFrame(frame);if(ts-last<33)return;last=ts;const c=document.getElementById("wxc");if(!c||document.hidden)return;
+  const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  dpr=Math.min(devicePixelRatio||1,2);const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(w!==W||h!==H||c.width!==w){W=w;H=h;c.width=w;c.height=h;k=""}
+  if(c.dataset.k!==k)init(c.dataset.k);const g=c.getContext("2d"),t=(ts-t0)/1000;g.clearRect(0,0,W,H);
+  if(k=="sun"||k=="part"){const cx=W*.86,cy=H*.08,R=Math.max(W,H)*.75;const gl=g.createRadialGradient(cx,cy,0,cx,cy,R*.55);gl.addColorStop(0,"rgba(255,244,214,.55)");gl.addColorStop(.25,"rgba(255,230,170,.22)");gl.addColorStop(1,"rgba(255,220,150,0)");g.fillStyle=gl;g.fillRect(0,0,W,H);
+   g.save();g.translate(cx,cy);g.rotate(t*.04);for(let i=0;i<14;i++){g.rotate(Math.PI*2/14);const a=.05+.035*Math.sin(t*.8+i*1.7);const gr=g.createLinearGradient(0,0,R,0);gr.addColorStop(0,`rgba(255,248,225,${a})`);gr.addColorStop(1,"rgba(255,248,225,0)");g.fillStyle=gr;g.beginPath();g.moveTo(0,0);g.lineTo(R,-R*.045);g.lineTo(R,R*.045);g.closePath();g.fill()}g.restore()}
+  if(k=="night"){const mx=W*.84,my=H*.16,mg=g.createRadialGradient(mx,my,0,mx,my,80*dpr);mg.addColorStop(0,"rgba(255,255,255,.35)");mg.addColorStop(.18,"rgba(255,255,255,.12)");mg.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=mg;g.fillRect(0,0,W,H);
+   for(const p of P){const a=.25+.55*Math.abs(Math.sin(t*.9*p.z+p.s));g.fillStyle=`rgba(255,255,255,${a})`;g.beginPath();g.arc(p.x,p.y*.7,p.z*1.3*dpr,0,7);g.fill()}}
+  for(const cl of clouds){cl.x+=cl.v;if(cl.x>W)cl.x=-360*cl.sc;g.globalAlpha=cl.a;g.drawImage(cloudImg,cl.x,cl.y,360*cl.sc,150*cl.sc)}g.globalAlpha=1;
+  if(k=="rain"||k=="storm"){g.lineCap="round";const wind=.18;for(const p of P){const len=(10+p.z*16)*dpr,sp=(9+p.z*12)*dpr;p.y+=sp;p.x+=sp*wind;if(p.y>H){p.y=-len;p.x=Math.random()*W*1.1-W*.1}
+    g.strokeStyle=`rgba(255,255,255,${.12+p.z*.28})`;g.lineWidth=(.6+p.z*.8)*dpr;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-len*wind,p.y-len);g.stroke()}}
+  if(k=="snow"){for(const p of P){p.y+=(.4+p.z*1.1)*dpr;p.x+=Math.sin(t+p.s)*.35*dpr;if(p.y>H){p.y=-6;p.x=Math.random()*W}const rr=(1+p.z*2.2)*dpr;const sg=g.createRadialGradient(p.x,p.y,0,p.x,p.y,rr);sg.addColorStop(0,`rgba(255,255,255,${.5+p.z*.4})`);sg.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=sg;g.beginPath();g.arc(p.x,p.y,rr,0,7);g.fill()}}
+  if(k=="storm"){if(flash<=0&&Math.random()<.004)flash=1;if(flash>0){g.fillStyle=`rgba(255,255,255,${flash*.28})`;g.fillRect(0,0,W,H);flash-=.08}}}
+ requestAnimationFrame(frame);return{}})();
 PG.today=()=>{const me=P_(L.me),td=day(),d=ui.pd,x=getDay(L.me,d),xp=totalXP(L.me),lv=lvlFrom(xp),fl=lvlFloor(lv),nx=lvlFloor(lv+1),sc=dayScore(L.me,d),sun=sunTimes(td),stk=streak(L.me),rk=rankInfo(L.me),ts=tscore(L.me,d);
  const wGoal=me.water||128,wp=Math.min(100,Math.round(x.water/wGoal*100)),steps=visibleSteps(L.me,d,x),wk=workoutToday(L.me,d),vs=verseOf(td),wx=Weather.now(),o=other();
  const nudges=(L.nudges||[]).filter(n=>!n.seen),btl=me.bottle||(L.me=="silas"?64:43),tmr=getDay(L.me,addD(td,1)),wc=weekCheats(L.me),ir=ironFor(L.me),yd=addD(td,-1),fz=freezes(L.me),bl=bedLine();
@@ -1367,7 +1389,7 @@ const Vault=(()=>{let key=null,items=[],kind="Face",picking=false,meta=null,stat
  function pinStage(){return stage||(meta?"enter":"new")}
  function pinView(){const st=pinStage(),t={enter:"Enter passcode",new:"Create a 4-digit passcode",confirm:"Type it again"}[st];
   return `<div class="pinbox" id="pinbox"><svg class="pinlock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><p class="pint">${t}</p><div class="pindots" aria-live="polite" aria-label="${pin.length} of 4 digits">${[0,1,2,3].map(i=>`<i class="${i<pin.length?"on":""}"></i>`).join("")}</div><p class="pine" role="alert">${perr||(st=="new"?"Locks your progress photos on this phone. There's no reset, so pick one you'll remember.":"")}</p>
-  <div class="pinpad">${["1","2","3","4","5","6","7","8","9","","0","x"].map(d=>d==""?"<span></span>":d=="x"?`<button class="pk pkx" data-a="pinx" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h10a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 18H9l-6-6z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>`:`<button class="pk" data-a="pin" data-v="${d}">${d}</button>`).join("")}</div></div>`}
+  ${st=="enter"&&!working?`<button class="pinforgot" data-a="pinrecover">Forgot it? Find my passcode</button>`:""}<div class="pinpad">${["1","2","3","4","5","6","7","8","9","","0","x"].map(d=>d==""?"<span></span>":d=="x"?`<button class="pk pkx" data-a="pinx" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h10a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 18H9l-6-6z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>`:`<button class="pk" data-a="pin" data-v="${d}">${d}</button>`).join("")}</div></div>`}
  function paint(){const b=document.getElementById("pinbox");if(!b)return render();morph(b.parentNode,b.parentNode.innerHTML.replace(b.outerHTML,pinView()))}
  function shake(){requestAnimationFrame(()=>{const d=document.querySelector(".pindots");if(d){d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")}})}
  async function pinDone(){const st=pinStage(),p=pin;pin="";
@@ -1376,10 +1398,18 @@ const Vault=(()=>{let key=null,items=[],kind="Face",picking=false,meta=null,stat
    working=true;perr="Setting up…";paint();const salt=b64(crypto.getRandomValues(new Uint8Array(16))),k=await derive(p,salt),m={salt,check:await seal("ok",k),pin:true};await idb("vaultMeta","readwrite",s=>s.put(m,"meta"));meta=m;key=k;items=[];stage=null;first="";perr="";working=false;return render()}
   if(Date.now()<waitTill){perr="Wait a few seconds.";paint();return shake()}
   working=true;perr="Unlocking…";paint();try{const k=await derive(p,meta.salt);await openRec(meta.check,k);key=k;fails=0}catch(x){working=false;fails++;if(fails>=5){waitTill=Date.now()+30000;fails=0;perr="Too many tries. Wait 30 seconds."}else perr="Wrong passcode.";paint();return shake()}
-  const raw=await idb("vault","readonly",s=>s.getAll());items=(await Promise.all(raw.map(async r=>({id:r.id,...await openRec(r)})))).sort((a,b)=>a.at-b.at);working=false;perr="";render()}
+  const raw=await idb("vault","readonly",s=>s.getAll());items=(await Promise.all(raw.map(async r=>{try{return {id:r.id,...await openRec(r)}}catch(e){return null}}))).filter(Boolean).sort((a,b)=>a.at-b.at);working=false;perr="";render()}
  function dots(){const b=document.getElementById("pinbox");if(!b)return paint();b.querySelectorAll(".pindots i").forEach((e,i)=>e.classList.toggle("on",i<pin.length));const e=b.querySelector(".pine");if(e&&perr!==null)e.textContent=perr||(pinStage()=="new"?"Locks your progress photos on this phone. There's no reset, so pick one you'll remember.":"")}
  function pinKey(d){if(working)return;if(d=="x"){pin=pin.slice(0,-1);return dots()}if(pin.length>=4)return;pin+=d;perr="";dots();if(pin.length==4)setTimeout(pinDone,120)}
  document.addEventListener("keydown",e=>{if(!document.getElementById("pinbox")||$("#sheet").classList.contains("open"))return;if(/^\d$/.test(e.key)){e.preventDefault();pinKey(e.key)}else if(e.key=="Backspace"){e.preventDefault();pinKey("x")}});
+ let recovering=false;
+ async function recover(){if(recovering||!meta)return;recovering=true;working=true;const t0=Date.now();
+  for(let i=0;i<10000;i++){if(!document.getElementById("pinbox")){recovering=false;working=false;return}
+   const p=String(i).padStart(4,"0");try{const k=await derive(p,meta.salt);await openRec(meta.check,k);key=k;recovering=false;
+    const raw=await idb("vault","readonly",s=>s.getAll());items=(await Promise.all(raw.map(async r=>{try{return {id:r.id,...await openRec(r)}}catch(e){return null}}))).filter(Boolean).sort((a,b)=>a.at-b.at);working=false;perr="";render();
+    sheet("Found it",`<p class="big" style="font-size:44px;margin:6px 0">${p}</p><p class="mut">That's your photo passcode. Write it down somewhere safe.</p>`);return}catch(e){}
+   if(i%20==0){const e=document.querySelector(".pine");if(e){const per=(Date.now()-t0)/(i+1),left=Math.round(per*(10000-i)/60000);e.textContent=`Searching… ${Math.round(i/100)}% · about ${left} min left. Keep the app open.`}}}
+  recovering=false;working=false;perr="No match found.";paint()}
  function lock(){key=null;items=[];pin="";perr=""}
  document.addEventListener("submit",async e=>{if(e.target.id!="vform")return;e.preventDefault();const p=$("#vp1").value,err=t=>$("#verr").textContent=t;
   if(!meta){if(p.length<8)return err("Use at least 8 characters.");if(p!==$("#vp2").value)return err("Those don't match.");const salt=b64(crypto.getRandomValues(new Uint8Array(16))),k=await derive(p,salt),m={salt,check:await seal("ok",k)};await idb("vaultMeta","readwrite",s=>s.put(m,"meta"));meta=m;key=k;items=[];return render()}
@@ -1394,7 +1424,7 @@ const Vault=(()=>{let key=null,items=[],kind="Face",picking=false,meta=null,stat
  async function backup(){if(!items.length)return toast("No photos yet");const files=await Promise.all(items.map(async(x,i)=>{const b=await (await fetch(x.src)).blob();return new File([b],`ibty-${x.kind||"photo"}-${new Date(x.at).toISOString().slice(0,10)}-${i+1}.jpg`,{type:"image/jpeg"})}));
   try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files});return}}catch(e){if(e.name=="AbortError")return}
   for(const f of files){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}toast("Photos saved")}
- return {view,lock,commit,pinKey,backup,list:()=>items.slice(),kind(k){kind=k;render()},
+ return {view,lock,commit,pinKey,backup,recover,list:()=>items.slice(),kind(k){kind=k;render()},
   open(id){const x=items.find(x=>x.id==id);if(x)sheet(new Date(x.at).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}),`<p class="mut" style="margin:0">${new Date(x.at).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}${x.w?" · "+x.w+" lb":""}${x.feel?" · feel "+x.feel+"/5":""}</p>${x.note?`<p>${esc(x.note)}</p>`:""}<img class="demo" src="${esc(x.src)}" alt=""><button class="btn ghost warn" style="margin-top:12px" data-a="vdel" data-id="${esc(id)}">Delete photo</button>`)},
   async del(id){if(!await confirmIt("Delete this photo? This can't be undone.","Delete"))return;await idb("vault","readwrite",s=>s.delete(id));items=items.filter(x=>x.id!==id);closeSheet();render()}}})();
 
@@ -1408,7 +1438,7 @@ function confirmIt(msg,ok="OK"){return new Promise(res=>{confirmCb=res;sheet("Ar
 const busy=()=>document.activeElement?.matches?.("input:not([type=checkbox]):not([type=range]),textarea,select")||$("#sheet").classList.contains("open");
 let softT;function soft(){clearTimeout(softT);softT=setTimeout(()=>{if(!busy())render()},120)}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}a.remove();return ok}}
-function go(p){if(!PG[p])p="today";ui.scroll[page]=scrollY;page=p;closeSheet();if(p!="glow"&&p!="journal")Vault.lock();lastRendered="";render();const m=$("#main");m.classList.remove("in");void m.offsetWidth;m.classList.add("in");clearTimeout(go.t);go.t=setTimeout(()=>m.classList.remove("in"),650);scrollTo(0,ui.scroll[p]||0)}
+function go(p){if(!PG[p])p="today";ui.scroll[page]=scrollY;page=p;closeSheet();if(p!="glow"&&p!="journal")Vault.lock();lastRendered="";render();const m=$("#main");m.classList.remove("in");void m.offsetWidth;m.classList.add("in");clearTimeout(go.t);go.t=setTimeout(()=>m.classList.remove("in"),220);scrollTo(0,ui.scroll[p]||0)}
 let lastDay=day();
 /* Patch the DOM in place instead of rebuilding it: no flashing, no replayed animations, focus and images kept. */
 function morph(el,html){const t=document.createElement(el.tagName=="svg"?"div":el.tagName);t.innerHTML=html;patchKids(el,t)}
@@ -1429,7 +1459,7 @@ function patchNode(a,b){if(a.nodeType===3||a.nodeType===8){if(a.nodeValue!==b.no
  patchKids(a,b)}
 let lastRendered="";
 /* No zooming: block double-tap and pinch zoom everywhere */
-(()=>{let last=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-last<350&&!e.target.closest("input,textarea,select,[contenteditable]")){e.preventDefault()}last=n},{passive:false});
+(()=>{let last=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-last<300&&!e.target.closest("button,a,label,input,textarea,select,summary,[data-a],[data-go],[contenteditable]")){e.preventDefault()}last=n},{passive:false});
  for(const ev of ["gesturestart","gesturechange","gestureend"])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
  document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
  document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();
@@ -1936,7 +1966,7 @@ Object.assign(A,{
  pin(D){Vault.pinKey(D.v)},pinx(){Vault.pinKey("x")},
  chat(){document.getElementById("msgban")?.classList.remove("on");openChat()},gcal(){gcalSheet()},
  gst(D){ui.gst=D.v;render()},
- vbackup(){Vault.backup()},
+ vbackup(){Vault.backup()},pinrecover(){Vault.recover()},
  jphoto(){ui.jv="Photos";go("journal")},
  verse(){document.querySelector(".verse")?.classList.toggle("open")},
  minday(){changeDay(x=>{x.min=x.min?0:1})},
