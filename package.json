@@ -1,1 +1,1 @@
-{ "name": "ibty", "private": true, "dependencies": { "web-push": "^3.6.7" } }
+{ "name": "ibty", "private": true, "engines": { "node": ">=18" }, "dependencies": { "firebase-admin": "^12.7.0", "web-push": "^3.6.7" } }

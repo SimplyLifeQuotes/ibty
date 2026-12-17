@@ -1,11 +1,26 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Only your phones can read or write. Each phone's Device ID is in the app:
-    // Profile > Make it a real app. Paste every Device ID below, then Publish.
-    match /{document=**} {
-      allow read, write: if request.auth != null
-        && request.auth.uid in ['PASTE_SILAS_DEVICE_ID', 'PASTE_PRESTON_DEVICE_ID'];
+    // A phone is a member once it has entered the squad code.
+    function member() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid));
     }
+    // Joining: a phone can create its own members doc only with the right squad code.
+    match /members/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.code == 'PASTE_SQUAD_CODE_HERE';
+    }
+    // Everything the two of you share.
+    match /{col}/{id} {
+      allow read, write: if member()
+        && col in ['squad', 'days', 'msgs', 'iron', 'nudges', 'push', 'remind', 'photos'];
+    }
+    // Server status (heartbeat): members can read it, only the server writes it.
+    match /meta/{id} {
+      allow read: if member();
+    }
+    // sent/ is the server's send log. Phones never touch it.
   }
 }

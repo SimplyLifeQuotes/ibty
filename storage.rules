@@ -1,0 +1,10 @@
+rules_version = '2';
+// Not used. Shared progress photos are stored compressed in Firestore (photos/), so no
+// Firebase Storage bucket or paid plan is needed. This file blocks all Storage access.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
