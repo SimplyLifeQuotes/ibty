@@ -1,13 +1,105 @@
+/* Shared server helpers for IBTY: Firebase Admin, Web Push, Central time, auth. */
+const admin = require("firebase-admin");
 const webpush = require("web-push");
-webpush.setVapidDetails("mailto:ibty@simplylifequotes.com", process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
-const OK_HOSTS = /(^|\.)(push\.apple\.com|googleapis\.com|mozilla\.com|mozaws\.net|windows\.com|notify\.windows\.com)$/;
-async function sendAll(subs, payload) {
-  const gone = [];
-  await Promise.all((subs || []).map(async s => {
-    try { if (!OK_HOSTS.test(new URL(s.endpoint).hostname)) return;
-      await webpush.sendNotification({ endpoint: s.endpoint, keys: s.keys }, JSON.stringify(payload), { TTL: 86400, urgency: "high" });
-    } catch (e) { if (e.statusCode === 404 || e.statusCode === 410) gone.push(s.id); }
-  }));
-  return gone;
+
+let _db = null;
+function db() {
+  if (_db) return _db;
+  if (!admin.apps.length) {
+    const sa = JSON.parse(process.env.FIREBASE_SA || "{}");
+    if (sa.private_key) sa.private_key = sa.private_key.replace(/\\n/g, "\n");
+    admin.initializeApp({ credential: admin.credential.cert(sa) });
+  }
+  _db = admin.firestore();
+  return _db;
 }
-module.exports = { sendAll };
+// Lets tests swap in a fake database.
+function setDb(d) { _db = d; }
+
+/* Web Push signing keys. Made once by the server and kept in server/vapid, which phones can't read
+   (Firestore rules block the "server" collection). VAPID_PUBLIC / VAPID_PRIVATE env vars override, if set. */
+let _keys = null;
+async function vapidKeys() {
+  if (_keys) return _keys;
+  if (process.env.VAPID_PUBLIC && process.env.VAPID_PRIVATE) return (_keys = { publicKey: process.env.VAPID_PUBLIC, privateKey: process.env.VAPID_PRIVATE });
+  const ref = db().doc("server/vapid"), s = await ref.get();
+  if (s.exists && s.data().publicKey) return (_keys = s.data());
+  const k = webpush.generateVAPIDKeys();
+  try { await ref.create({ ...k, at: Date.now() }); return (_keys = k); }
+  catch (e) { const again = await ref.get(); return (_keys = again.data()); } // another run made them first
+}
+let _send = async (sub, body, opts) => { const k = await vapidKeys(); return webpush.sendNotification(sub, body, { ...opts, vapidDetails: { subject: "mailto:ibty@simplylifequotes.com", publicKey: k.publicKey, privateKey: k.privateKey } }); };
+function setSender(f) { _send = f; }
+
+/* Central time, daylight-saving safe. */
+const TZ = "America/Chicago";
+function ct(now = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23", weekday: "short" }).formatToParts(now).map(x => [x.type, x.value]));
+  const date = `${p.year}-${p.month}-${p.day}`, hm = `${p.hour}:${p.minute}`;
+  return { date, hm, stamp: date + " " + hm, min: +p.hour * 60 + +p.minute, dow: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday) };
+}
+const addDays = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const tmin = s => { if (!s) return null; const [h, m] = String(s).split(":").map(Number); return h * 60 + (m || 0); };
+const hm = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+const t12 = s => { const m = tmin(s); if (m == null) return ""; const h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + (mm ? ":" + String(mm).padStart(2, "0") : "") + (h < 12 ? " AM" : " PM"); };
+/* "YYYY-MM-DD HH:MM" for a date plus minutes (minutes can run past midnight or below zero). */
+function stampAt(date, min) { let d = date; while (min >= 1440) { min -= 1440; d = addDays(d, 1); } while (min < 0) { min += 1440; d = addDays(d, -1); } return d + " " + hm(min); }
+
+const NAME = { silas: "Silas", preston: "Preston" };
+const other = w => (w === "silas" ? "preston" : "silas");
+
+function cors(res) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+}
+function body(req) { let b = req.body; if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = {}; } } return b || {}; }
+const codeOK = c => !!process.env.SQUAD_CODE && c === process.env.SQUAD_CODE;
+const secretOK = req => !!process.env.CRON_SECRET && (req.headers.authorization === "Bearer " + process.env.CRON_SECRET);
+
+/* Preferences: which alert types are off, quiet hours, present mode. */
+async function prefsOf(who) {
+  const s = await db().doc("remind/" + who).get();
+  return (s.exists && s.data().prefs) || {};
+}
+const INSTANT = ["msg", "nudge", "iron", "partner", "test", "alert"];
+function held(prefs, type, nowCT, nowMs) {
+  if (type === "test") return null;
+  if (prefs.off && prefs.off[type]) return "off";
+  if (prefs.present && prefs.present > nowMs) return "present";
+  const q = prefs.quiet;
+  if (q && q.on && q.from && q.to) {
+    const f = tmin(q.from), t = tmin(q.to), n = nowCT.min;
+    const inQ = f <= t ? n >= f && n < t : n >= f || n < t;
+    if (inQ) return "quiet";
+  }
+  return null;
+}
+
+/* Send one notification to every saved phone of one player. Deletes dead subscriptions. */
+async function sendTo(who, payload, opts = {}) {
+  const d = db(), nowMs = opts.nowMs || Date.now(), nowCT = ct(new Date(nowMs));
+  const prefs = opts.prefs || await prefsOf(who);
+  const h = held(prefs, payload.type || payload.tag, nowCT, nowMs);
+  if (h) return { who, held: h, results: [] };
+  const qs = await d.collection("push").where("who", "==", who).get();
+  const results = [];
+  await Promise.all(qs.docs.map(async doc => {
+    const s = doc.data().sub || {};
+    let host = "";
+    try { host = new URL(s.endpoint).hostname; } catch (e) {}
+    if (!/(^|\.)(push\.apple\.com|googleapis\.com|mozilla\.com|mozaws\.net|notify\.windows\.com)$/.test(host)) { results.push({ id: doc.id, status: "bad-endpoint" }); return; }
+    try {
+      const r = await _send({ endpoint: s.endpoint, keys: s.keys }, JSON.stringify({ title: payload.title, body: payload.body, tag: payload.tag || payload.type, url: payload.url || "./" }), { TTL: 86400, urgency: "high" });
+      results.push({ id: doc.id, status: r && r.statusCode || 201, host });
+    } catch (e) {
+      const code = e.statusCode || 0;
+      results.push({ id: doc.id, status: code, host, error: String(e.body || e.message || "").slice(0, 120) });
+      if (code === 404 || code === 410) await doc.ref.delete().catch(() => {});
+    }
+  }));
+  return { who, results };
+}
+const delivered = r => r.held ? false : r.results.some(x => x.status >= 200 && x.status < 300);
+
+module.exports = { vapidKeys, db, setDb, setSender, ct, addDays, tmin, hm, t12, stampAt, NAME, other, cors, body, codeOK, secretOK, prefsOf, held, sendTo, delivered, INSTANT };
