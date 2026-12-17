@@ -1673,7 +1673,9 @@ async function saveFile(name,data,type){try{const dl=await window.claude?.use?.(
 const HOSTED=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)&&!window.claude;
 let FB_UID="";
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-async function startFirebase(){if(!HOSTED)return null;try{await loadScript("config.js")}catch(e){}const cfg=window.IBTY_FIREBASE;if(!cfg||!cfg.apiKey)return null;
+async function startFirebase(){if(!HOSTED)return null;let cfg=null;
+ try{const t=await (await fetch("config.js",{cache:"no-store"})).text(),m=t.match(/(?:firebaseConfig|IBTY_FIREBASE)\s*=\s*(\{[\s\S]*?\})/);if(m)cfg=Function("return "+m[1])()}catch(e){}
+ if(!cfg||!cfg.apiKey)return null;
  try{const V="https://www.gstatic.com/firebasejs/10.12.2/";await loadScript(V+"firebase-app-compat.js");await loadScript(V+"firebase-auth-compat.js");await loadScript(V+"firebase-firestore-compat.js");
   window.firebase.initializeApp(cfg);const u=await window.firebase.auth().signInAnonymously();FB_UID=u?.user?.uid||"";return window.firebase.firestore()}catch(e){syncState="Couldn't reach Firebase. Saved on this phone.";return null}}
 /* installable app: manifest, icon and offline cache, only on the hosted copy */
