@@ -753,7 +753,7 @@ const S_ROUTINE=[
  ["s_mob","shower","Mobility, 10 min","Flow in Train.",0],
  ["s_scent","shower","Deodorant + cologne","2 sprays.",0],
  ["s_snack","gym","Snack around 2 PM","Banana or rice cakes + yogurt.",0,WD],
- ["s_lyte","gym","Electrolytes","One scoop in water before you lift. Helps with lightheadedness.",0,WD],
+ ["s_lyte","gym","Electrolytes, 1–2 hrs before lifting","1 scoop in 16–20 oz water, with your 2 PM snack. Sip it, don't chug. Rest days: only if it's hot, you sweated a lot, or you feel lightheaded.",1,WD],
  ["s_lift","gym","Workout, 3–5 PM","",1,WD],
  ["s_sauna","gym","Sauna 10–15 min","After lifting, then 16 oz water.",0,[2,4]],
  ["s_post","gym","Post-workout meal","Protein + rice within 2 hours.",0,WD],
@@ -971,7 +971,7 @@ const PROD_S=[
  ["cre","Creatine monohydrate","5 g a day","Supplements",AZ("creatine monohydrate unflavored"),0],
  ["mgk","Santa Cruz Paleo Magnesium + Potassium Caps","Before bed. Sleep and recovery","Supplements","https://santacruzpaleo.com/search?q=magnesium",0],
  ["jug","Half-gallon water bottle","Two a day","Sleep and recovery","",1],
- ["ele","Santa Cruz Paleo Electrolytes","Before your lift. Helps the lightheadedness","Supplements","https://santacruzpaleo.com/search?q=electrolytes",0],
+ ["ele","Redmond Re-Lyte Hydration (jar)","1 scoop 1–2 hrs before lifting. 810 mg sodium, stevia, about $0.77 a scoop. Santa Cruz Paleo works too","Supplements","https://living.redmond.com/products/re-lyte-hydration",0],
  ["mask","Contoured sleep mask","Darker room, better sleep","Sleep and recovery",AZ("contoured sleep mask"),0],
  ["fr","Foam roller","Mobility and recovery","Sleep and recovery",AZ("foam roller"),0],
  ["castile","Dr. Bronner's Unscented Castile Soap","Hands, body, cleaning. Fragrance-free","Home",AZ("Dr Bronner unscented castile soap"),0],
@@ -1199,6 +1199,7 @@ function migrateP(p){let ch=false;
    for(const [id,after] of [["s_pmeye","s_tan"],["s_stache","s_lash"]])if(!p.routine.some(t=>t.id==id)){const ai=p.routine.findIndex(t=>t.id==after);p.routine.splice(ai<0?p.routine.length:ai+1,0,{...src.find(x=>x.id==id)})}}
   p.rv=Math.max(p.rv||0,14);ch=true}
  if((p.rv||0)<15){if(p.id=="silas")p.routine=(p.routine||[]).filter(t=>t.id!="s_stamp");p.rv=Math.max(p.rv||0,15);ch=true}
+ if((p.rv||0)<16){if(p.id=="silas"){const n=mkRoutine(S_ROUTINE).find(x=>x.id=="s_lyte"),t=(p.routine||[]).find(x=>x.id=="s_lyte");if(t&&n){t.t=n.t;t.n=n.n;t.ess=true;if(!t.rt)t.rt="13:45"}}p.rv=Math.max(p.rv||0,16);ch=true}
  if((p.rv||0)<11){if(p.id=="preston"){p.routine=p.routine||[];if(!p.routine.some(t=>t.id=="p_pray"))p.routine.unshift(mkRoutine(P_ROUTINE).find(t=>t.id=="p_pray"));p.routine=p.routine.map(t=>t.id=="p_face"?{...t,n:"Lips closed, nose breathing, tongue resting on the roof of your mouth, sit tall."}:t);
    if(typeof p.about=="string"&&p.about.startsWith("I'm Preston, from Franklin, Tennessee. This is about how I look and dress."))p.about=p.about.replace("I'm Preston, from Franklin, Tennessee. This is about how I look and dress.",ABOUT_P.split("\n")[0]);
    p.goals=p.goals||[];for(const g of goalsPBiz())if(!p.goals.some(x=>x.id==g.id))p.goals.push(g)}
