@@ -156,6 +156,33 @@ html:not([data-page=train]) #timer{display:none!important}
 
 .trow{min-height:52px}.trow .tt{font-size:16px}.trow .ck{width:28px;height:28px;min-width:28px;min-height:28px}
 
+.fromy{background:var(--fill);border-radius:16px;padding:10px 12px;margin:6px 0 10px}.fyrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line)}.fyrow:first-of-type{border-top:0}.fyrow span{flex:1;font-weight:700;min-width:0}.fyrow .mini{margin:0;white-space:nowrap}
+.trow .tedit{flex:1;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;min-height:44px;display:flex;flex-direction:column;justify-content:center}.trow .tedit small{color:var(--mut)}.tdot{width:10px;height:10px;border-radius:99px;border:2px solid var(--line);flex:none;margin:0 9px}
+.co2{padding:12px 14px}.corow{padding:6px 0}.corow+.corow{border-top:1px solid var(--line)}.coh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.coh .k{margin:0}
+.cotaps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}.cotaps.ten{grid-template-columns:repeat(10,1fr);gap:3px}.cotaps button{border:0;border-radius:10px;min-height:40px;background:var(--fill);color:var(--ink);font:900 16px Archivo,system-ui,sans-serif;padding:0;transition:background .15s,transform .1s}.cotaps button.on{background:var(--me);color:#fff}.cotaps button:active{transform:scale(.93)}
+.t7{display:flex;align-items:flex-end;gap:2px;height:20px;width:66px}.t7 i{flex:1;background:var(--me);border-radius:2px;opacity:.85;display:block}.t7 i.nil{background:var(--line);opacity:1}.t7 i.td{opacity:1;outline:1.5px solid var(--ink);outline-offset:0}
+.coc{margin:10px 0 2px;font-weight:700;font-size:14px}.coc b{color:var(--mut);font-weight:800;margin-left:4px}.cosvg{width:100%;height:auto;display:block}.cosvg .ax{stroke:var(--line);stroke-width:1}
+.wstart{position:relative;overflow:hidden}.wstart input{position:absolute;inset:0;opacity:0;width:100%}
+
+/* Skin Journey */
+.sjform .k{margin:14px 0 6px}.sjph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sjslot{position:relative;aspect-ratio:3/4;border:2px dashed var(--line);border-radius:16px;background:var(--fill);color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:0}.sjslot span{font-size:28px;font-weight:300}.sjslot small{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:11px;font-weight:800;color:var(--ink)}.sjslot.has{border-style:solid;border-color:var(--me)}.sjslot img{width:100%;height:100%;object-fit:cover}.sjslot.has small{background:#0008;color:#fff;margin:0 6px;border-radius:8px}
+.sjc{display:flex;flex-wrap:wrap;gap:6px}.sjc button{border:0;border-radius:99px;padding:0 14px;min-height:40px;background:var(--fill);color:var(--ink);font-weight:800;font-size:14px;transition:background .15s,transform .1s}.sjc button.on{background:var(--me);color:#fff}.sjc button:active{transform:scale(.95)}
+.sjmap{display:flex;gap:10px;align-items:center}.face{width:150px;flex:none}.face .fo{fill:var(--fill);stroke:var(--line);stroke-width:2}.face .lip{fill:none;stroke:var(--line);stroke-width:2}.face .z{fill:var(--me);fill-opacity:calc(.08 + var(--h,0)*.85);stroke:var(--me);stroke-opacity:.35;stroke-width:1}.face.tap .z{fill-opacity:.1;cursor:pointer}.face.tap .z.on{fill-opacity:.75;stroke-opacity:1}
+.sjsum{font-weight:800;margin:12px 2px 8px;font-size:15px}.sjgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}.sjcell{position:relative;aspect-ratio:3/4;border:0;border-radius:14px;overflow:hidden;padding:0;background:var(--fill)}.sjcell img{width:100%;height:100%;object-fit:cover;display:block}.sjd{position:absolute;top:5px;left:5px;background:#000a;color:#fff;font-size:11px;font-weight:800;border-radius:7px;padding:2px 6px}.sjb{position:absolute;bottom:5px;left:5px;font-size:11px;font-weight:800;border-radius:7px;padding:2px 6px;color:#fff;background:#1DB954}.sjb.l1{background:#E8A33D}.sjb.l2{background:#E8703D}.sjb.l3{background:#D6402E}.sjs{position:absolute;top:5px;right:5px;background:var(--me);color:#fff;font-size:10px;font-weight:800;border-radius:7px;padding:2px 5px}
+.sjheat{display:flex;gap:12px;align-items:center}.sjtop{margin:0;padding-left:18px;font-size:14px}.sjtop li{margin:3px 0}.cosvg .pm{stroke:var(--mut);stroke-dasharray:3 3;stroke-width:1.2}
+.sjtxt{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;border-radius:12px;border:1px solid var(--line);background:var(--fill);color:var(--ink);padding:10px;box-sizing:border-box}
+.cam,.sjv{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;touch-action:none}.cam video{flex:1;width:100%;object-fit:cover;transform:scaleX(-1);min-height:0}.cam .ghost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;transform:scaleX(-1);pointer-events:none}
+.camtop{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:linear-gradient(#000c,#0000);display:flex;flex-direction:column;gap:2px}.camtop span{font-size:13px;opacity:.85}
+.cambar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);background:#000}.cambar .btn{color:#fff;border-color:#fff4;min-width:96px}.camf{position:relative;overflow:hidden}.camf input{position:absolute;inset:0;opacity:0}.shutter{width:72px;height:72px;border-radius:99px;border:5px solid #fff;background:#fff3;flex:none}.shutter:active{background:#fff8}.cam.nocam .shutter{opacity:.3}
+.sjvtop,.sjvbot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:#000;z-index:2;font-size:14px}.sjvbot{padding:8px 12px calc(env(safe-area-inset-bottom) + 10px);flex-wrap:wrap}.sjv .btn{color:#fff;border-color:#fff4}.sjv .btn.go{color:#fff}
+.sjvimg{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0}.sjvimg img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-select:none;will-change:transform}
+.sjside{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;min-height:0}.sjside figure{margin:0;display:flex;flex-direction:column;min-height:0}.sjside img{flex:1;min-height:0;width:100%;object-fit:contain}.sjside figcaption{text-align:center;font-size:13px;padding:4px}
+.sjwipe{flex:1;position:relative;min-height:0}.sjwipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.sjwipe .bar{position:absolute;top:0;bottom:0;width:2px;background:#fff;transform:translateX(-1px)}.sjr{margin:12px 16px calc(env(safe-area-inset-bottom) + 14px);width:calc(100% - 32px)}
+
+.sp-card{touch-action:manipulation;user-select:none;-webkit-user-select:none}.sp-card *{pointer-events:none}
+html:not([data-splash]) .splash{pointer-events:none}
+.splash.quick *{animation:none!important;stroke-dashoffset:0!important}.splash.quick .sp-dot{transform:scale(1)}
+.sp-card.pressed{transform:scale(.96)!important;filter:brightness(.92);transition:transform .08s}
 </style></head><body>
 <style>
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) max(14px,calc((100% - 680px)/2 + 14px)) 8px;background:var(--bg)}
@@ -739,7 +766,7 @@ const S_ROUTINE=[
  ["s_crea","wake","Creatine 5 g","In the shake.",0],
  ["s_weigh","wake","Weigh-in","After the bathroom, before food.",1,[5]],
  ["s_photo","wake","Face + physique photos","Journal → Photos. Same spot, same light.",1,[5]],
- ["s_cln","shower","1. Double cleanse","Oil cleanser on a dry face 60 sec, rinse. Gentle cleanser 60 sec, rinse lukewarm.",1],
+ ["s_cln","shower","1. Cleanse","Anua Heartleaf Quercetinol foam. Pea-size, lather in wet hands, 60 sec on a wet face, rinse lukewarm.",1],
  ["s_gua","shower","2. Gua sha","During the oil step. Neck down, jaw to ear, cheek to ear, brow to temple. 5 light passes each.",0],
  ["s_body","shower","3. Body wash + shampoo","CeraVe SA Body Wash with your hands or a silicone scrubber, leave it on 1 min. Shampoo every other day. Last 30 sec cool.",0],
  ["s_dry","shower","4. Pat dry","Separate clean face towel. Pat, don't rub. Swap it every 2–3 days.",0],
@@ -764,22 +791,24 @@ const S_ROUTINE=[
  ["s_lunch","day","Lunch","Protein, rice or potatoes, vegetables.",1],
  ["s_caf","day","Caffeine cutoff 2 PM","",0],
  ["s_create","day","Create content, 20 min","Shoot, edit or post.",0],
- ["s_floss","night","Brush + floss","",1],
  ["s_dinner","night","Dinner","Protein, carbs, vegetables. 2+ hours before bed.",1],
- ["s_strip","night","Whitening strip","Only during a whitening cycle.",0],
- ["s_pmcln","night","1. Cleanse","Gentle cleanser, pat dry.",1],
+ ["s_pmcln","night","1. Cleanse","Anua foam, 60 sec, rinse, pat dry. Wait 10–20 min until fully dry before tretinoin.",1],
  ["s_ada","night","2. Tretinoin","Pea-size on a fully dry face. Keep it off your upper lip. Skip it on tan nights. Tretinoin or Differin, never both.",1],
  ["s_bar","night","3. Barrier cream","Vanicream Moisturizing Cream, 10 min after.",1],
  ["s_tan","night","4. Tanning drops","L'Oréal Sublime Bronze, 3 drops in the barrier cream. No tretinoin tonight. Blend down your neck, wash your hands.",0,[1,3,5]],
  ["s_pmeye","night","Eye cream","CeraVe Skin Renewing Eye Cream, tap under the eyes.",0],
  ["s_lash","night","5. Lash + brow serum","The Ordinary Multi-Peptide. Lash line and brows, once your face is dry.",0],
+ ["s_floss","night","Brush + floss","",1],
+ ["s_strip","night","Whitening strip","Shows during a 14-day whitening cycle (Glow → Look).",0],
  ["s_stache","night","Mustache check","Don't shave it. Trim at the lip line once it grows past. Minoxidil 5% foam only after a pharmacist OKs it.",0,[0]],
  ["s_mag","night","Magnesium + potassium","Santa Cruz Paleo caps, before bed.",0],
  ["s_pcase","night","Fresh pillowcase","Swap to a clean one tonight. Every 2–3 days keeps oil and bacteria off your face.",0,[3,6]],
  ["s_sheets","night","Wash sheets + pillowcases, hot","Hottest the care label allows, fragrance-free detergent, no softener or dryer sheets. Dry all the way before it goes back on.",1,[0]],
+ ["s_plan","night","Plan tomorrow's tasks","Add at least one under Tasks → Tomorrow.",0],
  ["s_wake","night","Set wake time","One tap in Tonight.",1],
  ["s_off","night","Screens off, warm lights","30 min before bed.",1],
- ["s_lights","night","In bed by bedtime","Shown in Tonight.",1]];
+ ["s_lights","night","In bed by bedtime","Shown in Tonight.",1]
+];
 const P_ROUTINE=[
  ["p_pray","wake","Prayer + Scripture, 10 min","Before your phone.",1],
  ["p_h2o","wake","Water","First Owala.",1],
@@ -808,18 +837,20 @@ const P_ROUTINE=[
  ["p_steps","day","7,000+ steps","",1],
  ["p_lunch","day","Lunch","Protein, rice or potatoes, vegetables.",1],
  ["p_face","day","Posture check","Lips closed, nose breathing, tongue resting on the roof of your mouth, sit tall.",0],
- ["p_floss","night","Brush + floss","Sensodyne Pronamel. Spit, don't rinse.",1],
  ["p_dinner","night","Dinner","Protein, carbs, vegetables. 2+ hours before bed.",1],
- ["p_strip","night","Whitening strip","Only during a whitening cycle.",0],
  ["p_pmcln","night","1. Effaclar on sideburns, forehead, between brows","Effaclar Medicated Gel Cleanser. Massage in, leave 30 sec, rinse. Every other night if your skin feels tight or dry.",1],
  ["p_pmha","night","2. Hyaluronic acid","2–3 drops on damp skin.",1],
  ["p_pmeye","night","3. Mela B3 Eyes","Rice-grain amount under the eyes.",1],
  ["p_pmmoi","night","4. Toleriane Double Repair Face Moisturizer","No SPF at night.",1],
  ["p_pmlip","night","5. Aquaphor on lips","",1],
+ ["p_floss","night","Brush + floss","Sensodyne Pronamel. Spit, don't rinse.",1],
+ ["p_strip","night","Whitening strip","Shows during a 14-day whitening cycle (Glow → Look).",0],
  ["p_pcase","night","Fresh pillowcase","Swap to a clean one tonight. Every 2–3 days keeps oil and bacteria off your face.",0,[3,6]],
  ["p_mag","night","Magnesium + potassium","Santa Cruz Paleo caps, before bed.",0],
+ ["p_plan","night","Plan tomorrow's tasks","Add at least one under Tasks → Tomorrow.",0],
  ["p_wake","night","Set wake time","One tap in Tonight.",1],
- ["p_phone","night","Phone down, in bed by bedtime","Shown in Tonight.",1]];
+ ["p_phone","night","Phone down, in bed by bedtime","Shown in Tonight.",1]
+];
 const mkRoutine=arr=>arr.map(r=>({id:r[0],g:r[1],t:r[2],n:r[3]||"",ess:!!r[4],dow:r[5]||null,...(r[6]||{})}));
 const BEDDING_S=[["s_bedbig","night","Wash comforter + mattress protector","First Sunday of the month. Pillows: wash every 3 months, replace every 1–2 years.",0,[0],{wk1:1,rt:"10:30"}]];
 const MIN={silas:["s_bible","s_spf","s_brush","s_floss","s_lights"],preston:["p_h2o","p_spf","p_brush","p_floss","p_phone"]};
@@ -877,7 +908,7 @@ const G_SHARED=[
  ["Your room",`<ol><li>Blackout curtains or a sleep mask.</li><li>Warm amber bulbs for night.</li><li>HEPA air purifier; window cracked when the weather's nice.</li><li>Clean pillowcase twice a week (silk if you can).</li><li>Phone charging away from the bed.</li></ol>`],
  ["Lymph flow",`<ol><li>Hop lightly for 1 minute.</li><li>10 slow belly breaths.</li><li>Fingertips or gua sha: neck down to the collarbone, then jaw, cheeks, brows outward.</li></ol><p class="mut sm">Takes down morning puffiness for a few hours.</p>`]];
 const G_SILAS=[
- ["Skin: morning, exactly",`<ol><li>Oil cleanser on a <b>dry</b> face, 60 sec. Rinse.</li><li>Gentle cleanser on a wet face, 60 sec. Rinse lukewarm.</li><li>Pat dry with your own clean face towel. Don't rub.</li><li>Growing the beard: no shaving. Neckline only, every 3–4 days (see Look → Beard).</li><li>Hyaluronic acid on a still-damp face.</li><li>Vitamin C, 3–4 drops. Wait a minute.</li><li>Moisturizer if you feel dry.</li><li>CeraVe Hydrating Mineral Sheer Tint SPF 30 (Light), two finger-lengths: face, ears, neck.</li><li>CeraVe eye cream, tapped under the eyes, then lip SPF.</li></ol>`],
+ ["Skin: morning, exactly",`<ol><li>Anua Heartleaf foam: pea-size, lather in wet hands, 60 sec on a wet face. Rinse lukewarm.</li><li>Pat dry with your own clean face towel. Don't rub.</li><li>Growing the beard: no shaving. Neckline only, every 3–4 days (see Look → Beard).</li><li>Hyaluronic acid on a still-damp face.</li><li>Vitamin C, 3–4 drops. Wait a minute.</li><li>Moisturizer if you feel dry.</li><li>CeraVe Hydrating Mineral Sheer Tint SPF 30 (Light), two finger-lengths: face, ears, neck.</li><li>CeraVe eye cream, tapped under the eyes, then lip SPF.</li></ol>`],
  ["Skin: night, exactly",`<ol><li>Gentle cleanser 60 sec, pat dry.</li><li>Wait until your face is fully dry (about 5 min). Wet skin plus tretinoin stings.</li><li>Tretinoin, pea-size, whole face. Skip the eyes, lips and upper lip (mustache).</li><li>10 min later, barrier cream.</li><li>Mon / Wed / Fri instead: no tretinoin. Mix 3 tanning drops into the barrier cream. Wash your hands.</li><li>Eye cream, tapped under the eyes.</li><li>Lash and brow serum once your face is dry.</li></ol><p class="mut sm">Tretinoin or Differin, never both. Acne can purge for a few weeks, then clears by week 8–12.</p>`],
  ["Tan that looks real",`<ol><li>L'Oréal Sublime Bronze drops, 3 drops in your night cream, 3 nights a week (not on tretinoin nights).</li><li>Build slowly. More drops = darker.</li><li>Blend into your hairline, ears and neck.</li><li>Wash your hands right after.</li><li>It's not sun protection. SPF stays every morning.</li></ol>`],
  ["Teeth",`<ol><li>Sensodyne Pronamel twice a day. Spit, don't rinse.</li><li>Floss at night, scrape your tongue in the morning.</li><li>Mouthwash after lunch, not right after brushing.</li><li>Whitening: 2 weeks on Pronamel first, then strips for the days on the box. Twice a year.</li><li>Check with your dentist first. Stop if it hurts.</li></ol>`],
@@ -940,7 +971,7 @@ const BARBER_SILAS="Classic taper, no skin fade. Keep 3–4 inches on top, sciss
 /* Products: [id, name, brand/note, category, link, owned by default] */
 const AZ=s=>"https://www.amazon.com/s?k="+encodeURIComponent(s);
 const PROD_S=[
- ["dc","Double cleanser","Your current one","Skin","",1],
+ ["dc","Anua Heartleaf Quercetinol Pore Deep Cleansing Foam","Your face wash, morning and night. Pea-size is enough","Skin","https://www.ulta.com/search?search=anua%20heartleaf%20quercetinol%20pore%20deep%20cleansing%20foam",1],
  ["ha","The Ordinary Hyaluronic Acid 2% + B5","Fragrance-free","Skin",AZ("The Ordinary Hyaluronic Acid 2% + B5"),0],
  ["vc","Vitamin C serum","Your current one","Skin","",1],
  ["moi","Moisturizer","Your current one","Skin","",1],
@@ -1097,7 +1128,7 @@ const ABOUT_S=`I'm Silas, from Middle Tennessee. This is about how I look, feel 
 
 Goals: 170 lb lean by the end of 2027, clear skin, bright strong teeth, fuller beard and lashes, thicker hair, no eye bags, waking up energized without much caffeine. Gallon of water a day, clean diet with a cheat meal with the guys sometimes.
 
-Routine: Bible study first thing, then shower, double cleanse, shave, moisturizer, tinted SPF. Vitamin C mornings, a retinoid at night. I train push, pull, legs at Crunch, Monday to Friday.
+Routine: Bible study first thing, then shower, Anua Heartleaf foam cleanser, shave, moisturizer, tinted SPF. Vitamin C mornings, a retinoid at night. I train push, pull, legs at Crunch, Monday to Friday.
 
 Products: as natural as possible. No fragrance, parabens or sulfates.
 
@@ -1152,9 +1183,12 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 const calDay=(d=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(d);
-/* The app's "today". A new day starts at the wake check-in or the set wake time, whichever comes first
-   (4:00 AM with no wake time). Anything logged after midnight but before waking counts toward the night before. */
-function day(){const c=calDay();try{if(!L||!L.me)return c;const n=nowMin();if(n>=720)return c;const x=L.days[L.me+"_"+c];if(x&&x.ci)return c;const st=x&&x.wake?Math.min(tm(x.wake),720):240;return n>=st?c:addD(c,-1)}catch(e){return c}}
+/* The app's "today" is the calendar date in Central time. A new day starts at 12:00 AM.
+   wakeDay(): whose wake time the Tonight card edits. Before noon it's today's (you're still in last night),
+   after noon it's tomorrow's. Bedtime and sleep live on the wake day's record, so the night that started
+   yesterday evening still belongs to this morning. */
+function day(){return calDay()}
+function wakeDay(){return nowMin()<720?calDay():addD(calDay(),1)}
 const pad=n=>String(n).padStart(2,"0"),dt=s=>new Date(s+"T12:00"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const fd=(s,o)=>dt(s).toLocaleDateString("en-US",o);
 const addD=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
@@ -1167,40 +1201,46 @@ function makePerson(id){const s=id=="silas";return{id,name:ME[id].name,updatedAt
  split:s?{mode:"rot",seq:["Push","Pull","Legs","Rest","Push","Pull","Legs"],rot:0}:{mode:"rot",seq:MODEL_SEQ,rot:0,every:1},
  events:[],scents:[],sample:[],saved:[],wear:{},saved9:[],hidden9:[],aff:{},about:s?ABOUT_S:ABOUT_P,hist:{},water:128,bottle:s?64:43,
  plans:{},prs:{},monthly:{},money:{},content:[],ms:{},ttc:0,cweek:4,frz:{},shoot:{},rv:10}}
-function migrateP(p){let ch=false;
- if((p.rv||0)<4){p.routine=mkRoutine(p.id=="silas"?S_ROUTINE:P_ROUTINE);
+function migrateP(p){let ch=false;const r0=p.rv||0;
+ if(r0<4){p.routine=mkRoutine(p.id=="silas"?S_ROUTINE:P_ROUTINE);
   const old=p.goals||[],ng=p.id=="silas"?goalsS():goalsP(),w=old.find(g=>g.id=="gs1");if(w){const n=ng.find(g=>g.id=="gs1");n.log=w.log||[];n.start=w.start}p.goals=ng;
   if(p.id=="preston"){p.split={mode:"rot",seq:MODEL_SEQ,rot:0,every:1};p.bottle=43}
   if(p.id=="silas")p.own.tret=0;p.rv=4;ch=true}
- if((p.rv||0)<5){if(p.id=="silas"){const src=mkRoutine(S_ROUTINE);p.routine=(p.routine||[]).filter(t=>t.id!="s_moi").map(t=>{const n=src.find(x=>x.id==t.id);return n?{...t,t:n.t,n:n.n}:t})}p.rv=Math.max(p.rv||0,5);ch=true}
- if((p.rv||0)<10){if(p.id=="preston"){p.routine=(p.routine||[]).filter(t=>t.id!="p_create");const g=(p.goals||[]).find(x=>x.id=="gp_create");if(g){g.src="posted";g.days=30;g.title="Post content"}}p.rv=Math.max(p.rv||0,10);ch=true}
- if((p.rv||0)<9){const src=mkRoutine(p.id=="silas"?S_ROUTINE:P_ROUTINE);p.routine=p.routine||[];
+ if(r0<5){if(p.id=="silas"){const src=mkRoutine(S_ROUTINE);p.routine=(p.routine||[]).filter(t=>t.id!="s_moi").map(t=>{const n=src.find(x=>x.id==t.id);return n?{...t,t:n.t,n:n.n}:t})}p.rv=Math.max(p.rv||0,5);ch=true}
+ if(r0<10){if(p.id=="preston"){p.routine=(p.routine||[]).filter(t=>t.id!="p_create");const g=(p.goals||[]).find(x=>x.id=="gp_create");if(g){g.src="posted";g.days=30;g.title="Post content"}}p.rv=Math.max(p.rv||0,10);ch=true}
+ if(r0<9){const src=mkRoutine(p.id=="silas"?S_ROUTINE:P_ROUTINE);p.routine=p.routine||[];
   const upd=p.id=="silas"?["s_eye","s_body"]:["p_eye","p_cln","p_pmcln","p_pmmoi"],add=p.id=="silas"?[["s_lyte","s_lift",-1],["s_mag","s_wake",-1]]:[["p_ada","p_pmmoi",0]];
   p.routine=p.routine.map(t=>{const n=upd.includes(t.id)&&src.find(x=>x.id==t.id);return n?{...t,t:n.t,n:n.n}:t});
   for(const [id,anchor,off] of add)if(!p.routine.some(t=>t.id==id)){const n=src.find(x=>x.id==id),ai=p.routine.findIndex(t=>t.id==anchor);p.routine.splice(ai<0?p.routine.length:ai+(off<0?0:0),0,n)}
   if(p.id=="preston"){p.own=p.own||{};for(const k of ["cln","gua","moi","ton","flo","strip","filt","air","glass","pan","bulb"])p.own[k]=1}
   p.rv=Math.max(p.rv||0,9);ch=true}
- if((p.rv||0)<8){if(p.id=="preston"){const src=mkRoutine(P_ROUTINE);p.routine=p.routine||[];for(const id of ["p_mag","p_lyte"])if(!p.routine.some(t=>t.id==id)){const n=src.find(x=>x.id==id),ai=p.routine.findIndex(t=>t.id==(id=="p_mag"?"p_pmmoi":"p_lift"));p.routine.splice(ai+1,0,n)}p.routine=p.routine.map(t=>t.id=="p_spf"?{...t,n:src.find(x=>x.id=="p_spf").n}:t)}p.rv=Math.max(p.rv||0,8);ch=true}
- if((p.rv||0)<7){const fresh=p.id=="silas"?goalsS():goalsP();p.goals=p.goals||[];for(const n of fresh){const g=p.goals.find(x=>x.id==n.id);if(g){g.title=n.title;if(n.target!=null&&g.type=="metric"&&g.unit=="books")g.target=n.target;if(n.days)g.days=n.days}else p.goals.push(n)}
+ if(r0<8){if(p.id=="preston"){const src=mkRoutine(P_ROUTINE);p.routine=p.routine||[];for(const id of ["p_mag","p_lyte"])if(!p.routine.some(t=>t.id==id)){const n=src.find(x=>x.id==id),ai=p.routine.findIndex(t=>t.id==(id=="p_mag"?"p_pmmoi":"p_lift"));p.routine.splice(ai+1,0,n)}p.routine=p.routine.map(t=>t.id=="p_spf"?{...t,n:src.find(x=>x.id=="p_spf").n}:t)}p.rv=Math.max(p.rv||0,8);ch=true}
+ if(r0<7){const fresh=p.id=="silas"?goalsS():goalsP();p.goals=p.goals||[];for(const n of fresh){const g=p.goals.find(x=>x.id==n.id);if(g){g.title=n.title;if(n.target!=null&&g.type=="metric"&&g.unit=="books")g.target=n.target;if(n.days)g.days=n.days}else p.goals.push(n)}
   const src=mkRoutine(p.id=="silas"?S_ROUTINE:P_ROUTINE);p.routine=(p.routine||[]).map(t=>{const n=src.find(x=>x.id==t.id);return n&&/create|photo/.test(t.id)?{...t,t:n.t,n:n.n}:t});p.rv=Math.max(p.rv||0,7);ch=true}
- if((p.rv||0)<6){const fresh=p.id=="silas"?goalsS():goalsP();for(const g of p.goals||[]){const n=fresh.find(x=>x.id==g.id);if(n){g.title=n.title;if(n.days)g.days=n.days}}p.rv=Math.max(p.rv||0,6);ch=true}
- if((p.rv||0)<13){const src=mkRoutine(p.id=="silas"?S_ROUTINE:P_ROUTINE);p.routine=p.routine||[];
+ if(r0<6){const fresh=p.id=="silas"?goalsS():goalsP();for(const g of p.goals||[]){const n=fresh.find(x=>x.id==g.id);if(n){g.title=n.title;if(n.days)g.days=n.days}}p.rv=Math.max(p.rv||0,6);ch=true}
+ if(r0<13){const src=mkRoutine(p.id=="silas"?S_ROUTINE:P_ROUTINE);p.routine=p.routine||[];
   if(p.id=="preston"){const skin=/^p_(cln|dry|gua|ha|eye|spf|lip|hair|pmcln|ada|pmmoi|pmha|pmeye|pmlip|om3|brush|floss|effa|lunch|dinner|pcase|bfast)$/,custom=p.routine.filter(t=>!src.some(x=>x.id==t.id)&&!skin.test(t.id)),keep=Object.fromEntries(p.routine.map(t=>[t.id,t]));
    p.routine=src.map(t=>keep[t.id]&&!skin.test(t.id)?{...t,...{rt:keep[t.id].rt,ess:keep[t.id].ess}}:{...t,rt:keep[t.id]?.rt}).map(t=>{if(!t.rt)delete t.rt;return t}).concat(custom);
    if(!p.routine.find(t=>t.id=="p_pcase").rt)p.routine.find(t=>t.id=="p_pcase").rt="21:30"}
   else{p.routine=p.routine.map(t=>{const n=src.find(x=>x.id==t.id);return (t.id=="s_lunch"||t.id=="s_bfast")&&n?{...t,t:n.t,n:n.n,ess:true}:t});if(!p.routine.some(t=>t.id=="s_dinner")){const ai=p.routine.findIndex(t=>t.id=="s_floss");p.routine.splice(ai<0?p.routine.length:ai+1,0,src.find(t=>t.id=="s_dinner"))}}
   p.rv=Math.max(p.rv||0,13);ch=true}
- if((p.rv||0)<12){if(p.id=="silas"){const src=mkRoutine(S_ROUTINE.concat(BEDDING_S)),times={s_pcase:"21:30",s_sheets:"10:00"};p.routine=p.routine||[];
+ if(r0<12){if(p.id=="silas"){const src=mkRoutine(S_ROUTINE.concat(BEDDING_S)),times={s_pcase:"21:30",s_sheets:"10:00"};p.routine=p.routine||[];
    for(const id of ["s_pcase","s_sheets","s_bedbig"])if(!p.routine.some(t=>t.id==id)){const n={...src.find(x=>x.id==id)};if(times[id])n.rt=times[id];const ai=p.routine.findIndex(t=>t.id=="s_wake");p.routine.splice(ai<0?p.routine.length:ai,0,n)}
    for(const t of p.routine)if(times[t.id]&&!t.rt)t.rt=times[t.id]}
   p.rv=Math.max(p.rv||0,12);ch=true}
- if((p.rv||0)<14){if(p.id=="silas"){const src=mkRoutine(S_ROUTINE);p.routine=p.routine||[];
+ if(r0<14){if(p.id=="silas"){const src=mkRoutine(S_ROUTINE);p.routine=p.routine||[];
    for(const id of ["s_shave","s_spf","s_eye","s_ada","s_tan","s_lash"]){const t=p.routine.find(x=>x.id==id),n=src.find(x=>x.id==id);if(t&&n){t.t=n.t;t.n=n.n}}
    for(const [id,after] of [["s_pmeye","s_tan"],["s_stache","s_lash"]])if(!p.routine.some(t=>t.id==id)){const ai=p.routine.findIndex(t=>t.id==after);p.routine.splice(ai<0?p.routine.length:ai+1,0,{...src.find(x=>x.id==id)})}}
   p.rv=Math.max(p.rv||0,14);ch=true}
- if((p.rv||0)<15){if(p.id=="silas")p.routine=(p.routine||[]).filter(t=>t.id!="s_stamp");p.rv=Math.max(p.rv||0,15);ch=true}
- if((p.rv||0)<16){if(p.id=="silas"){const n=mkRoutine(S_ROUTINE).find(x=>x.id=="s_lyte"),t=(p.routine||[]).find(x=>x.id=="s_lyte");if(t&&n){t.t=n.t;t.n=n.n;t.ess=true;if(!t.rt)t.rt="13:45"}}p.rv=Math.max(p.rv||0,16);ch=true}
- if((p.rv||0)<11){if(p.id=="preston"){p.routine=p.routine||[];if(!p.routine.some(t=>t.id=="p_pray"))p.routine.unshift(mkRoutine(P_ROUTINE).find(t=>t.id=="p_pray"));p.routine=p.routine.map(t=>t.id=="p_face"?{...t,n:"Lips closed, nose breathing, tongue resting on the roof of your mouth, sit tall."}:t);
+ if(r0<15){if(p.id=="silas")p.routine=(p.routine||[]).filter(t=>t.id!="s_stamp");p.rv=Math.max(p.rv||0,15);ch=true}
+ if(r0<18){if(p.id=="silas"){const S=mkRoutine(S_ROUTINE);for(const id of ["s_cln","s_pmcln"]){const n=S.find(x=>x.id==id),t=(p.routine||[]).find(x=>x.id==id);if(t&&n){t.t=n.t;t.n=n.n}}}p.rv=Math.max(p.rv||0,18);ch=true}
+ if(r0<16){if(p.id=="silas"){const n=mkRoutine(S_ROUTINE).find(x=>x.id=="s_lyte"),t=(p.routine||[]).find(x=>x.id=="s_lyte");if(t&&n){t.t=n.t;t.n=n.n;t.ess=true;if(!t.rt)t.rt="13:45"}}p.rv=Math.max(p.rv||0,16);ch=true}
+ if(r0<17){const src=mkRoutine(p.id=="silas"?S_ROUTINE:P_ROUTINE),order=src.filter(t=>t.g=="night").map(t=>t.id);p.routine=p.routine||[];
+   const pl=p.id=="silas"?"s_plan":"p_plan";if(!p.routine.some(t=>t.id==pl)){const wi=p.routine.findIndex(t=>/_wake$/.test(t.id)&&t.g=="night");p.routine.splice(wi<0?p.routine.length:wi,0,{...src.find(t=>t.id==pl)})}
+   const night=p.routine.filter(t=>t.g=="night"),rank=new Map();let last=-1;night.forEach((t,i)=>{const r=order.indexOf(t.id);last=r>=0?r:last+0.001;rank.set(t,last)});
+   const sorted=[...night].sort((x,y)=>rank.get(x)-rank.get(y));let k=0;p.routine=p.routine.map(t=>t.g=="night"?sorted[k++]:t);
+   p.rv=Math.max(p.rv||0,17);ch=true}
+ if(r0<11){if(p.id=="preston"){p.routine=p.routine||[];if(!p.routine.some(t=>t.id=="p_pray"))p.routine.unshift(mkRoutine(P_ROUTINE).find(t=>t.id=="p_pray"));p.routine=p.routine.map(t=>t.id=="p_face"?{...t,n:"Lips closed, nose breathing, tongue resting on the roof of your mouth, sit tall."}:t);
    if(typeof p.about=="string"&&p.about.startsWith("I'm Preston, from Franklin, Tennessee. This is about how I look and dress."))p.about=p.about.replace("I'm Preston, from Franklin, Tennessee. This is about how I look and dress.",ABOUT_P.split("\n")[0]);
    p.goals=p.goals||[];for(const g of goalsPBiz())if(!p.goals.some(x=>x.id==g.id))p.goals.push(g)}
   p.rv=Math.max(p.rv||0,11);ch=true}
@@ -1224,7 +1264,8 @@ function mealCarry(x){if(!x||!x.done||x.mc)return;const pre=x.p=="silas"?"s_":"p
 function getDay(p,d){return L.days[dkey(p,d)]||{p,date:d,done:{},water:0,tasks:[],sets:{},trained:0,sleep:0,cheat:0,rec:{},updatedAt:0}}
 function myDay(d=day()){const k=dkey(L.me,d);return L.days[k]??=getDay(L.me,d)}
 const dow=d=>dt(d).getDay();
-const stepsFor=(p,d)=>P_(p).routine.filter(t=>(!t.dow||t.dow.includes(dow(d)))&&(!t.wk1||+d.slice(8)<=7)&&(!t.sweat||workoutToday(p,d)!="Rest"||getDay(p,d).detail)&&!(P_(p).ttc&&HEAT.includes(t.id)));
+function whitening(p,d){const w=P_(p).whiten;return !!(w&&w.start&&d>=w.start&&d<addD(w.start,14))}
+const stepsFor=(p,d)=>P_(p).routine.filter(t=>(!/_strip$/.test(t.id)||whitening(p,d))&&(!t.dow||t.dow.includes(dow(d)))&&(!t.wk1||+d.slice(8)<=7)&&(!t.sweat||workoutToday(p,d)!="Rest"||getDay(p,d).detail)&&!(P_(p).ttc&&HEAT.includes(t.id)));
 function visibleSteps(p,d,x){const st=stepsFor(p,d);return x.min?st.filter(t=>MIN[p].includes(t.id)):st}
 const tm=s=>{if(!s)return 0;const [h,m]=s.split(":").map(Number);return h*60+m};
 const nowMin=()=>{const [h,m]=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Chicago",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date()).split(":").map(Number);return h*60+m};
@@ -1235,7 +1276,7 @@ function tscore(p,d){const x=getDay(p,d),dn=x.done||{},id=k=>p[0]+"_"+k;let t=0;
  t+=x.sleep>=7.5?30:x.sleep>=6.5?18:x.sleep?8:0;
  if(dn[id("steps")])t+=15;if(dn[id("sun")])t+=15;if(x.trained)t+=20;if(x.water>=(P_(p).water||128))t+=10;
  if(dn[p=="silas"?"s_off":"p_phone"])t+=10;
- t-=Math.min(15,cheatN(x)*5);if(x.mood=="anxious"||x.mood=="down")t-=5;return Math.max(0,Math.min(100,t))}
+ t-=Math.min(15,cheatN(x)*5);if(x.mood=="anxious"||x.mood=="down"||(x.rate&&x.rate<=3))t-=5;return Math.max(0,Math.min(100,t))}
 function dayScore(p,d){const per=P_(p),x=getDay(p,d),st=stepsFor(p,d),on=t=>{const a=autoDone(p,t,x,d);return a?a.on:!!x.done[t.id]};let xp=0;
  for(const t of st)if(on(t))xp+=t.ess?15:10;
  const wGoal=per.water||128;if(x.water>=wGoal)xp+=40;else xp+=Math.floor(x.water/wGoal*20);
@@ -1294,7 +1335,7 @@ function mergeDay(id,r){const cur=L.days[id];if(!cur){L.days[id]=r;return 0}
   if(cur.sets){r.sets??={};const del=new Set([...(r.setDel||[]),...(cur.setDel||[])]);if(cur.setDel)r.setDel=[...del];for(const n in cur.sets){const rs=r.sets[n]??=[];for(const st of cur.sets[n])if(st.t&&!del.has(st.t)&&!rs.some(z=>z.t==st.t)){rs.push(st);kept=true}rs.sort((a,b)=>(a.t||0)-(b.t||0))}}
   if(cur.trained&&!r.trained){r.trained=cur.trained;r.workout=cur.workout;r.wlog=cur.wlog;kept=true}
   if(cur.ci&&r.ci&&(cur.ci.u||cur.ci.at)>(r.ci.u||r.ci.at)){r.ci=cur.ci;kept=true}
-  if(!r.mood&&cur.mood){r.mood=cur.mood;kept=true}if(!r.conf&&cur.conf){r.conf=cur.conf;kept=true}
+  if(!r.mood&&cur.mood){r.mood=cur.mood;kept=true}for(const k of ["rate","energy"])if(!r[k]&&cur[k]){r[k]=cur[k];kept=true}if(!r.conf&&cur.conf){r.conf=cur.conf;kept=true}
   if(Array.isArray(cur.tasks)){r.tasks=Array.isArray(r.tasks)?r.tasks:[];for(const t of cur.tasks)if(!r.tasks.some(x=>x.id==t.id)&&!(r.deleted||[]).includes(t.id)){r.tasks.push(t);kept=true}}
   L.days[id]=r;if(kept){r.updatedAt=Date.now();return 1}return 0}
  return (cur.updatedAt||0)>(r.updatedAt||0)?1:0}
@@ -1420,7 +1461,7 @@ function sleepFor(y){if(!y.wake)return 0;const b=y.bedAt??bedOf(y);let m=tm(y.wa
 const hrs=h=>Math.floor(h)+"h"+(h%1?" "+Math.round(h%1*60)+"m":"");
 function autoSleep(y){if(!y.sleepSet)y.sleep=sleepFor(y)}
 function bedMin(wake){let b=tm(wake||"07:30")-495;if(b<720)b+=1440;return b}
-function bedLine(){const ty=getDay(L.me,addD(day(),1)),w=ty.wake,b=bedOf(ty),n=nowMin(),left=b-(n<600?n+1440:n);
+function bedLine(){const ty=getDay(L.me,wakeDay()),w=ty.wake,b=bedOf(ty),n=nowMin(),left=b-(n<600?n+1440:n);
  if(!(n>=1080||n<180))return "";return left>0?`Bed in <b>${Math.floor(left/60)}h ${left%60}m</b> · phone down ${hm2(b-30)}`:`Past bedtime. Phone down, lights out.`}
 const ROAST={dessert:["Okay, pepperoni face. Enjoy the dessert.","That's the third one. Was it worth the jawline?","Sugar won again. Write that in your journal.","Your abs just filed a missing persons report.","Sweet tooth, soft face. Your call.","He's not eating that. Just saying."],
  drink:["Do you really want to look bloated tomorrow?","Puffy eyes loading. Hope it was good.","Another one? Your skin just sighed.","That's how you wake up looking 10 years older.","Hydrate with water, not regret.","Your T-score just left the chat."],
@@ -1458,7 +1499,7 @@ function whiteboard(p){const ym=day().slice(0,7),A=P_(p).monthly[ym]||[];
 /* 13. Only what moves the needle */
 const KEYGROOM={silas:["s_cln","s_spf","s_lip","s_pmcln","s_bar","s_ada","s_brush","s_floss"],preston:["p_cln","p_ha","p_eye","p_spf","p_lip","p_pmcln","p_pmha","p_pmeye","p_pmmoi","p_pmlip","p_ada","p_brush","p_floss"]};
 const GROOMING=/^(s|p)_(cln|gua|body|dry|shave|ha|vc|spf|eye|lip|brush|hair|scent|strip|pmcln|ada|bar|tan|lash|stamp|pmmoi|pmha|pmeye|pmlip|floss|mw)$/;
-const isExtra=(p,t)=>GROOMING.test(t.id)&&!KEYGROOM[p].includes(t.id);
+const isExtra=()=>false; // v21: no Extras folds, every item shows in its list
 function proteinTarget(p){const ws=weights(p),fri=ws.filter(w=>dow(w.d)==5).pop()||ws.slice(-1)[0];const w=fri?.v||(p=="silas"?160:170);return {w,lo:Math.round(w*.7),hi:Math.round(w*1),src:fri?fd(fri.d,{month:"short",day:"numeric"}):""}}
 const PROT=[["prot_b","Breakfast"],["prot_l","Lunch"],["prot_s","Shake"],["prot_d","Dinner"]];
 /* Focus 3: up to 3 habits at a time, each counting toward 66 days. Misses never reset. */
@@ -1538,6 +1579,7 @@ const BLOCK_END={wake:600,shower:720,gym:1080,day:1140,night:1440};
 function autoDone(p,t,x,d){const tmr=getDay(p,addD(d,1));
  if(/^(s|p)_lift$/.test(t.id))return {on:!!x.trained,why:"from Finish workout"};
  if(/^(s|p)_wake$/.test(t.id))return {on:!!tmr.wake,why:"from Tonight"};
+ if(/^(s|p)_plan$/.test(t.id))return {on:(getDay(p,addD(d,1)).tasks||[]).length>0,why:"from Tasks → Tomorrow"};
  if(t.id=="s_lights"||t.id=="p_phone")return {on:tmr.bedAt!=null&&tmr.bedAt<=bedOf(tmr)+15,why:"from Going to bed"};
  if(/^(s|p)_weigh$/.test(t.id))return {on:!!x.weight,why:"from the weigh-in"};
  return null}
@@ -1546,7 +1588,7 @@ function stepRow(p,t,x,d){const a=autoDone(p,t,x,d),on=a?a.on:!!x.done[t.id],foc
  return `<div class="row ${on?"done":""}"><input type="checkbox" class="ck" ${a?"disabled":`data-done="${esc(t.id)}"`} ${on?"checked":""} aria-label="${esc(t.t)}"><button class="rt" data-a="note" data-id="${esc(t.id)}"><span class="rtl"><span class="rtt">${esc(t.t)}</span>${t.ess?'<i class="rtag rk1">KEY</i>':""}${foc?'<i class="rtag foc">FOCUS</i>':""}${a?`<i class="rtag auto">auto</i>`:""}</span>${note||a?`<small class="rsub ${ui.note==t.id?"full":""}">${esc(note||"")}${a?(note?" · ":"")+"Checks itself "+a.why+".":""}</small>`:""}</button></div>`}
 function prestonNight(d,x){if(L.me!="preston")return "";let h="";const ly=P_("preston").lily||{};
  if((ly.days||[]).includes(dow(d))){const done=ly.log?.[d];h+=`<div class="row ${done?"done":""}"><input type="checkbox" class="ck" disabled ${done?"checked":""} aria-label="Bible with Lily"><button class="rt" data-a="note" data-id="lily"><span>Bible with Lily · ${esc(lilyRef(done?ly.i-1:ly.i||0))}</span><i class="rtag">${t12(ly.time||"20:00")}</i></button>${done?"":`<button class="btn sm go" data-a="lilyread">Read together</button>`}</div>${ui.note=="lily"?`<p class="rnote">John, then Proverbs, then Philippians, one chapter each time. Tip: start a YouVersion Plan with Friends so Lily can follow along.</p>`:""}`}
- if(isWorkday("preston",addD(d,1))){const tk=x.truck||{},all=["m1","m2","sh","fr","el"].every(k=>tk[k]);h+=`<div class="truck ${all?"done":""}"><p class="k">Packed for the truck</p><div class="tchk">${[["m1","Protein meal"],["m2","Protein meal 2"],["sh","Shake"],["fr","Fruit"],["el","Electrolytes"]].map(([k,l])=>`<label class="mchk ${tk[k]?"on":""}"><input type="checkbox" data-truck="${k}" ${tk[k]?"checked":""}>${l}</label>`).join("")}</div></div>`}
+ if(isWorkday("preston",addD(d,1))){const tk=x.truck||{},all=["m1","m2","sh","fr"].every(k=>tk[k]);h+=`<div class="truck ${all?"done":""}"><p class="k">Packed for the truck</p><div class="tchk">${[["m1","Protein meal"],["m2","Protein meal 2"],["sh","Shake"],["fr","Fruit"]].map(([k,l])=>`<label class="mchk ${tk[k]?"on":""}"><input type="checkbox" data-truck="${k}" ${tk[k]?"checked":""}>${l}</label>`).join("")}</div></div>`}
  return h}
 /* Wake check-in, old card style. After the check-in it shrinks to one line. */
 function ciCard(){const d=calDay(),x=getDay(L.me,d),o=other(),on=ME[o].name,n=nowMin(),cam=(lbl,m="")=>`<button class="btn ink" data-a="cistart" data-m="${m}">${lbl}</button>`;
@@ -1558,8 +1600,8 @@ function ciCard(){const d=calDay(),x=getDay(L.me,d),o=other(),on=ME[o].name,n=no
  return `<div class="ci live" data-wake="${esc(x.wake)}"><div style="flex:1"><p class="k">Wake check-in · ${t12(x.wake)}</p><p class="ci-h big">Prove you're up</p><p class="sm" style="margin:0"><b id="cicd"></b></p></div>${cam("Camera")}</div>`}
 const todayPage=()=>{const me=P_(L.me),td=day(),d=td,x=getDay(L.me,d),xp=totalXP(L.me),lv=lvlFrom(xp),fl=lvlFloor(lv),nx=lvlFloor(lv+1),sc=dayScore(L.me,d),sun=sunTimes(td),stk=streak(L.me),rk=rankInfo(L.me),ts=tscore(L.me,d);
  const wGoal=me.water||128,wp=Math.min(100,Math.round(x.water/wGoal*100)),steps=visibleSteps(L.me,d,x),wk=workoutToday(L.me,d),vs=verseOf(td),wx=Weather.now(),o=other(),lw=liftWeek(L.me,d),ws=sunday(d),lt=(me.wk?.[ws]?.times||{})[dow(d)];
- const nudges=(L.nudges||[]).filter(n=>!n.seen),btl=me.bottle||(L.me=="silas"?64:43),tmr=getDay(L.me,addD(td,1)),wc=weekCheats(L.me),ir=ironFor(L.me),yd=addD(td,-1),fz=freezes(L.me),bl=bedLine(),pt=proteinTarget(L.me),fire=fireLine();
- const tw=tmr.wake,wake=x.wake&&nowMin()<tm(x.wake)+10?`Up at <b>${t12(x.wake)}</b> today`:tw?`Up at <b>${t12(tw)}</b> tomorrow`:"";
+ const nudges=(L.nudges||[]).filter(n=>!n.seen),btl=me.bottle||(L.me=="silas"?64:43),tmr=getDay(L.me,wakeDay()),wakeLbl=nowMin()<720?"today":"tomorrow",wc=weekCheats(L.me),ir=ironFor(L.me),yd=addD(td,-1),fz=freezes(L.me),bl=bedLine(),pt=proteinTarget(L.me),fire=fireLine();
+ const tw=tmr.wake,wake=x.wake&&nowMin()<tm(x.wake)+10?`Up at <b>${t12(x.wake)}</b> today`:tw?`Up at <b>${t12(tw)}</b> ${wakeLbl}`:"";
  const groups=GROUPS.map(([g,label])=>{const all=steps.filter(t=>t.g==g),l=all.filter(t=>!isExtra(L.me,t)),ex=all.filter(t=>isExtra(L.me,t)),on=t=>{const a=autoDone(L.me,t,x,d);return a?a.on:!!x.done[t.id]};return{g,label,l,ex,dn:l.filter(on).length}}).filter(b=>b.l.length||b.ex.length||(b.g=="night"&&L.me=="preston"));
  const grp=b=>{const full=b.dn==b.l.length&&b.l.length,op=ui.blk?.[b.g]??true;
   return `<section class="gsec ${op?"open":""} ${full?"full":""}"><button class="gsh" data-a="blk" data-v="${b.g}" data-o="${op?1:0}" aria-expanded="${op}"><span class="gst">${b.label}</span>${b.g=="wake"?`<span class="ptn">Protein ${pt.lo}–${pt.hi} g</span>`:""}<span class="gsc">${full?"✓ All done":b.dn+"/"+b.l.length}</span><svg class="gchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="gsbar"><i style="width:${b.l.length?b.dn/b.l.length*100:0}%"></i></span>
@@ -1581,17 +1623,15 @@ const todayPage=()=>{const me=P_(L.me),td=day(),d=td,x=getDay(L.me,d),xp=totalXP
  ${weighCard(L.me,d)}
  ${groups.map(grp).join("")}
  <button class="mini" data-a="minday">${x.min?"Minimum day is on · turn off":"Slammed today? Minimum day"}</button>
- <h2>Tasks</h2><form id="taskadd" class="add"><input name="t" placeholder="Add a task" aria-label="New task" autocomplete="off" enterkeyhint="done"><label class="tmin ${ui.ttime?"on":""}" aria-label="Optional time">${ui.ttime?t12(ui.ttime):"⏰"}<input type="time" name="tm" data-ttime value="${esc(ui.ttime||"")}"></label><button class="btn go">Add</button></form>
- <div class="list">${(x.tasks||[]).map(t=>`<div class="step trow ${t.done?"done":""}" data-tid="${esc(t.id)}"><input type="checkbox" class="ck" data-task="${esc(t.id)}" ${t.done?"checked":""} aria-label="${esc(t.text)}"><span class="t"><b>${esc(t.text)}</b>${t.time?`<small>${t12(t.time)}</small>`:""}</span><button class="x2" data-a="tdel" data-id="${esc(t.id)}" aria-label="Delete task">×</button></div>`).join("")}</div>
+ <h2>Tasks</h2>${tasksBlock(td)}
  <h2>Schedule</h2>${weekStrip()}<div class="list">${dayEventsList(ui.sd||td)}</div><div class="row2"><button class="btn ghost" data-a="event" data-d="${ui.sd||td}">Add event</button></div>
- <h2>Tonight</h2><div class="card tonight"><p class="k">Wake up tomorrow</p><div class="wchips">${["06:00","06:30","07:00","07:30","08:00","08:30","09:00"].map(w=>`<button class="wc ${tmr.wake==w?"on":""}" data-a="setwake" data-v="${w}">${t12(w).replace(":00","").replace(" AM","")}</button>`).join("")}<label class="wc ${tmr.wake&&!["06:00","06:30","07:00","07:30","08:00","08:30","09:00"].includes(tmr.wake)?"on":""}">${tmr.wake&&!["06:00","06:30","07:00","07:30","08:00","08:30","09:00"].includes(tmr.wake)?t12(tmr.wake).replace(" AM",""):"Other"}<input type="time" data-wake value="${esc(tmr.wake||"")}" aria-label="Other wake time"></label></div>
- ${tmr.wake?`<button class="mini" data-a="clearwake" style="margin:4px 0 0">Clear wake time</button>`:""}<p class="bedt">${tmr.wake?`Up at <b>${t12(tmr.wake)}</b> · in bed by <b>${hm2(tmr.bedAt??bedOf(tmr))}</b> · <b>${hrs(sleepFor(tmr))}</b> of sleep`:"Pick a time. Your bedtime and hours of sleep show here."}</p>${tmr.wake&&(nowMin()>=1140||nowMin()<240||day()!=calDay())?`<button class="btn wide ${tmr.bedAt!=null?"ghost":"ink"}" data-a="gobed" style="margin-top:10px">${tmr.bedAt!=null?"In bed at "+hm2(tmr.bedAt)+" · tap to update":"Going to bed now"}</button>`:""}
- <details class="fold ft" data-fold="first" ${ui.open.first?"open":""}><summary>First thing tomorrow${tmr.first?": "+t12(tmr.first):""}</summary><div class="prow"><span>Starts at</span><input type="time" data-first value="${esc(tmr.first||"")}" aria-label="First thing tomorrow"></div>${tmr.first?(()=>{const w=tm(tmr.first)-90,b=w-495;return `<p class="sm" style="margin:6px 0">Suggested: up <b>${hm2(w)}</b>, bed <b>${hm2(b)}</b>.</p><button class="btn sm go" data-a="setfirst">Set both</button>`})():""}</details>
+ <h2>Tonight</h2><div class="card tonight"><p class="k">Wake up ${wakeLbl}</p><div class="wchips">${["06:00","06:30","07:00","07:30","08:00","08:30","09:00"].map(w=>`<button class="wc ${tmr.wake==w?"on":""}" data-a="setwake" data-v="${w}">${t12(w).replace(":00","").replace(" AM","")}</button>`).join("")}<label class="wc ${tmr.wake&&!["06:00","06:30","07:00","07:30","08:00","08:30","09:00"].includes(tmr.wake)?"on":""}">${tmr.wake&&!["06:00","06:30","07:00","07:30","08:00","08:30","09:00"].includes(tmr.wake)?t12(tmr.wake).replace(" AM",""):"Other"}<input type="time" data-wake value="${esc(tmr.wake||"")}" aria-label="Other wake time"></label></div>
+ ${tmr.wake?`<button class="mini" data-a="clearwake" style="margin:4px 0 0">Clear wake time</button>`:""}<p class="bedt">${tmr.wake?`Up at <b>${t12(tmr.wake)}</b> · in bed by <b>${hm2(tmr.bedAt??bedOf(tmr))}</b> · <b>${hrs(sleepFor(tmr))}</b> of sleep`:"Pick a time. Your bedtime and hours of sleep show here."}</p>${tmr.wake&&(nowMin()>=1140||nowMin()<240)?`<button class="btn wide ${tmr.bedAt!=null?"ghost":"ink"}" data-a="gobed" style="margin-top:10px">${tmr.bedAt!=null?"In bed at "+hm2(tmr.bedAt)+" · tap to update":"Going to bed now"}</button>`:""}
+ <details class="fold ft" data-fold="first" ${ui.open.first?"open":""}><summary>First thing ${wakeLbl}${tmr.first?": "+t12(tmr.first):""}</summary><div class="prow"><span>Starts at</span><input type="time" data-first value="${esc(tmr.first||"")}" aria-label="First thing ${wakeLbl}"></div>${tmr.first?(()=>{const w=tm(tmr.first)-90,b=w-495;return `<p class="sm" style="margin:6px 0">Suggested: up <b>${hm2(w)}</b>, bed <b>${hm2(b)}</b>.</p><button class="btn sm go" data-a="setfirst">Set both</button>`})():""}</details>
  <p class="k" style="margin-top:14px">Sleep last night ${x.sleep&&!x.sleepSet?`<small class="mut" style="text-transform:none;letter-spacing:0">· auto. Slide to fix it.</small>`:""}</p><div class="slider"><input type="range" min="0" max="12" step=".25" value="${x.sleep||0}" data-sleep aria-label="Hours slept"><b><span id="slv">${x.sleep||0}</span>h</b></div>
  <p class="k" style="margin-top:14px">Cheats this week <small class="mut" style="text-transform:none;letter-spacing:0">· resets Sunday</small></p>${[["drink","Drinks"],["meal","Meals"],["dessert","Desserts"]].map(([k,l])=>`<div class="cheat"><span>${l}</span><b class="${wc[k]>2?"warn":""}">${wc[k]}/2</b><button class="btn sm ghost" data-a="cheat" data-v="${k}" data-n="-1" aria-label="Remove one ${l}">−</button><button class="btn sm ghost" data-a="cheat" data-v="${k}" data-n="1" aria-label="Add one ${l}">+</button></div>`).join("")}${["drink","meal","dessert"].some(k=>wc[k]>2)?`<p class="roast">${esc(roastFor(["dessert","drink","meal"].find(k=>wc[k]>2),Object.values(wc).reduce((a,b)=>a+b,0)))}</p>`:""}<button class="mini" data-a="cheatlog">Past weeks</button></div>
- <h2>Check out</h2><div class="card ${(x.grat||[]).filter(Boolean).length>=3&&(x.impv||[]).filter(Boolean).length>=3&&x.mood?"gold":""}"><p class="k">How do you feel?</p><div class="moods">${MOODS.map(([k,e,l])=>`<button class="mood ${x.mood==k?"on":""}" data-a="mood" data-v="${k}" aria-pressed="${x.mood==k}"><span>${e}</span>${l}</button>`).join("")}</div>
- <p class="k" style="margin-top:14px">Confidence</p><div class="conf">${[1,2,3,4,5].map(n=>`<button class="${x.conf==n?"on":""}" data-a="conf" data-v="${n}">${n}</button>`).join("")}</div>
- <p class="k" style="margin-top:16px">3 things I'm grateful for</p>${[0,1,2].map(i=>`<input class="jin" data-grat="${i}" value="${esc((x.grat||[])[i]||"")}" placeholder="${i+1}." aria-label="Grateful ${i+1}">`).join("")}
+ <h2>Check out</h2>${checkoutCard(td,x)}<div class="card ${(x.grat||[]).filter(Boolean).length>=3&&(x.impv||[]).filter(Boolean).length>=3&&x.rate?"gold":""}">
+ <p class="k" style="margin-top:0">3 things I'm grateful for</p>${[0,1,2].map(i=>`<input class="jin" data-grat="${i}" value="${esc((x.grat||[])[i]||"")}" placeholder="${i+1}." aria-label="Grateful ${i+1}">`).join("")}
  <p class="k" style="margin-top:14px">3 ways to be better today</p>${[0,1,2].map(i=>`<input class="jin" data-impv="${i}" value="${esc((x.impv||[])[i]||"")}" placeholder="${i+1}." aria-label="Improve ${i+1}">`).join("")}
  <p class="mut sm" style="margin:10px 0 0">Saved forever in the Journal tab.</p></div>
  <div class="row4"><button class="btn ghost" data-a="jphoto">Add photo</button><button class="btn ghost" data-go="cal">History</button><button class="btn ghost" data-a="report">Week</button><button class="btn ghost" data-a="plan">Plan week</button></div>`};
@@ -1603,19 +1643,20 @@ function schedSheet(){ui.sd=ui.sd||day();const ev=P_(L.me).events,s0=sunday(ui.s
 
 /* Journal: every day's gratitude, improvements, mood and confidence, kept forever */
 PG.journal=()=>{const p=L.me,v=ui.jv||"Days",q=(ui.jq||"").toLowerCase();
- const days=Object.values(L.days).filter(x=>x.p==p&&((x.grat||[]).some(Boolean)||(x.impv||[]).some(Boolean)||x.mood||x.conf||x.photo)).sort((a,b)=>a.date<b.date?1:-1).filter(x=>!q||[...(x.grat||[]),...(x.impv||[])].join(" ").toLowerCase().includes(q));
+ const days=Object.values(L.days).filter(x=>x.p==p&&((x.grat||[]).some(Boolean)||(x.impv||[]).some(Boolean)||x.mood||x.conf||x.rate||x.energy||x.photo)).sort((a,b)=>a.date<b.date?1:-1).filter(x=>!q||[...(x.grat||[]),...(x.impv||[])].join(" ").toLowerCase().includes(q));
  const months=Object.entries(P_(p).monthly||{}).filter(([k,A])=>A&&A.length).sort((a,b)=>a[0]<b[0]?1:-1);
  const irons=Object.values(L.iron||{}).filter(x=>x.to==p||x.from==p).sort((a,b)=>b.at-a.at);
  const nG=days.reduce((n,x)=>n+(x.grat||[]).filter(Boolean).length,0);
  let body="";
- if(v=="Days")body=`<input class="jq" id="jq" type="search" placeholder="Search what you wrote" value="${esc(ui.jq||"")}" aria-label="Search journal">`+(days.map(x=>{const m=MOODS.find(z=>z[0]==x.mood);return `<article class="jday"><p class="k">${fd(x.date,{weekday:"short",month:"long",day:"numeric",year:"numeric"})}${m?` · ${m[1]} ${m[2]}`:""}${x.conf?` · confidence ${x.conf}/5`:""}${x.photo?" · progress photo":""}</p>${(x.grat||[]).some(Boolean)?`<p class="jh">Grateful</p><ul>${x.grat.filter(Boolean).map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}${(x.impv||[]).some(Boolean)?`<p class="jh">Be better</p><ul>${x.impv.filter(Boolean).map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}</article>`}).join("")||`<p class="mut" style="margin-top:16px">${q?"Nothing matches.":"Fill in Check out at the bottom of Today. Every entry lands here."}</p>`);
+ if(v=="Days")body=coChart(p)+`<input class="jq" id="jq" type="search" placeholder="Search what you wrote" value="${esc(ui.jq||"")}" aria-label="Search journal">`+(days.map(x=>{const m=MOODS.find(z=>z[0]==x.mood);return `<article class="jday"><p class="k">${fd(x.date,{weekday:"short",month:"long",day:"numeric",year:"numeric"})}${x.rate?` · day ${x.rate}/10`:""}${x.energy?` · energy ${x.energy}/5`:""}${m?` · ${m[1]} ${m[2]}`:""}${x.conf?` · confidence ${x.conf}/5`:""}${x.photo?" · progress photo":""}</p>${(x.grat||[]).some(Boolean)?`<p class="jh">Grateful</p><ul>${x.grat.filter(Boolean).map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}${(x.impv||[]).some(Boolean)?`<p class="jh">Be better</p><ul>${x.impv.filter(Boolean).map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}</article>`}).join("")||`<p class="mut" style="margin-top:16px">${q?"Nothing matches.":"Fill in Check out at the bottom of Today. Every entry lands here."}</p>`);
+ if(v=="Skin Journey")body=sjJournalBody();
  if(v=="Photos")body=`<div class="card" style="margin-top:12px"><p style="margin:0 0 10px">Progress photos live in one place now: <b>Glow → Photos</b>. Add, replace, reorder, compare and share them there.</p><button class="btn go wide" data-a="gphotos">Open Glow → Photos</button></div>`;
  if(v=="Workouts"){const W2=Object.values(L.days).filter(x=>x.p==p&&x.trained&&x.workout!="Rest").sort((a,b)=>a.date<b.date?1:-1);
   body=W2.map(x=>{const g=x.wlog||{name:x.workout,ex:Object.entries(x.sets||{}).filter(([n,a])=>a.length),sets:Object.values(x.sets||{}).reduce((a,b)=>a+b.length,0),vol:0,prs:[]};
    return `<button class="jday jw" data-a="cday" data-v="${x.date}"><p class="k">${fd(x.date,{weekday:"short",month:"short",day:"numeric",year:"numeric"})} · ${esc(g.name||x.workout||"Workout")}</p><p class="jwn"><b>${(g.ex||[]).length}</b> exercises · <b>${g.sets||0}</b> sets${g.vol?` · <b>${g.vol.toLocaleString()}</b> lb moved`:""}${(g.prs||[]).length?` · <span class="pr">PR: ${g.prs.map(esc).join(", ")}</span>`:""}</p>${(g.ex||[]).slice(0,8).map(([n,a])=>`<p class="jwe">${esc(n)} <span>${a.map(s=>(s.w?s.w+"×":"")+s.r).join(", ")}</span></p>`).join("")}</button>`}).join("")||'<p class="mut" style="margin-top:16px">Tap Finish workout in Train and it lands here.</p>'}
  if(v=="Months")body=months.map(([k,A])=>`<article class="jday"><p class="k">${new Date(k+"-15").toLocaleDateString("en-US",{month:"long",year:"numeric"})} · ${A.filter(g=>g.done).length}/${A.length} done</p><ul class="jm">${A.map(g=>`<li class="${g.done?"ok":""}">${g.done?"✓ ":""}${esc(g.t)}</li>`).join("")}</ul></article>`).join("")||'<p class="mut" style="margin-top:16px">Monthly goals from the whiteboard on Today show up here.</p>';
  if(v=="Iron")body=irons.map(x=>`<article class="jday"><p class="k">Week of ${fd(x.id.split("_")[0],{month:"short",day:"numeric"})} · ${ME[x.from].name} → ${ME[x.to].name}${x.done?" · ✓ done":""}</p><p style="margin:4px 0 0">${esc(x.text)}</p></article>`).join("")||'<p class="mut" style="margin-top:16px">Iron sharpens iron challenges show up here.</p>';
- return `<h1 style="font-size:52px;margin:14px 0 2px">Journal</h1><div class="card agc">${fullGrid(p)}</div><p class="mut">${days.length} ${days.length==1?"day":"days"} · ${nG} ${nG==1?"thing":"things"} you were grateful for. Only you can open this.</p>${seg("jv",["Days","Workouts","Photos","Months","Iron"],v)}${body}`};
+ return `<h1 style="font-size:52px;margin:14px 0 2px">Journal</h1><div class="card agc">${fullGrid(p)}</div><p class="mut">${days.length} ${days.length==1?"day":"days"} · ${nG} ${nG==1?"thing":"things"} you were grateful for. Only you can open this.</p>${seg("jv",["Days","Skin Journey","Workouts","Photos","Months","Iron"],v)}${body}`};
 
 /* Weekly report */
 function weekRep(p,m){let c=0,w=0,tr=0,sl=0,sn=0,ci=0,xp=0,sets=0,ts=0,tn=0;for(let i=0;i<7;i++){const d=addD(m,i),h=P_(p).hist[d]||[],x=getDay(p,d);c+=consDay(p,d)?1:0;w+=h[2]||0;tr+=h[3]||0;if(x.sleep){sl+=x.sleep;sn++}if(ciOnTime(p,d))ci++;xp+=h[0]||0;for(const k in x.sets||{})sets+=x.sets[k].length;if(h.length&&d<=day()){ts+=tscore(p,d);tn++}}
@@ -1848,7 +1889,7 @@ function allProds(p){const per=P_(p);return (p=="silas"?PROD_S:PROD_P).concat(pe
 const hasP=(p,x)=>P_(p).own[x[0]]??x[5];
 function dailyPick(p){const need=allProds(p).filter(x=>!hasP(p,x)&&x[4]),i=hash(day()+p);if(need.length){const x=need[i%need.length];return{n:x[1],w:x[2],u:x[4]}}const e=EXTRA_PICKS[i%EXTRA_PICKS.length];return{n:e[0],w:e[1],u:e[2]}}
 PG.glow=()=>{const p=who(),v=["Look","Plan","Shop","Scent","Photos"].includes(ui.gv)?ui.gv:"Look";let b="";
- if(v=="Look"){const br=p=="silas"?BARBER_SILAS:BARBER_BRIEF;b=(p=="preston"?skinCheck()+milkCard():"")+`<div class="card"><p class="k">${p=="silas"?"Growing the beard":"Clean-shaven"}</p><p class="big" style="font-size:24px;margin:2px 0 0">${p=="silas"?"Short boxed beard, classic taper":"Sharp jaw, grown-out flow"}</p></div>`+cutsCard(p)+LOOK[p].map((g,i)=>fold("lk"+p+i,g[0],g[1])).join("")+fold("brief"+p,"Barber brief",`<p>${br}</p><button class="btn go sm" data-a="brief">Copy</button>`)}
+ if(v=="Look"){const br=p=="silas"?BARBER_SILAS:BARBER_BRIEF;b=skinJourneyCard(p)+whitenCard(p)+`<div class="card"><p class="k">${p=="silas"?"Growing the beard":"Clean-shaven"}</p><p class="big" style="font-size:24px;margin:2px 0 0">${p=="silas"?"Short boxed beard, classic taper":"Sharp jaw, grown-out flow"}</p></div>`+cutsCard(p)+LOOK[p].map((g,i)=>fold("lk"+p+i,g[0],g[1])).join("")+fold("brief"+p,"Barber brief",`<p>${br}</p><button class="btn go sm" data-a="brief">Copy</button>`)}
  if(v=="Plan")b=(p=="silas"?G_SILAS:G_PRESTON).concat(G_SHARED).map(g=>fold(p+g[0],g[0],g[1])).join("");
  if(v=="Shop"){const A=allProds(p),F=(ui.pf||"All").replace(/ \(\d+\)$/,""),list=A.filter(x=>F=="All"||(F=="Need"?!hasP(p,x):hasP(p,x))),need=A.filter(x=>!hasP(p,x)).length,dp=dailyPick(p);
   b=`<div class="pick1"><p class="k">Today's pick</p><p class="big" style="font-size:24px;margin:2px 0 4px">${esc(dp.n)}</p><p style="margin:0 0 10px">${esc(dp.w)}</p>${/^https:\/\//.test(dp.u)?`<a class="btn sm ink" href="${esc(dp.u)}" target="_blank" rel="noopener noreferrer">Shop</a>`:""}</div>
@@ -1990,7 +2031,7 @@ let lastRendered="";
  document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();
 (()=>{let sx=0,sy=0,row=null;document.addEventListener("touchstart",e=>{row=e.target.closest(".trow");if(!row||e.target.closest("input,button"))return row=null;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  document.addEventListener("touchmove",e=>{if(!row)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(Math.abs(dy)>Math.abs(dx)){row.style.transform="";row=null;return}if(dx<0)row.style.transform=`translateX(${Math.max(dx,-120)}px)`},{passive:true});
- document.addEventListener("touchend",e=>{if(!row)return;const dx=(e.changedTouches[0]?.clientX||sx)-sx,id=row.dataset.tid;row.style.transform="";row=null;if(dx<-90&&id)A.tdel({id})},{passive:true})})();
+ document.addEventListener("touchend",e=>{if(!row)return;const dx=(e.changedTouches[0]?.clientX||sx)-sx,id=row.dataset.tid;row.style.transform="";row=null;if(dx<-90&&id)A.tdel({id,d:row?.dataset?.td})},{passive:true})})();
 setInterval(markSeen,3000);document.addEventListener("visibilitychange",()=>setTimeout(markSeen,800));
 function render(){document.documentElement.dataset.page=page;document.querySelectorAll(".ags").forEach(e=>{if(e.dataset.init&&!e.isConnected)delete e.dataset.init});setTimeout(markSeen,600);requestAnimationFrame(scrollGrids);if(!L.me){chooser();return}delete document.documentElement.dataset.splash;const h=document.documentElement,tab=PARENT[page]||page;if(day()!=lastDay){if(ui.pd==lastDay||ui.pd<day())ui.pd=day();ui.open={};setTimeout(()=>{subAll();Weather.get?.()},0)}lastDay=day();
  h.dataset.who=page=="squad"?L.me:who();$("meta[name=theme-color]").content=ME[h.dataset.who].col;
@@ -2000,18 +2041,151 @@ function render(){document.documentElement.dataset.page=page;document.querySelec
 function gcalLink(text,date){const d=date.replace(/-/g,""),n=new Date(dt(date).getTime()+864e5).toISOString().slice(0,10).replace(/-/g,"");return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(text)+"&dates="+d+"/"+n+"&details="+encodeURIComponent("From I'm Better Than You")}
 function gcalSheet(){const x=getDay(L.me,day()),T=(x.tasks||[]).filter(t=>!t.done);
  sheet("Google Calendar",`<p class="mut" style="margin-top:0">Your own tasks for today. Tap one to add it to Google Calendar as an all-day reminder.</p>${T.length?`<div class="list">${T.map(t=>`<a class="gcal" href="${gcalLink(t.text,day())}" target="_blank" rel="noopener"><b>${esc(t.text)}</b><span>Add</span></a>`).join("")}</div>`:`<p class="mut">No open tasks today. Add one under Tasks on Today, then come back.</p>`}`)}
-function skinCheck(){const P=P_("preston"),sk=P.skin||{},td=calDay(),wk=sunday(td),cur=sk[wk],ro2=L.me!="preston",hist=Object.keys(sk).sort().slice(-8),avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):"–";
- return `<div class="card skc"><p class="k">Skin check · every Sunday</p><p class="big" style="font-size:22px;margin:2px 0 8px">Breakouts this week</p>
- <div class="conf">${[1,2,3,4,5].map(n=>`<button class="${cur?.r==n?"on":""}" ${ro2?"disabled":""} data-a="skrate" data-v="${n}">${n}</button>`).join("")}</div><p class="mut sm" style="margin:6px 0 0">1 = clear · 5 = a lot</p>
- ${hist.length?`<div class="sktrend">${hist.map(k=>`<div><i style="height:${(sk[k].r||0)*20}%"></i><small>${+k.slice(5,7)}/${+k.slice(8)}</small></div>`).join("")}</div>`:""}
- ${ro2?"":`<div class="row2"><button class="btn ghost" data-a="skphoto">${cur?.ph?"Retake sideburn photo":"Add sideburn photo"}</button></div>`}${L.local.skinph?.[wk]?`<img src="${L.local.skinph[wk]}" alt="Sideburn photo" style="width:96px;height:96px;object-fit:cover;border-radius:14px;margin-top:8px">`:""}</div>`}
-function milkCard(){const P=P_("preston"),m=P.milk,sk=P.skin||{},ro2=L.me!="preston";
- if(!m?.start)return `<div class="mintog"><div><b>Milk test</b><small>Go 6–8 weeks without milk and see if your skin changes.</small></div>${ro2?"":`<button class="btn sm go" data-a="milk">Start</button>`}</div>`;
- const dd=Math.round((dt(calDay())-dt(m.start))/864e5),left=Math.max(0,56-dd),bef=Object.keys(sk).filter(k=>k<m.start).sort().slice(-4).map(k=>sk[k].r),dur=Object.keys(sk).filter(k=>k>=m.start).map(k=>sk[k].r),av=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):"–";
- return `<div class="card"><p class="k">Milk test · day ${dd+1} of 56</p><p class="big" style="font-size:22px;margin:2px 0 6px">${left?left+" days to go":"Done. Compare below."}</p><div class="xpbar"><i style="width:${Math.min(100,dd/56*100)}%"></i></div>
- <div class="rep" style="margin-top:8px"><div class="rr"><span>Breakouts before</span><b>${av(bef)}</b></div><div class="rr"><span>Breakouts during</span><b>${av(dur)}</b></div></div>${ro2?"":`<button class="mini" data-a="milk">End the test</button>`}</div>`}
-function chooser(){document.documentElement.dataset.splash="1";if($("#main .splash"))return;$("#top").innerHTML="";$("#nav").innerHTML="";lastRendered="";
- $("#main").innerHTML=`<section class="splash"><div class="sp-top"><svg class="sp-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#141416"/><path class="sp-chev" d="M10.5 8.5L21 16 10.5 23.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><circle class="sp-dot" cx="25" cy="24.5" r="3" fill="#FFC21A"/></svg>
+function whitenCard(p){const w=P_(p).whiten,on=w&&w.start&&whitening(p,day()),ro2=p!=L.me;
+ if(on){const n=Math.round((dt(day())-dt(w.start))/864e5)+1;return `<div class="mintog"><div><b>Whitening cycle · day ${n} of 14</b><small>The strip shows in your Night list until ${fd(addD(w.start,13),{month:"short",day:"numeric"})}.</small></div>${ro2?"":`<button class="btn sm ghost" data-a="whiten" data-v="">End</button>`}</div>`}
+ return `<div class="mintog"><div><b>Whitening cycle</b><small>14 days of strips. The row shows in Night, then hides itself.</small></div>${ro2?"":`<label class="btn sm go wstart">Start<input type="date" data-whiten value="${day()}" aria-label="Whitening start date"></label>`}</div>`}
+/* ========== Skin Journey ==========
+   Check-ins stay on this phone (IndexedDB, full-resolution photos), so they're private to whoever took them.
+   "Share to Squad" uploads one small front photo + the breakout level to photos/ for the other player. */
+DB.skin=["p01-skin","e",{keyPath:"id"}];
+const SJ_FEEL=["Great","Good","Okay","Rough","Bad"],SJ_FEELS=["Oily","Dry","Tight","Normal","Irritated"],SJ_BRK=["None","A few","Some","A lot"],SJ_NEW=["0","1–2","3–5","6+"],SJ_CHG=["New product","Sleep","Diet","Stress","Sun","Sweat"];
+const SJ_ZONES=[["forehead","Forehead"],["brows","Between brows"],["lsb","Left sideburn"],["rsb","Right sideburn"],["lcheek","Left cheek"],["rcheek","Right cheek"],["nose","Nose"],["belowlip","Below lip"],["chin","Chin"],["jaw","Jaw"],["neck","Neck"]];
+const SJ_ANG=[["front","Front"],["left","Left side"],["right","Right side"]];
+const sjLvl=b=>Math.max(0,SJ_BRK.indexOf(b)),sjFeelN=f=>{const i=SJ_FEEL.indexOf(f);return i<0?0:5-i};
+const SJ={list:[],loaded:false,draft:null,
+ async load(){try{const A=await idbAll("skin");this.list=A.map(([k,v])=>v).sort((a,b)=>a.at-b.at)}catch(e){this.list=[]}this.loaded=true;return this.list},
+ mine(){return this.list.filter(e=>e.who==L.me)},
+ last(){const m=this.mine();return m[m.length-1]||null},
+ async save(e){await idb("skin","readwrite",s=>s.put(e));const i=this.list.findIndex(x=>x.id==e.id);if(i<0)this.list.push(e);else this.list[i]=e;this.list.sort((a,b)=>a.at-b.at);try{changeMe(p=>{p.skinLast=e.date})}catch(x){}},
+ async del(id){await idb("skin","readwrite",s=>s.delete(id));this.list=this.list.filter(x=>x.id!=id)}};
+let sjURLs=[];const sjURL=b=>{if(!b)return "";const u=URL.createObjectURL(b);sjURLs.push(u);return u};
+async function sjThumb(blob,max=360){const im=new Image();im.src=URL.createObjectURL(blob);await im.decode();const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);return {url:c.toDataURL("image/jpeg",.8),w:im.width,h:im.height}}
+
+/* Live camera with a faint overlay of the last photo at the same angle. Falls back to the phone camera. */
+function sjCamera(angle,label,ghost){return new Promise(res=>{let stream=null;const el=document.createElement("div");el.className="cam";
+ el.innerHTML=`<video playsinline autoplay muted></video>${ghost?`<img class="ghost" src="${ghost}" alt="">`:""}<div class="camtop"><b>${esc(label)}</b><span>Same spot, same light, no flash.</span></div><div class="cambar"><button class="btn ghost camx" type="button">Cancel</button><button class="shutter" type="button" aria-label="Take photo"></button><label class="btn ghost camf">Phone camera<input type="file" accept="image/*" capture="user"></label></div>`;
+ document.body.appendChild(el);const v=el.querySelector("video"),done=b=>{try{stream?.getTracks().forEach(t=>t.stop())}catch(e){}el.remove();res(b)};
+ el.querySelector(".camx").onclick=()=>done(null);
+ el.querySelector("input").onchange=e=>{const f=e.target.files[0];done(f||null)};
+ el.querySelector(".shutter").onclick=()=>{if(!v.videoWidth)return;const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);c.toBlob(b=>done(b),"image/jpeg",.92)};
+ (async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:2160},height:{ideal:2880}},audio:false});v.srcObject=stream;await v.play().catch(()=>{})}catch(e){el.classList.add("nocam");el.querySelector(".camtop span").textContent="Live camera isn't available. Use Phone camera.";el.querySelector(".shutter").disabled=true}})()})}
+
+/* Face map: tap zones (check-in) or heat (charts). */
+function sjFace(sel,heat,act){const Z={forehead:'<path d="M58 40 Q100 10 142 40 L142 62 Q100 54 58 62Z"/>',brows:'<rect x="90" y="64" width="20" height="16" rx="6"/>',lsb:'<path d="M44 72 L56 70 L58 112 L46 110Z"/>',rsb:'<path d="M156 72 L144 70 L142 112 L154 110Z"/>',lcheek:'<ellipse cx="72" cy="112" rx="14" ry="18"/>',rcheek:'<ellipse cx="128" cy="112" rx="14" ry="18"/>',nose:'<path d="M92 84 L108 84 L112 120 L88 120Z"/>',belowlip:'<rect x="86" y="144" width="28" height="10" rx="4"/>',chin:'<ellipse cx="100" cy="166" rx="18" ry="10"/>',jaw:'<path d="M56 130 Q60 170 84 176 L84 168 Q66 160 64 132Z M144 130 Q140 170 116 176 L116 168 Q134 160 136 132Z"/>',neck:'<rect x="78" y="186" width="44" height="30" rx="6"/>'};
+ const mx=heat?Math.max(1,...Object.values(heat)):1;
+ return `<svg viewBox="0 0 200 222" class="face ${act?"tap":""}" role="group" aria-label="Face map"><path class="fo" d="M100 14 C58 14 44 46 44 86 C44 136 66 180 100 182 C134 180 156 136 156 86 C156 46 142 14 100 14Z"/><path class="fo" d="M84 182 L84 190 M116 182 L116 190"/><path class="lip" d="M86 136 Q100 144 114 136"/>${SJ_ZONES.map(([k,l])=>{const on=sel&&sel.includes(k),h=heat?(heat[k]||0)/mx:0;return `<g class="z ${on?"on":""}" ${act?`data-a="sjzone" data-v="${k}" role="button" aria-pressed="${on}" tabindex="0"`:""} style="${heat?`--h:${h.toFixed(2)}`:""}"><title>${l}${heat?`: ${heat[k]||0}`:""}</title>${Z[k]}</g>`}).join("")}</svg>`}
+
+function sjChips(f,opts,val,multi){return `<div class="sjc">${opts.map(o=>{const on=multi?(val||[]).includes(o):val==o;return `<button type="button" class="${on?"on":""}" data-a="sjtap" data-f="${f}" data-v="${esc(o)}" ${multi?'data-m="1"':""} aria-pressed="${on}">${esc(o)}</button>`}).join("")}</div>`}
+function sjCheckSheet(){const d=SJ.draft;sheet("Skin check",`<div class="sjform">
+ <p class="k">Photos</p><div class="sjph">${SJ_ANG.map(([k,l])=>`<button type="button" class="sjslot ${d.thumbs[k]?"has":""}" data-a="sjshoot" data-v="${k}">${d.thumbs[k]?`<img src="${d.thumbs[k]}" alt="${l} photo">`:`<span>＋</span>`}<small>${l}</small></button>`).join("")}</div><p class="mut sm" style="margin:4px 0 0">Same spot, same light, no flash.</p>
+ <p class="k">How does your skin feel?</p>${sjChips("feel",SJ_FEEL,d.feel)}
+ <p class="k">Feels (pick any)</p>${sjChips("feels",SJ_FEELS,d.feels,1)}
+ <p class="k">Breaking out?</p>${sjChips("brk",SJ_BRK,d.brk)}
+ <p class="k">Where? Tap the map</p><div class="sjmap">${sjFace(d.zones,null,1)}<p class="sjzl mut sm">${d.zones.length?d.zones.map(z=>SJ_ZONES.find(x=>x[0]==z)[1]).join(", "):"Nothing picked"}</p></div>
+ <p class="k">New spots since last check</p>${sjChips("newSpots",SJ_NEW,d.newSpots)}
+ <p class="k">Picked at anything?</p>${sjChips("picked",["Yes","No"],d.picked)}
+ <p class="k">Anything changed?</p>${sjChips("changes",SJ_CHG,d.changes,1)}
+ <input class="jin" data-sjnote placeholder="Note (optional)" value="${esc(d.note||"")}" aria-label="Note">
+ <button class="btn go wide" data-a="sjsave" style="margin-top:12px">Save check-in</button></div>`)}
+function sjRefresh(){const d=SJ.draft,sh=$("#sheet");if(!sh||!d)return;sh.querySelectorAll("[data-a=sjtap]").forEach(b=>{const f=b.dataset.f,v=b.dataset.v,on=b.dataset.m?(d[f]||[]).includes(v):d[f]==v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ sh.querySelectorAll(".face .z").forEach(g=>{const on=d.zones.includes(g.dataset.v);g.classList.toggle("on",on);g.setAttribute("aria-pressed",on)});const zl=sh.querySelector(".sjzl");if(zl)zl.textContent=d.zones.length?d.zones.map(z=>SJ_ZONES.find(x=>x[0]==z)[1]).join(", "):"Nothing picked";
+ sh.querySelectorAll(".sjslot").forEach(b=>{const k=b.dataset.v,t=d.thumbs[k];b.classList.toggle("has",!!t);b.innerHTML=(t?`<img src="${t}" alt="">`:`<span>＋</span>`)+`<small>${SJ_ANG.find(a=>a[0]==k)[1]}</small>`})}
+
+function skinJourneyCard(p){if(p!=L.me)return `<div class="mintog"><div><b>Skin Journey</b><small>Private to ${ME[p].name}. Shared check-ins show in Squad.</small></div></div>`;
+ if(!SJ.loaded){SJ.load().then(()=>soft());}
+ const m=SJ.mine(),l=m[m.length-1],ago=l?Math.round((dt(day())-dt(l.date))/864e5):null;
+ return `<div class="card sjcard"><p class="k">Skin Journey · private</p><p class="big" style="font-size:22px;margin:2px 0 6px">${l?`Last check ${ago==0?"today":ago==1?"yesterday":ago+" days ago"}`:"Start your Skin Journey"}</p>${l?`<p class="mut sm" style="margin:0 0 8px">Breakouts: <b>${esc(l.brk||"–")}</b> · Skin feels <b>${esc(l.feel||"–")}</b> · ${m.length} check-in${m.length==1?"":"s"}</p>`:`<p class="mut sm" style="margin:0 0 8px">Three photos and a few taps. Under 30 seconds.</p>`}
+ <div class="row2"><button class="btn go" data-a="sjstart">Skin check</button><button class="btn ghost" data-a="sjjournal">See journey</button></div></div>`}
+
+/* Journal → Skin Journey */
+function sjSummary(m){const now=day(),mo=m.filter(e=>e.date>addD(now,-30));if(!mo.length)return "Do a few checks and your monthly summary shows up here.";const cnt={};for(const e of mo)for(const z of e.zones||[])cnt[z]=(cnt[z]||0)+1;
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0],half=Math.floor(mo.length/2),a=mo.slice(0,half),b=mo.slice(half),rate=(A,z)=>A.length?A.filter(e=>(e.zones||[]).includes(z)).length/A.length:0;
+ let better="";if(a.length&&b.length){const imp=SJ_ZONES.map(([k,l])=>[l,rate(a,k)-rate(b,k)]).filter(x=>x[1]>0.15).sort((x,y)=>y[1]-x[1])[0];if(imp)better=` ${imp[0]} improving.`}
+ const lv=x=>x.reduce((s,e)=>s+sjLvl(e.brk),0)/Math.max(1,x.length),tr=a.length&&b.length?(lv(b)<lv(a)-0.3?" Breakouts trending down.":lv(b)>lv(a)+0.3?" Breakouts trending up.":""):"";
+ return top?`${SJ_ZONES.find(z=>z[0]==top[0])[1]}: ${top[1]} of ${mo.length} checks this month.${better}${tr}`:`No breakouts marked in ${mo.length} check${mo.length==1?"":"s"} this month.${tr}`}
+function sjLine(m,f,mx,label,col){const W=320,H=110,P=14;if(m.length<1)return "";const t0=m[0].at,t1=Math.max(t0+1,m[m.length-1].at),X=t=>P+(t-t0)/(t1-t0)*(W-2*P),Y=v=>H-P-(v/mx)*(H-2*P);
+ const pts=m.map(e=>[X(e.at),Y(f(e))]),path=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1)).join("");
+ const marks=m.filter(e=>(e.changes||[]).includes("New product")).map(e=>`<line x1="${X(e.at).toFixed(1)}" x2="${X(e.at).toFixed(1)}" y1="${P-4}" y2="${H-P}" class="pm"/>`).join("");
+ return `<p class="coc">${label}</p><svg viewBox="0 0 ${W} ${H}" class="cosvg" role="img" aria-label="${label}"><line x1="${P}" x2="${W-P}" y1="${H-P}" y2="${H-P}" class="ax"/>${marks}<path d="${path}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.2" fill="${col}"/>`).join("")}</svg>`}
+function sjJournalBody(){if(!SJ.loaded){SJ.load().then(()=>soft());return '<p class="mut" style="margin-top:16px">Loading…</p>'}
+ const m=SJ.mine(),col=ME[L.me].col;if(!m.length)return `<div class="card" style="margin-top:12px"><p style="margin:0 0 10px">No check-ins yet. Three photos and a few taps, under 30 seconds.</p><button class="btn go wide" data-a="sjstart">Skin check</button></div>`;
+ const heat={};for(const e of m)for(const z of e.zones||[])heat[z]=(heat[z]||0)+1;const r=[...m].reverse(),cmp=ui.sjcmp||[r[r.length-1].id,r[0].id];
+ return `<div class="row2" style="margin-top:12px"><button class="btn go" data-a="sjstart">Skin check</button><button class="btn ghost" data-a="sjexport">Send my skin data</button></div>
+ <p class="sjsum">${esc(sjSummary(m))}</p>
+ <div class="sjgrid">${r.map(e=>`<button class="sjcell" data-a="sjview" data-id="${esc(e.id)}" data-ang="front"><img src="${e.thumbs?.front||e.thumbs?.left||e.thumbs?.right||""}" alt="Check-in ${fd(e.date,{month:"short",day:"numeric"})}" loading="lazy"><span class="sjd">${fd(e.date,{month:"short",day:"numeric"})}</span><span class="sjb l${sjLvl(e.brk)}">${esc(e.brk||"–")}</span>${e.sid?'<span class="sjs">shared</span>':""}</button>`).join("")}</div>
+ ${m.length>1?`<div class="card"><p class="k">Compare</p><div class="two"><label class="f">Before<select data-sjcmp="0">${r.map(e=>`<option value="${e.id}" ${cmp[0]==e.id?"selected":""}>${fd(e.date,{month:"short",day:"numeric",year:"numeric"})}</option>`).join("")}</select></label><label class="f">After<select data-sjcmp="1">${r.map(e=>`<option value="${e.id}" ${cmp[1]==e.id?"selected":""}>${fd(e.date,{month:"short",day:"numeric",year:"numeric"})}</option>`).join("")}</select></label></div>${seg("sjang",SJ_ANG.map(a=>a[1]),ui.sjang||"Front")}<div class="row2"><button class="btn ghost" data-a="sjcompare" data-mode="side">Side by side</button><button class="btn ghost" data-a="sjcompare" data-mode="wipe">Slider</button></div></div>`:""}
+ <div class="card"><p class="k">Charts</p>${sjLine(m,e=>sjLvl(e.brk),3,"Breakout level (0 none → 3 a lot)",col)}${sjLine(m,e=>sjFeelN(e.feel),5,"Skin feels (1 bad → 5 great)",col)}<p class="mut sm" style="margin:4px 0 0">Dashed lines mark a new product.</p>
+ <p class="coc">Where breakouts happen most</p><div class="sjheat">${sjFace(null,heat,0)}<ol class="sjtop">${Object.entries(heat).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>`<li>${SJ_ZONES.find(z=>z[0]==k)[1]} <b>${n}</b></li>`).join("")||'<li class="mut">None marked yet</li>'}</ol></div></div>`}
+
+/* Full-screen viewer: sharp original, pinch to zoom, swipe between dates, Save to Photos. */
+function sjViewer(id,ang){const m=SJ.mine().filter(e=>e.photos?.[ang]);let i=m.findIndex(e=>e.id==id);if(i<0){const any=SJ.mine().find(e=>e.id==id);ang=SJ_ANG.map(a=>a[0]).find(a=>any?.photos?.[a]);return ang?sjViewer(id,ang):toast("No photo on this check-in")}
+ const el=document.createElement("div");el.className="sjv";document.body.appendChild(el);let sc=1,tx=0,ty=0,url="";
+ const show=()=>{const e=m[i];if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(e.photos[ang]);sc=1;tx=0;ty=0;
+  el.innerHTML=`<div class="sjvtop"><button class="btn ghost sm" data-x="close">Close</button><b>${fd(e.date,{weekday:"short",month:"short",day:"numeric",year:"numeric"})} · ${new Date(e.at).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</b><button class="btn go sm" data-x="save">Save</button></div><div class="sjvimg"><img src="${url}" alt="${SJ_ANG.find(a=>a[0]==ang)[1]} photo" draggable="false"></div><div class="sjvbot"><span>${i+1} / ${m.length}</span><span>${esc(e.brk||"")}${e.feel?" · "+esc(e.feel):""}</span><button class="btn ghost sm" data-x="share">${e.sid?"Shared ✓":"Share to Squad"}</button><button class="btn ghost sm" data-x="del">Delete</button></div>`;apply()},
+  img=()=>el.querySelector(".sjvimg img"),apply=()=>{const im=img();if(im)im.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`};
+ show();const pts=new Map();let st=null;
+ el.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;el.setPointerCapture?.(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);st={sc,tx,ty,pts:new Map(pts),x:e.clientX,y:e.clientY,t:Date.now()}});
+ el.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!st)return;pts.set(e.pointerId,[e.clientX,e.clientY]);const P=[...pts.values()],S=[...st.pts.values()];
+  if(P.length>=2&&S.length>=2){const d0=Math.hypot(S[0][0]-S[1][0],S[0][1]-S[1][1]),d1=Math.hypot(P[0][0]-P[1][0],P[0][1]-P[1][1]);sc=Math.min(6,Math.max(1,st.sc*d1/Math.max(1,d0)));if(sc==1){tx=0;ty=0}apply()}
+  else if(P.length==1&&st.sc>1){tx=st.tx+(P[0][0]-st.x);ty=st.ty+(P[0][1]-st.y);apply()}});
+ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(st&&pts.size==0&&st.sc==1&&sc==1){const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)&&Date.now()-st.t<700){i=(i+(dx<0?1:-1)+m.length)%m.length;show()}}if(pts.size==0)st=null;else st={sc,tx,ty,pts:new Map(pts),x:[...pts.values()][0][0],y:[...pts.values()][0][1],t:Date.now()}};
+ el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+ el.addEventListener("dblclick",()=>{sc=sc>1?1:2.5;tx=0;ty=0;apply()});
+ el.addEventListener("click",async ev=>{const b=ev.target.closest("[data-x]");if(!b)return;const e=m[i],x=b.dataset.x;
+  if(x=="close"){URL.revokeObjectURL(url);el.remove();soft()}
+  if(x=="save")sjSaveFile(new File([e.photos[ang]],`skin-${e.date}-${ang}.jpg`,{type:"image/jpeg"}));
+  if(x=="share"){if(e.sid){if(!await confirmIt("Stop sharing this check-in with the squad?","Stop sharing"))return;try{await db?.doc("photos/"+e.sid).delete()}catch(z){}delete e.sid;await SJ.save(e);show();return}
+   if(!db)return toast("Connect your squad first");try{const t=await sjThumb(e.photos.front||e.photos[ang],720),sid=uid()+uid();await db.doc("photos/"+sid).set({who:L.me,kind:"skin",at:e.at,o:e.at,img:t.url,w:null,note:"Skin check · breakouts: "+(e.brk||"–")});e.sid=sid;await SJ.save(e);toast("Shared with "+ME[other()].name);show()}catch(z){toast("Couldn't share it")}}
+  if(x=="del"){if(!await confirmIt("Delete this check-in and its photos? This can't be undone.","Delete"))return;if(e.sid)try{await db?.doc("photos/"+e.sid).delete()}catch(z){}await SJ.del(e.id);URL.revokeObjectURL(url);el.remove();soft()}})}
+async function sjSaveFile(file){try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name=="AbortError")return}
+ const a=document.createElement("a"),u=URL.createObjectURL(file);a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Saved "+file.name)}
+function sjCompare(mode){const m=SJ.mine(),[a,b]=(ui.sjcmp||[m[0].id,m[m.length-1].id]).map(id=>m.find(e=>e.id==id)),ang=(SJ_ANG.find(x=>x[1]==(ui.sjang||"Front"))||SJ_ANG[0])[0];
+ if(!a?.photos?.[ang]||!b?.photos?.[ang])return toast("Both check-ins need a "+(ui.sjang||"Front").toLowerCase()+" photo");
+ const ua=URL.createObjectURL(a.photos[ang]),ub=URL.createObjectURL(b.photos[ang]),el=document.createElement("div");el.className="sjv";
+ el.innerHTML=`<div class="sjvtop"><button class="btn ghost sm" data-x="close">Close</button><b>${fd(a.date,{month:"short",day:"numeric"})} → ${fd(b.date,{month:"short",day:"numeric"})}</b><span></span></div>${mode=="side"?`<div class="sjside"><figure><img src="${ua}" alt="Before"><figcaption>${fd(a.date,{month:"short",day:"numeric"})} · ${esc(a.brk||"")}</figcaption></figure><figure><img src="${ub}" alt="After"><figcaption>${fd(b.date,{month:"short",day:"numeric"})} · ${esc(b.brk||"")}</figcaption></figure></div>`:`<div class="sjwipe"><img src="${ua}" alt="Before"><img class="aft" src="${ub}" alt="After" style="clip-path:inset(0 0 0 50%)"><i class="bar" style="left:50%"></i></div><input type="range" min="0" max="100" value="50" class="sjr" aria-label="Wipe between before and after">`}`;
+ document.body.appendChild(el);const r=el.querySelector(".sjr");if(r)r.oninput=()=>{el.querySelector(".aft").style.clipPath=`inset(0 0 0 ${r.value}%)`;el.querySelector(".bar").style.left=r.value+"%"};
+ el.querySelector("[data-x=close]").onclick=()=>{URL.revokeObjectURL(ua);URL.revokeObjectURL(ub);el.remove()}}
+
+/* Export */
+function sjText(){const m=SJ.mine();if(!m.length)return "No skin check-ins yet.";const heat={};for(const e of m)for(const z of e.zones||[])heat[z]=(heat[z]||0)+1;
+ const lv=x=>(x.reduce((s,e)=>s+sjLvl(e.brk),0)/Math.max(1,x.length)).toFixed(1),h=Math.floor(m.length/2);
+ return [`Skin Journey: ${ME[L.me].name}`,`Dates: ${fd(m[0].date,{month:"short",day:"numeric",year:"numeric"})} to ${fd(m[m.length-1].date,{month:"short",day:"numeric",year:"numeric"})}`,`Check-ins: ${m.length}`,
+  `Breakout level (0 none, 1 a few, 2 some, 3 a lot): first half avg ${lv(h?m.slice(0,h):m)}, second half avg ${lv(m.slice(h))}, latest: ${m[m.length-1].brk||"–"}`,
+  `Top zones: ${Object.entries(heat).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>SJ_ZONES.find(z=>z[0]==k)[1]+" ("+n+")").join(", ")||"none marked"}`,
+  `Picked at skin: ${m.filter(e=>e.picked=="Yes").length} of ${m.length} checks`,
+  `Changes: ${m.filter(e=>(e.changes||[]).length).map(e=>fd(e.date,{month:"short",day:"numeric"})+": "+e.changes.join(", ")).join("; ")||"none"}`,
+  `Notes: ${m.filter(e=>e.note).map(e=>fd(e.date,{month:"short",day:"numeric"})+": "+e.note).join("; ")||"none"}`,
+  "",`Monthly summary: ${sjSummary(m)}`,"",`Current routine: ${stepsFor(L.me,day()).filter(t=>t.g=="shower"||t.g=="night").map(t=>t.t.replace(/^\d+\.\s*/,"")).join(", ")}`].join("\n")}
+function sjCSV(){const q=v=>{v=String(v??"");return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return ["date,time,feel,feels,breakout_level,zones,new_spots,picked,changes,note",...SJ.mine().map(e=>[e.date,new Date(e.at).toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",hour12:false}),e.feel,(e.feels||[]).join("; "),e.brk,(e.zones||[]).map(z=>SJ_ZONES.find(x=>x[0]==z)?.[1]||z).join("; "),e.newSpots,e.picked,(e.changes||[]).join("; "),e.note].map(q).join(","))].join("\n")}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}})();
+async function sjZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
+ for(const f of files){const data=new Uint8Array(await f.blob.arrayBuffer()),nm=enc.encode(f.name),crc=CRC(data);
+  const lh=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0)]);
+  parts.push(lh,nm,data);cen.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);off+=lh.length+nm.length+data.length}
+ const cs=cen.reduce((n,a)=>n+a.length,0);return new Blob([...parts,...cen,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cs),...u32(off),0,0])],{type:"application/zip"})}
+function sjExportSheet(){sheet("Send my skin data",`<p class="mut sm" style="margin-top:0">Copy the summary and paste it into Claude. Nothing leaves your phone unless you send it.</p><textarea class="sjtxt" readonly rows="9">${esc(sjText())}</textarea>
+ <div class="row2"><button class="btn go" data-a="sjcopy">Copy summary</button><button class="btn ghost" data-a="sjcsv">Download CSV</button></div><button class="btn ghost wide" data-a="sjzip" style="margin-top:8px">Export photos (zip)</button>`)}
+
+/* Every 3 days at 9 PM, unless a check happened in the last 3 days. */
+function sjReminders(add,td){const last=P_(L.me).skinLast||SJ.last()?.date;for(let i=0;i<7;i++){const d=addD(td,i);if(last&&d<addD(last,3))continue;if(!last&&i%3)continue;if(last){const gap=Math.round((dt(d)-dt(last))/864e5);if(gap%3)continue}add("skin_"+d,d,"21:00","Skin check tonight?","Three photos and a few taps. Under 30 seconds.","skin");}}
+
+/* Tasks: today, tomorrow (saved to tomorrow's date, so they become today's at midnight), and
+   unfinished ones from yesterday, which only move when you tap Move to today. */
+function taskRow(t,d,today){return `<div class="step trow ${t.done?"done":""}" data-tid="${esc(t.id)}" data-td="${d}">${today?`<input type="checkbox" class="ck" data-task="${esc(t.id)}" ${t.done?"checked":""} aria-label="${esc(t.text)}">`:`<span class="tdot" aria-hidden="true"></span>`}<button class="t tedit" data-a="tedit" data-id="${esc(t.id)}" data-d="${d}"><b>${esc(t.text)}</b>${t.time?`<small>${t12(t.time)}</small>`:""}</button><button class="x2" data-a="tdel" data-id="${esc(t.id)}" data-d="${d}" aria-label="Delete task">✕</button></div>`}
+function tasksBlock(td){const yd=addD(td,-1),tm1=addD(td,1),x=getDay(L.me,td),old=(getDay(L.me,yd).tasks||[]).filter(t=>!t.done&&!t.moved&&!t.dropped),tmr=getDay(L.me,tm1).tasks||[],tf=(id,ph,k)=>`<form id="${id}" class="add"><input name="t" placeholder="${ph}" aria-label="${ph}" autocomplete="off" enterkeyhint="done"><label class="tmin ${ui[k]?"on":""}" aria-label="Optional time">${ui[k]?t12(ui[k]):"⏰"}<input type="time" name="tm" data-ttime="${k}" value="${esc(ui[k]||"")}"></label><button class="btn go">Add</button></form>`;
+ return `${old.length?`<div class="fromy"><p class="k">From yesterday</p>${old.map(t=>`<div class="fyrow"><span>${esc(t.text)}${t.time?` · ${t12(t.time)}`:""}</span><button class="mini" data-a="tmove" data-id="${esc(t.id)}">Move to today</button><button class="mini" data-a="tdrop" data-id="${esc(t.id)}">Drop</button></div>`).join("")}</div>`:""}
+ ${tf("taskadd","Add a task","ttime")}<div class="list">${(x.tasks||[]).map(t=>taskRow(t,td,1)).join("")}</div>
+ <p class="k" style="margin-top:14px">Tomorrow</p>${tf("taskaddT","Add tomorrow's task","ttime2")}<div class="list">${tmr.map(t=>taskRow(t,tm1,0)).join("")}</div>`}
+function teditSheet(d,id){const t=(getDay(L.me,d).tasks||[]).find(y=>y.id==id);if(!t)return;sheet("Edit task",`<form id="tedit" data-d="${d}" data-id="${esc(id)}"><label class="f">Task<input name="t" value="${esc(t.text)}" autocomplete="off"></label><label class="f">Time (optional)<input type="time" name="tm" value="${esc(t.time||"")}"></label><div class="row2"><button class="btn go">Save</button><button type="button" class="btn ghost" data-a="tdel" data-id="${esc(id)}" data-d="${d}">Delete</button></div></form>`)}
+/* Check-out: three tap rows (day 1–10, energy 1–5, confidence 1–5) with a 7-day trend under each. */
+const CO=[["rate","How was today?",10],["energy","Energy",5],["conf","Confidence",5]];
+function trend7(p,k,mx,td){return `<div class="t7" aria-label="Last 7 days">${Array.from({length:7},(_,i)=>{const d=addD(td,i-6),v=+getDay(p,d)[k]||0;return `<i title="${fd(d,{weekday:"short"})}: ${v||"–"}" style="height:${v?Math.max(12,v/mx*100):6}%" class="${v?"":"nil"}${d==td?" td":""}"></i>`}).join("")}</div>`}
+function checkoutCard(td,x){return `<div class="card co2">${CO.map(([k,l,mx])=>`<div class="corow"><div class="coh"><p class="k">${l}</p>${trend7(L.me,k,mx,td)}</div><div class="cotaps ${mx==10?"ten":""}">${Array.from({length:mx},(_,i)=>i+1).map(n=>`<button class="${x[k]==n?"on":""}" data-a="corate" data-k="${k}" data-v="${n}" aria-pressed="${x[k]==n}">${n}</button>`).join("")}</div></div>`).join("")}</div>`}
+function coChart(p){const td=day(),N=30,col=ME[p].col,ser=CO.map(([k,l,mx])=>({k,l,mx,v:Array.from({length:N},(_,i)=>+getDay(p,addD(td,i-N+1))[k]||0)})),W=320,H=90;
+ return `<div class="card"><p class="k">Check-out · last 30 days</p>${ser.map(o=>{const pts=o.v.map((v,i)=>v?`${(i/(N-1)*W).toFixed(1)},${(H-6-(v/o.mx)*(H-12)).toFixed(1)}`:null);let path="",open=false;pts.forEach(q=>{if(q){path+=(open?"L":"M")+q;open=true}else open=false});const have=o.v.filter(Boolean),avg=have.length?(have.reduce((a,b)=>a+b,0)/have.length).toFixed(1):"–";
+  return `<p class="coc">${o.l} <b>avg ${avg}</b></p><svg viewBox="0 0 ${W} ${H}" class="cosvg" role="img" aria-label="${o.l} over 30 days"><line x1="0" x2="${W}" y1="${H-6}" y2="${H-6}" class="ax"/>${path?`<path d="${path}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`:""}${pts.map(q=>q?`<circle cx="${q.split(",")[0]}" cy="${q.split(",")[1]}" r="2.5" fill="${col}"/>`:"").join("")}</svg>`}).join("")}</div>`}
+function chooser(){document.documentElement.dataset.splash="1";try{closeSheet()}catch(e){}if($("#main .splash")){document.querySelectorAll(".sp-card.pressed").forEach(c=>c.classList.remove("pressed"));return}$("#top").innerHTML="";$("#nav").innerHTML="";lastRendered="";
+ $("#main").innerHTML=`<section class="splash${BOOTED?" quick":""}"><div class="sp-top"><svg class="sp-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#141416"/><path class="sp-chev" d="M10.5 8.5L21 16 10.5 23.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><circle class="sp-dot" cx="25" cy="24.5" r="3" fill="#FFC21A"/></svg>
  <h1>I'm better<br>than you<i>.</i></h1><p>Conquer the day.</p></div>
  <div class="sp-pick"><button class="sp-card s" data-a="iam" data-v="silas"><span class="sp-big" aria-hidden="true">S</span><span class="sp-name">Silas</span><span class="sp-go" aria-hidden="true">→</span></button><button class="sp-card p" data-a="iam" data-v="preston"><span class="sp-big" aria-hidden="true">P</span><span class="sp-name">Preston</span><span class="sp-go" aria-hidden="true">→</span></button></div></section>`}
 
@@ -2027,7 +2201,7 @@ function askText(){const p=P_(L.me),sh=L.local.share;let t=(L.local.ask||"").tri
  return t}
 function profileSheet(){const p=P_(L.me),sh=L.local.share;
  sheet("Profile",`<p class="sm mut">Sync: <b>${esc(db?syncState:"Off on this view")}</b></p>
- <div class="row2"><button class="btn ghost" data-a="switch">I'm not ${esc(ME[L.me].name)}</button></div>
+ <div class="row2"><button class="btn ghost" data-a="switch">Switch player</button></div>
  ${fold("ask","Ask Claude",`<p class="mut sm">Copies a prompt with what you choose. Paste it into Claude.</p><textarea id="askbox" data-ask rows="3" placeholder="What should I wear tonight?">${esc(L.local.ask)}</textarea>${[["about","About me"],["routine","My routine"],["goals","My goals"],["today","Today"]].map(([k,t])=>`<label class="step" style="border:0"><input type="checkbox" class="ck" data-share="${k}" ${sh[k]?"checked":""}><span class="t"><b>${t}</b></span></label>`).join("")}<button class="btn go wide" data-a="askcopy">Copy prompt</button><p class="sm" style="margin-top:10px"><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude</a></p><p class="mut sm">Private notes and photos are never included.</p>`)}
  <div class="list" style="margin:10px 0"><button class="li" data-a="ttc"><span class="t">Trying for kids: ${p.ttc?"on":"off"}<small>On removes sauna from your routine and recovery.</small></span></button></div>
  ${fold("notif","Notifications",notifPanel())}
@@ -2064,8 +2238,12 @@ async function importData(j){
 /* ========== Actions ========== */
 const A={
  close:closeSheet,cyes(){const c=confirmCb;confirmCb=null;closeSheet();c&&c(true)},cno(){const c=confirmCb;confirmCb=null;closeSheet();c&&c(false)},
- iam(D){L.me=D.v;ui.view=null;save();subAll();go("today");if(!db&&window.__fb&&!FB_JOINED)setTimeout(joinSheet,250);else if(db){pushPlan(1);ensurePush()}},
- async switch(){closeSheet();L.me=null;save();render()},
+ iam(D){const now=Date.now();if(A.iam.t&&now-A.iam.t<450)return;A.iam.t=now;const who=D.v;if(who!="silas"&&who!="preston")return;
+  const card=document.querySelector(`.sp-card[data-v="${who}"]`);card?.classList.add("pressed");try{navigator.vibrate?.(10)}catch(e){}
+  if(!BOOTED)PICK=who;const was=L.me;L.me=who;ui.view=null;ui.pd=null;ui.sd=null;ui.open={};SJ.draft=null;save();
+  setTimeout(()=>{delete document.documentElement.dataset.splash;go("today");subAll();
+   if(!db&&window.__fb&&!FB_JOINED)setTimeout(()=>{if(L.me)joinSheet()},350);else if(db){pushPlan(1);ensurePush(was!=who)}},90)},
+ async switch(){closeSheet();if(L.me)pushPlan(1);L.me=null;page="today";save();render();scrollTo(0,0)},
  profile(){Promise.all([loadTick(),checkServer()]).then(()=>{if($("#sheet").classList.contains("open")&&$(".np"))profileSheet()});profileSheet()},
  view(D){ui.view=D.v==L.me?null:D.v;render()},
  seg(D){if(D.k=="vkind")return Vault.kind(D.v);if(D.k=="chartv2"){ui.chartv=D.v;A.chart();return}if(D.k=="wk"){const d=day();if(getDay(L.me,d).trained)return toast("Today's workout is already logged");changeMe(p=>{p.swap??={};delete p.swap[d];if(D.v!=workoutToday(L.me,d))p.swap[d]=D.v});return toast("Today is "+D.v)}if(D.k=="ck2"){ui.ck2=D.v;ui.ca=ui.cb=undefined;return compareSheet()}ui[D.k]=D.v;render()},
@@ -2075,7 +2253,10 @@ const A={
  nudge(D){const to=D.v,nm=ME[to].name;const M=[`Morning routine, ${nm}. Let's go.`,"Water check. You're behind on the gallon.","Gym today? Don't skip.","Lights out. Big day tomorrow.","Proud of you. Keep stacking days."];
   sheet("Nudge "+nm,`<div class="list">${M.map((m,i)=>`<button class="li" data-a="nsend" data-v="${to}" data-i="${i}" data-m="${esc(m)}"><span class="t">${esc(m)}</span></button>`).join("")}</div><p class="mut sm" style="margin-top:10px">${esc(nm)} sees it the next time they open the app.</p>`)},
  async nsend(D){closeSheet();if(!db)return toast("Sync is off here, so the nudge can't send");const id=uid()+uid(),n={id,to:D.v,from:L.me,msg:D.m,at:Date.now(),seen:false,pushed:false};try{await db.doc("nudges/"+id).set(n);toast("Nudge sent");pushNow("nudges",id)}catch(e){toast("Couldn't send it: "+(e.code||e.message))}},
- tdel(D){changeDay(x=>{x.tasks=x.tasks.filter(t=>t.id!=D.id);(x.deleted??=[]).push(D.id)},"Task deleted")},
+ tdel(D){closeSheet();changeDayAt(D.d||day(),x=>{x.tasks=(x.tasks||[]).filter(t=>t.id!=D.id);(x.deleted??=[]).push(D.id)});toast("Task deleted")},
+ tedit(D){teditSheet(D.d||day(),D.id)},
+ tmove(D){const yd=addD(day(),-1),t=(getDay(L.me,yd).tasks||[]).find(y=>y.id==D.id);if(!t)return;changeDayAt(yd,x=>{const k=x.tasks.find(y=>y.id==D.id);if(k)k.moved=day()});changeDay(x=>{x.tasks.push({id:uid(),text:t.text,done:false,...(t.time?{time:t.time}:{})})},"Moved to today")},
+ tdrop(D){changeDayAt(addD(day(),-1),x=>{const k=(x.tasks||[]).find(y=>y.id==D.id);if(k)k.dropped=1});toast("Dropped")},
  event(D){const e=D.id?P_(L.me).events.find(x=>x.id==D.id):null;sheet(e?"Event":"New event",`<form id="evform" data-id="${e?esc(e.id):""}"><label class="f">What<input name="title" required value="${esc(e?.title||"")}"></label><div class="two"><label class="f">Date<input type="date" name="date" required value="${e?.date||D.d||day()}"></label><label class="f">Time<input type="time" name="time" value="${e?.time||""}"></label></div><label class="f">Reminder<select name="remind">${[[0,"At the time"],[15,"15 min before"],[30,"30 min before"],[60,"1 hour before"],[-1,"None"]].map(([v,l])=>`<option value="${v}" ${(e?.remind??15)==v?"selected":""}>${l}</option>`).join("")}</select></label><button class="btn go wide" style="margin-top:14px">${e?"Save":"Add event"}</button></form>${e?`<button class="btn ghost warn" style="margin-top:10px" data-a="evdel" data-id="${esc(e.id)}">Delete event</button>`:""}`)},
  evdel(D){closeSheet();changeMe(p=>{p.events=p.events.filter(e=>e.id!=D.id)},"Event deleted",1)},
  wk(D){ui.wk=D.v;render()},
@@ -2143,7 +2324,8 @@ document.addEventListener("change",async e=>{const t=e.target,D=t.dataset,f=t.fi
 document.addEventListener("submit",async e=>{const f=e.target;if(f.id=="vform")return;e.preventDefault();const v=n=>f.elements[n]?.value.trim()||"",D=f.dataset;
  if(f.id=="joinform"){e.preventDefault();const c=v("c").trim().toUpperCase(),fb=window.__fb;if(!fb||!c)return;try{await fb.doc("members/"+FB_UID).set({code:c,who:L.me||"",at:Date.now()});FB_JOINED=true;db=fb;setTimeout(()=>{pushPlan(1);ensurePush();loadTick()},100);try{localStorage.setItem(codeKey,c)}catch(e){}L.local.code=c;save();sendPending();syncState="Synced";closeSheet();subAll();toast("Synced. You're in.");soft()}catch(x){toast("That code didn't work")}return}
  if(f.id=="chatform"){e.preventDefault();const i=f.querySelector("input[name=m]"),t=i.value.trim();if(!t)return;i.value="";sendMsg(t);return}
- if(f.id=="taskadd"){const t=v("t");if(!t)return;const tm2=ui.ttime||"";ui.ttime="";f.elements.t.value="";changeDay(x=>{x.tasks.push({id:uid(),text:t,done:false,...(tm2?{time:tm2}:{})})});return $("#taskadd input[name=t]")?.focus()}
+ if(f.id=="taskadd"||f.id=="taskaddT"){const t=v("t");if(!t)return;const tom=f.id=="taskaddT",k=tom?"ttime2":"ttime",tm2=ui[k]||"";ui[k]="";f.elements.t.value="";changeDayAt(tom?addD(day(),1):day(),x=>{(x.tasks??=[]).push({id:uid(),text:t,done:false,...(tm2?{time:tm2}:{})})});if(tom)toast("Added for tomorrow");return $("#"+f.id+" input[name=t]")?.focus()}
+ if(f.id=="tedit"){const t=v("t"),d=f.dataset.d,id=f.dataset.id;if(!t)return;closeSheet();changeDayAt(d,x=>{const k=(x.tasks||[]).find(y=>y.id==id);if(k){k.text=t;const tv=f.elements.tm.value;if(tv)k.time=tv;else delete k.time}});toast("Saved");return}
  if(f.id=="evform"){if(!v("title"))return;const o={title:v("title"),date:v("date"),time:v("time"),remind:+v("remind")};closeSheet();return changeMe(p=>{const x=p.events.find(x=>x.id==D.id);if(x)Object.assign(x,o);else p.events.push({id:uid(),...o})})}
   if(f.id=="logform"){const val=+v("v");if(!val)return;changeMe(p=>{const g=p.goals.find(y=>y.id==D.id);if(!g)return;g.log=(g.log||[]).filter(l=>l.d!=day());g.log.push({d:day(),v:val});if(g.start==null)g.start=val},"Logged");return goalSheet(D.id)}
  if(f.id=="stepadd"){const t=v("t");if(!t)return;changeMe(p=>{const g=p.goals.find(y=>y.id==D.id);if(g)(g.steps??=[]).push({id:"x"+uid(),t,done:false})});return goalSheet(D.id)}
@@ -2155,8 +2337,9 @@ document.addEventListener("submit",async e=>{const f=e.target;if(f.id=="vform")r
  if(f.id=="pieceform"){const c=closet.find(c=>c.key==D.id);if(!c)return;try{await idb("closet","readwrite",s=>s.put({id:c.rawKey,blob:c.blob,name:v("name"),kind:v("kind"),color:v("color"),season:v("season")||"All year"},c.rawKey))}catch(x){return toast("Couldn't save that piece")}closeSheet();return loadCloset()}
  if(f.id=="fitform"){const n=v("name");if(!n)return;if(!ui.pick.size)return toast("Pick at least one piece");const p2=[...ui.pick],ed=ui.editFit;closeSheet();return changeMe(p=>{p.fits??=[];const x=ed&&p.fits.find(x=>x.id==ed);if(x){x.name=n;x.pieces=p2}else p.fits.push({id:uid(),name:n,pieces:p2})},ed?"Outfit updated":"Outfit saved")}});
 $("#timer").onclick=()=>{clearInterval(timerT);$("#timer").classList.remove("on")};
-setInterval(()=>{const c=$("#clock");if(c)c.textContent=clock();if(day()!=lastDay){if(ui.pd==lastDay)ui.pd=day();subAll();soft()}},10000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)soft()});
+function dayFlip(){if(day()==lastDay)return false;const was=lastDay;lastDay=day();try{if(L?.me)recordHist(L.me,was)}catch(e){}if(!ui.pd||ui.pd==was)ui.pd=day();if(!ui.sd||ui.sd==was)ui.sd=day();subAll();render();return true}
+let lastWD="";setInterval(()=>{const c=$("#clock");if(c)c.textContent=clock();if(!dayFlip()){const w=wakeDay();if(lastWD&&w!=lastWD)soft();lastWD=w}else lastWD=wakeDay()},10000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(!dayFlip())soft()}});
 
 /* ========== Verse of the day (King James Version, public domain) ========== */
 const VERSES=[
@@ -2547,10 +2730,10 @@ async function subscribe(r){const k=await vpub();let sub=await r.pushManager.get
  if(sub&&L.local.subKey&&L.local.subKey!=k){try{await sub.unsubscribe()}catch(e){}sub=null}
  if(!sub){sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:toKey(k)});L.local.subKey=k;save()}return sub}
 /* Runs on every app open: re-subscribe if the subscription is missing or changed. Never asks for permission. */
-async function ensurePush(){if(!pushOK()||!db||!L.me)return;pstate.perm=Notification.permission;if(pstate.perm!="granted")return;
+async function ensurePush(force){if(!pushOK()||!db||!L.me)return;pstate.perm=Notification.permission;if(pstate.perm!="granted")return;
  try{const r=await navigator.serviceWorker.ready;let sub=await r.pushManager.getSubscription();
   if(!sub||(L.local.subKey&&PUSH_URL&&L.local.subKey!=await vpub().catch(()=>L.local.subKey))){try{sub=await subscribe(r)}catch(e){pstate.err=PUSH_URL?"needs-tap":"";soft();return}}
-  pstate.sub=!!sub;if(sub&&(sub.endpoint!=L.local.pushEp||!L.local.pushId||Date.now()-(L.local.pushAt||0)>864e5)){pstate.saved=await savedSub(sub);L.local.pushAt=Date.now();save()}else pstate.saved=!!L.local.pushId}catch(e){pstate.err=e.message}
+  pstate.sub=!!sub;if(sub&&(force||sub.endpoint!=L.local.pushEp||!L.local.pushId||!L.local.pushId.startsWith(L.me+"_")||Date.now()-(L.local.pushAt||0)>864e5)){pstate.saved=await savedSub(sub);L.local.pushAt=Date.now();save()}else pstate.saved=!!L.local.pushId}catch(e){pstate.err=e.message}
  soft()}
 /* Permission only from a tap. */
 async function enablePush(){let step="";try{
@@ -2580,31 +2763,44 @@ function reminderItems(){const p=L.me,per=P_(p),td=day(),out=[],add=(id,date,tim
   {const mt=prefsOf().meals||{},pre=p=="silas"?"s_":"p_",bm=x.wake?tm(x.wake)+(+mt.b||30):null;if(bm!=null)add("m_b_"+d,d,pad(Math.floor(bm/60)%24)+":"+pad(bm%60),"Breakfast","Protein first: eggs, oats or toast, fruit, shake.","meal","undone:"+pre+"bfast");
    add("m_l_"+d,d,mt.l||"12:30","Lunch","Protein, rice or potatoes, vegetables.","meal","undone:"+pre+"lunch");add("m_d_"+d,d,mt.d||"18:30","Dinner","Protein, carbs, vegetables. 2+ hours before bed.","meal","undone:"+pre+"dinner")}
   if(p=="preston"){const ly=per.lily||{};if((ly.days||[]).includes(dow(d))&&!ly.log?.[d])add("lily_"+d,d,ly.time||"20:00","Bible with Lily",lilyRef(ly.i||0)+". Tap Read together after.","routine","undone:lily");
-   if(isWorkday(p,addD(d,1)))add("truck_"+d,d,"21:00","Pack for the truck","2 protein meals, a shake, fruit, electrolytes.","routine","undone:truck");
+   if(isWorkday(p,addD(d,1)))add("truck_"+d,d,"21:00","Pack for the truck","2 protein meals, a shake, fruit.","routine","undone:truck");
    if(isWorkday(p,d))add("lunch2_"+d,d,"14:00","Lunch?","Eat a protein lunch before 2:30.","meal","undone:p_lunch");
    const md=d.slice(5);if(md=="07-24"||md=="08-05")add("anniv_"+d,d,"10:00",md=="07-24"?"Anniversary in 2 weeks":"Anniversary in 2 days","August 7. Plan something for Lily.","event")}
   if(dow(d)==0){if(!weekPlanned(p,d))add("plan_"+d,d,"18:00","Plan my week","5 minutes: lift days, people time, a create block, focus 3.","plan");
    const lw=sunday(addD(d,-1)),r=weekRep(p,lw),l=liftWeek(p,lw);add("recap_"+d,d,"09:00","Your week","Lift "+l.done+"/"+l.planned+" · consistent "+r.c+"/7 · gallon "+r.w+" · on-time wake-ups "+r.ci,"plan")}}
  for(const e of per.events||[])if(e.date>=td&&e.date<=addD(td,7)&&e.remind!=-1){const m=e.time?tm(e.time)-(e.remind??15):480;const dd=m<0?addD(e.date,-1):e.date,mm=(m+1440)%1440;add("e_"+e.id,dd,pad(Math.floor(mm/60))+":"+pad(mm%60),e.title,e.time?"At "+t12(e.time)+(e.remind?" · in "+e.remind+" min":""):"Today","event")}
+ try{sjReminders(add,td)}catch(e){}
  const lc=lastCut(p);if(lc){const due=addD(lc.d,42);if(due>=td&&due<=addD(td,7))add("cut_"+due,due,"10:00","Haircut due","It's been 6 weeks. Book your barber.","routine")}
  return out.filter(o=>o.at>=calDay()+" 00:00").slice(0,150)}
 /* Publish this phone's reminders and preferences to remind/{me}. */
-function pushPlan(force){if(!db||!L.me)return;clearTimeout(pushPlan.t);pushPlan.t=setTimeout(()=>{const items=reminderItems(),pr=prefsOf(),k=JSON.stringify([items,pr]);if(!force&&pushPlan.k==k)return;pushPlan.k=k;
- db.doc("remind/"+L.me).set({who:L.me,items,prefs:{off:pr.off||{},quiet:pr.quiet||{},present:pr.present||0,meals:pr.meals||{}},at:Date.now()}).catch(()=>{})},force?50:2500)}
+/* A small snapshot of today the server uses to write daily pushes. */
+function liveData(){const p=L.me,o=p=="silas"?"preston":"silas",d=calDay(),x=getDay(p,d),per=P_(p),st=stepsFor(p,d),on=t=>{const a=autoDone(p,t,x,d);return a?a.on:!!(x.done||{})[t.id]};
+ let sc={pct:0};try{sc=dayScore(p,d)}catch(e){}let os=0;try{os=dayScore(o,d).pct}catch(e){}
+ const lift=workoutToday(p,d),night=st.filter(t=>t.g=="night"&&!on(t)).map(t=>String(t.t).replace(/^\d+\.\s*/,"").slice(0,40)),
+  tasks=(x.tasks||[]).filter(t=>!t.done&&!t.moved).map(t=>String(t.text).slice(0,40)),stepsT=st.find(t=>/_steps$/.test(t.id)),v=verseOf(d),tmr=getDay(p,addD(d,1));
+ let bed=null;try{if(tmr.wake||tmr.bedPlan){const b=bedOf(tmr);bed=b}}catch(e){}
+ return{d,pct:sc.pct||0,water:x.water||0,wgoal:per.water||128,lift:lift=="Rest"?"":lift,trained:!!x.trained,tasks:tasks.slice(0,6),taskN:tasks.length,night,stepsLeft:!!(stepsT&&!on(stepsT)),verse:v?v[0]:"",streak:streak(p),other:os,wake:x.wake||"",bed}}
+function pushPlan(force){if(!db||!L.me)return;clearTimeout(pushPlan.t);pushPlan.t=setTimeout(()=>{const items=reminderItems(),pr=prefsOf();let live=null;try{live=liveData()}catch(e){}const k=JSON.stringify([items,pr,live]);if(!force&&pushPlan.k==k)return;pushPlan.k=k;
+ db.doc("remind/"+L.me).set({who:L.me,items,prefs:{off:pr.off||{},quiet:pr.quiet||{},present:pr.present||0,meals:pr.meals||{},daily:{on:pr.daily?.on!==0,max:+pr.daily?.max||6}},live,at:Date.now()}).catch(()=>{})},force?50:2500)}
 const pushRemind=pushPlan;
 function notifBanner(){if(!HOSTED||!L.me)return "";const perm="Notification" in window?Notification.permission:"";
  if(isIOS()&&!standalone())return L.local.hintA2HS?"":`<div class="alert hint"><p>Add to Home Screen to get notifications.</p><button class="x2" data-a="hintoff" aria-label="Dismiss">×</button></div>`;
  if(!pushOK()||perm=="denied")return "";if(perm=="granted"&&L.local.pushId&&pstate.sub!==false)return "";
  return `<div class="alert pushask"><p><b>Turn on notifications</b> for ${ME[other()].name}'s messages and your reminders.</p><button class="btn sm ink" data-a="pushon">Turn on</button></div>`}
 async function checkServer(){if(!PUSH_URL){pstate.server=false;return}try{const r=await fetch(PUSH_URL+"/api/vapid");pstate.server=r.ok}catch(e){pstate.server=false}}
+function dailyLogHtml(){if(db&&!dailyLogHtml.at||Date.now()-(dailyLogHtml.at||0)>60000){dailyLogHtml.at=Date.now();db?.doc("nudgelog/"+L.me+"_"+calDay()).get().then(s=>{const v=s.exists?s.data():{};const old=JSON.stringify(dailyLogHtml.v||null);dailyLogHtml.v=v;if(old!=JSON.stringify(v))soft()}).catch(()=>{})}
+ const v=dailyLogHtml.v||{},a=(v.sent||[]);return `<p class="mut" style="margin:8px 2px 0;font-size:13px"><b>Sent today: ${a.length}</b>${a.length?" · "+a.map(e=>esc(t12(e.t))+" "+esc(e.title)).join(" · "):""}</p>`}
 function notifPanel(){const pr=prefsOf(),perm="Notification" in window?Notification.permission:"unsupported",tk=pstate.tick,ck=(ok,t,sub)=>`<div class="nck ${ok?"ok":""}"><b>${ok?"✓":"✗"}</b><span>${t}${sub?`<small>${sub}</small>`:""}</span></div>`,mt=pr.meals||{};
- const groups=[["msg","Messages",["msg"]],["nudge","Nudges and challenges",["nudge","iron","partner"]],["task","Task and routine reminders",["task","routine","event","plan"]],["wake","Wake check-in",["wake"]],["sleep","Bedtime (caffeine, phone down, bed)",["sleep"]],["meal","Meals",["meal"]]];
+ const groups=[["msg","Messages",["msg"]],["skin","Skin check (every 3 days, 9 PM)",["skin"]],["nudge","Nudges and challenges",["nudge","iron","partner"]],["task","Task and routine reminders",["task","routine","event","plan"]],["wake","Wake check-in",["wake"]],["sleep","Bedtime (caffeine, phone down, bed)",["sleep"]],["meal","Meals",["meal"]]];
  return `<div class="np">${ck(perm=="granted","Permission",perm=="denied"?"Blocked. iPhone: Settings → Notifications → I'm Better Than You → Allow Notifications.":perm=="granted"?"":"Tap Turn on below.")}
  ${ck(!!(L.local.pushId&&pstate.sub!==false),"This phone saved",isIOS()&&!standalone()?"Open the app from the Home Screen icon first.":"")}
  ${ck(!!PUSH_URL&&pstate.server!==false,"Server reachable",PUSH_URL?(pstate.server===false?"Can't reach "+esc(PUSH_URL):esc(PUSH_URL.replace("https://",""))):'Not connected. Add this line to config.js: <code>window.IBTY_PUSH_URL = "https://YOUR-APP.vercel.app";</code>')}
  ${ck(!!tk?.lastSent,"Last reminder sent",tk?.lastSent?new Date(tk.lastSent).toLocaleString("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"numeric",minute:"2-digit"}):"none yet")}</div>
  <div class="row2"><button class="btn go" data-a="pushon">${perm=="granted"&&L.local.pushId?"Reconnect":"Turn on"}</button><button class="btn ghost" data-a="ntest">Send test</button></div>
  <p class="k" style="margin-top:14px">Send me</p><div class="list">${groups.map(([k,l,types])=>`<label class="step"><input type="checkbox" class="ck" data-npref="${types.join(",")}" ${types.some(t=>pr.off?.[t])?"":"checked"}><span class="t"><b>${l}</b></span></label>`).join("")}</div>
+ <p class="k" style="margin-top:14px">Daily pushes</p><label class="step"><input type="checkbox" class="ck" data-ndaily="on" ${pr.daily?.on===0?"":"checked"}><span class="t"><b>Push me through the day</b><small>3 on a good day, more when you're behind, none once you hit 100%. Never within 30 min of a reminder, never in quiet hours.</small></span></label>
+ <div class="prow"><span>Most per day</span><b>${+pr.daily?.max||6}</b></div><input type="range" min="3" max="6" step="1" value="${+pr.daily?.max||6}" data-ndaily="max" aria-label="Most daily pushes per day" style="width:100%">
+ <div class="sentday">${dailyLogHtml()}</div>
  <p class="k" style="margin-top:14px">Meal reminder times</p><div class="prow"><span>Breakfast</span><select data-meal="b">${[15,30,45,60].map(m=>`<option value="${m}" ${(+mt.b||30)==m?"selected":""}>${m} min after waking</option>`).join("")}</select></div><div class="prow"><span>Lunch</span><input type="time" data-meal="l" value="${esc(mt.l||"12:30")}"></div><div class="prow"><span>Dinner</span><input type="time" data-meal="d" value="${esc(mt.d||"18:30")}"></div>
  <p class="k" style="margin-top:14px">Quiet hours</p><label class="step"><input type="checkbox" class="ck" data-nquiet="on" ${pr.quiet?.on?"checked":""}><span class="t"><b>Hold alerts overnight</b><small>Messages wait until quiet hours end.</small></span></label><div class="two"><label class="f">From<input type="time" data-nquiet="from" value="${esc(pr.quiet?.from||"22:30")}"></label><label class="f">To<input type="time" data-nquiet="to" value="${esc(pr.quiet?.to||"06:00")}"></label></div>`}
 function subIron(){if(!db||subs.iron)return;try{subs.iron=db.collection("iron").onSnapshot(qs=>{for(const d of qs.docs){const r=d.data();if(r?.id)L.iron[r.id]=JSON.parse(JSON.stringify(r))}save();soft()},()=>{})}catch(e){}}
@@ -2629,16 +2825,31 @@ Object.assign(A,{
  gphotos(){ui.gv="Photos";go("glow")},
  verse(){document.querySelector(".verse")?.classList.toggle("open")},
  minday(){changeDay(x=>{x.min=x.min?0:1})},
- setwake(D){changeDayAt(addD(day(),1),y=>{y.wake=D.v;autoSleep(y)});try{navigator.vibrate?.(15)}catch(e){}},
- clearwake(){changeDayAt(addD(day(),1),y=>{y.wake="";delete y.bedAt;autoSleep(y)})},
- gobed(){changeDayAt(addD(day(),1),y=>{y.bedAt=nowMin();autoSleep(y)});toast("Good night. Sleep logged for the morning.")},
+ setwake(D){changeDayAt(wakeDay(),y=>{y.wake=D.v;autoSleep(y)});try{navigator.vibrate?.(15)}catch(e){}},
+ clearwake(){changeDayAt(wakeDay(),y=>{y.wake="";delete y.bedAt;autoSleep(y)})},
+ gobed(){changeDayAt(wakeDay(),y=>{y.bedAt=nowMin();autoSleep(y)});toast("Good night. Sleep logged for the morning.")},
  cheat(D){changeDay(x=>{x.cheats??={};x.cheats[D.v]=Math.max(0,(x.cheats[D.v]||0)+ +D.n)});const n=weekCheats(L.me)[D.v];if(+D.n>0&&n>2){const r=roastFor(D.v,n);sheet("Over the limit",`<p class="roast big">${esc(r)}</p><p class="mut">${n} ${D.v}s this week. Limit is 2. It resets Sunday.</p><button class="btn go wide" data-a="close">I'll lock in</button>`);try{navigator.vibrate?.([80,60,80])}catch(e){}notify(other(),ME[L.me].name+" went over","That's "+n+" cheat "+D.v+"s this week. Say something.","cheat")}},
  bigimg(D){const m=L.msgs[D.id];if(!m)return;sheet("Photo",`<img src="${esc(m.img)}" alt="Photo" style="width:100%;border-radius:16px">`)},
  pushon(){enablePush()},
  gcal(){gcalSheet()},
+ sjstart(){SJ.draft={feel:"",feels:[],brk:"",zones:[],newSpots:"",picked:"",changes:[],note:"",photos:{},thumbs:{}};if(!SJ.loaded)SJ.load();sjCheckSheet()},
+ sjjournal(){ui.jv="Skin Journey";go("journal")},
+ sjtap(D){const d=SJ.draft;if(!d)return;if(D.m){const a=d[D.f]||(d[D.f]=[]);const i=a.indexOf(D.v);if(i<0)a.push(D.v);else a.splice(i,1)}else d[D.f]=d[D.f]==D.v?"":D.v;sjRefresh()},
+ sjzone(D){const d=SJ.draft;if(!d)return;const i=d.zones.indexOf(D.v);if(i<0)d.zones.push(D.v);else d.zones.splice(i,1);if(d.zones.length&&(!d.brk||d.brk=="None"))d.brk="A few";sjRefresh()},
+ async sjshoot(D){const d=SJ.draft;if(!d)return;const ang=D.v,lab=SJ_ANG.find(a=>a[0]==ang)[1],prev=SJ.mine().filter(e=>e.thumbs?.[ang]).pop(),b=await sjCamera(ang,lab,prev?.thumbs?.[ang]);if(!b)return;d.photos[ang]=b;try{const t=await sjThumb(b);d.thumbs[ang]=t.url;(d.dims??={})[ang]=[t.w,t.h]}catch(e){d.thumbs[ang]=""}sjRefresh();
+  const nx=SJ_ANG.map(a=>a[0]).find(a=>!d.photos[a]);if(nx&&ang!="right"&&!d._chain){d._chain=1;setTimeout(()=>{d._chain=0;A.sjshoot({v:nx})},250)}},
+ async sjsave(){const d=SJ.draft;if(!d)return;const nt=$("#sheet [data-sjnote]");if(nt)d.note=nt.value.trim();if(!Object.keys(d.photos).length&&!d.feel&&!d.brk)return toast("Add a photo or answer a question first");
+  const now=new Date(),e={id:uid()+uid(),who:L.me,at:now.getTime(),date:calDay(now),feel:d.feel,feels:d.feels,brk:d.brk||(d.zones.length?"A few":""),zones:d.zones,newSpots:d.newSpots,picked:d.picked,changes:d.changes,note:d.note,photos:d.photos,thumbs:d.thumbs,dims:d.dims||{}};
+  try{await SJ.save(e);SJ.draft=null;closeSheet();toast("Skin check saved");pushPlan(1);soft()}catch(x){toast("Couldn't save. Is your phone storage full?")}},
+ sjview(D){sjViewer(D.id,D.ang||"front")},
+ sjcompare(D){sjCompare(D.mode)},
+ sjexport(){sjExportSheet()},
+ async sjcopy(){try{await navigator.clipboard.writeText(sjText());toast("Copied. Paste it into Claude.")}catch(e){const t=$("#sheet .sjtxt");if(t){t.select();document.execCommand?.("copy");toast("Copied")}}},
+ sjcsv(){sjSaveFile(new File([sjCSV()],`skin-journey-${day()}.csv`,{type:"text/csv"}))},
+ async sjzip(){const files=[];for(const e of SJ.mine())for(const [k] of SJ_ANG)if(e.photos?.[k])files.push({name:`${e.date}_${new Date(e.at).toTimeString().slice(0,5).replace(":","")}_${k}.jpg`,blob:e.photos[k]});if(!files.length)return toast("No photos yet");toast("Building the zip…");const z=await sjZip(files);sjSaveFile(new File([z],`skin-photos-${day()}.zip`,{type:"application/zip"}))},
+ whiten(D){changeMe(p=>{p.whiten=D.v?{start:D.v}:null});toast(D.v?"Whitening cycle started":"Whitening cycle ended")},
  skrate(D){if(L.me!="preston")return;changeMe(p=>{p.skin??={};const w=sunday(calDay());p.skin[w]={...(p.skin[w]||{}),r:+D.v}});toast("Saved")},
  skphoto(){if(L.me!="preston")return;const i=document.createElement("input");i.type="file";i.accept="image/*";i.capture="user";i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const im=new Image();im.src=URL.createObjectURL(f);await im.decode();const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);const w=sunday(calDay());L.local.skinph??={};L.local.skinph[w]=c.toDataURL("image/jpeg",.8);changeMe(p=>{p.skin??={};p.skin[w]={...(p.skin[w]||{}),ph:1}});toast("Photo saved on this phone")}catch(e){toast("Couldn't save the photo")}};i.click()},
- milk(){if(L.me!="preston")return;changeMe(p=>{p.milk=p.milk?.start?null:{start:calDay()}})},
  hintoff(){L.local.hintA2HS=1;save();render()},
  ntest(){sendTest()},
  cutadd(){sheet("Log a haircut",`<form id="cutform"><label class="f">Date<input type="date" name="d" value="${day()}" required></label><label class="btn ghost wide" style="margin-top:10px">Add a photo<input type="file" accept="image/*" capture="user" name="img"></label><p class="f" style="margin:14px 0 0">How did it turn out?</p><div class="feel">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="rate" value="${n}" ${n==4?"checked":""}><span>${n}</span></label>`).join("")}</div><label class="f">Note<input name="note" placeholder="Barber, what you asked for"></label><button class="btn go wide" style="margin-top:14px">Save</button></form>`)},
@@ -2652,7 +2863,7 @@ Object.assign(A,{
  vopen2(){ui.vopen=!ui.vopen;render()},
  present(){const pr=prefsOf(),on=presentOn();if(on){const mins=Math.round((Date.now()-(pr.presentFrom||Date.now()))/60000);changeMe(p=>{p.nprefs.present=0;const ws=sunday(calDay());(p.present??={})[ws]=(p.present[ws]||0)+Math.max(0,mins)},"Present mode off. "+mins+" min logged.")}else changeMe(p=>{p.nprefs.present=Date.now()+12*36e5;p.nprefs.presentFrom=Date.now()},"Present mode on. Notifications held until you end it.");pushPlan(1)},
  lilyread(){const d=day();changeDay(x=>{x.done.lily=1});changeMe(p=>{p.lily??={i:0,log:{}};p.lily.log??={};if(!p.lily.log[d]){p.lily.log[d]=lilyRef(p.lily.i||0);p.lily.i=(p.lily.i||0)+1}},"Read together. Next: "+lilyRef((P_(L.me).lily?.i||0)+1));confetti()},
- setfirst(){const ty=getDay(L.me,addD(day(),1));if(!ty.first)return;const w=tm(ty.first)-90,b=w-495;changeDayAt(addD(day(),1),y=>{y.wake=pad(Math.floor(((w%1440)+1440)%1440/60))+":"+pad(((w%60)+60)%60);y.bedPlan=pad(Math.floor(((b%1440)+1440)%1440/60))+":"+pad(((b%60)+60)%60);autoSleep(y)});toast("Wake time and bedtime set")},
+ setfirst(){const ty=getDay(L.me,wakeDay());if(!ty.first)return;const w=tm(ty.first)-90,b=w-495;changeDayAt(wakeDay(),y=>{y.wake=pad(Math.floor(((w%1440)+1440)%1440/60))+":"+pad(((w%60)+60)%60);y.bedPlan=pad(Math.floor(((b%1440)+1440)%1440/60))+":"+pad(((b%60)+60)%60);autoSleep(y)});toast("Wake time and bedtime set")},
  sched(){schedSheet()},sdpick2(D){ui.sd=D.v;render()},sdpick(D){ui.sd=D.v;schedSheet()},sdwk(D){ui.sd=addD(ui.sd||day(),+D.v);schedSheet()},
  plan(){planSheet()},
  cistart(D){const d=calDay(),x=getDay(L.me,d),dare=x.ci?.dare||dareFor(L.me,d);sheet(D.m?"Retake your check-in":"Wake check-in",`<p class="k" style="margin:0">Today's dare</p><p class="big dare">${esc(dare)}</p><p class="mut sm">Camera only. ${PUSH_URL?"Claude checks that the photo shows the dare. ":""}${ME[other()].name} sees it in Squad.</p><label class="btn go wide camw">Open camera<input type="file" accept="image/*" capture="user" ${D.m?"data-retake":"data-checkin"} hidden></label>`)},
@@ -2660,6 +2871,7 @@ Object.assign(A,{
  ciunflag(D){const o=getDay(D.v,calDay());changeDayAt(calDay(),x=>{if(x.flag&&o.ci)delete x.flag[o.ci.u||o.ci.at]})},
  cheatlog(){const rows=[];let w=sunday(calDay());for(let i=0;i<12;i++){const c=weekCheats(L.me,w),over=Object.values(c).some(v=>v>2);rows.push(`<div class="rr"><span>${i?"Week of "+fd(w,{month:"short",day:"numeric"}):"This week"}</span><b class="${over?"warn":""}">${c.drink} drinks · ${c.meal} meals · ${c.dessert} desserts</b></div>`);w=addD(w,-7)}sheet("Cheats by week",`<p class="mut" style="margin-top:0">Weeks run Sunday to Saturday. Limit is 2 of each.</p><div class="rep">${rows.join("")}</div>`)},
  mood(D){changeDay(x=>{x.mood=x.mood==D.v?"":D.v})},
+ corate(D){changeDay(x=>{x[D.k]=x[D.k]==+D.v?0:+D.v})},
  conf(D){changeDay(x=>{x.conf=x.conf==+D.v?0:+D.v})},
  freeze(){const yd=addD(day(),-1);changeMe(p=>{(p.frz??={})[yd]=1});recordHist(L.me,yd);toast("Streak saved");confetti()},
  irondone:ironDone,
@@ -2709,7 +2921,7 @@ async function selfieThumb(f){const b=await createImageBitmap(f),s=Math.min(b.wi
 document.addEventListener("change",async e=>{const t=e.target,D=t.dataset,f=t.files&&t.files[0];
  if("chatimg"in D&&f){try{toast("Sending photo…");await sendMsg("",await msgPhoto(f))}catch(z){toast("That photo didn't work")}t.value="";return}
  if(("checkin"in D||"retake"in D)&&f){t.value="";closeSheet();await doCheckin(f,"retake"in D);return}
- if("wake"in D&&t.type=="time"){const v=t.value;changeDayAt(addD(day(),1),y=>{y.wake=v;autoSleep(y)});return}
+ if("wake"in D&&t.type=="time"){const v=t.value;changeDayAt(wakeDay(),y=>{y.wake=v;autoSleep(y)});return}
  if(D.mg){changeMe(p=>{const g=(p.monthly[day().slice(0,7)]||[]).find(x=>x.id==D.mg);if(g)g.done=t.checked});if(t.checked)confetti();return}
  if(D.groc){L.local.groc[D.groc]=t.checked?1:0;save();t.closest(".step")?.classList.toggle("done",t.checked);return}
  if(D.ms){changeMe(p=>{(p.ms??={})[D.ms]=t.checked?1:0});if(t.checked)confetti();return}
@@ -2717,12 +2929,15 @@ document.addEventListener("change",async e=>{const t=e.target,D=t.dataset,f=t.fi
  if(D.grat!=null){changeDay(x=>{x.grat??=["","",""];x.grat[+D.grat]=t.value.trim()});return}
  if(D.impv!=null){changeDay(x=>{x.impv??=["","",""];x.impv[+D.impv]=t.value.trim()});return}
  if(D.vrep&&f){t.value="";Vault.replace(D.vrep,f);return}
- if("ttime"in D){ui.ttime=t.value;const l=t.closest(".tmin");if(l){l.firstChild.nodeValue=t.value?t12(t.value):"⏰";l.classList.toggle("on",!!t.value)}return}
+ if("ttime"in D){const k=D.ttime||"ttime";ui[k]=t.value;const l=t.closest(".tmin");if(l){l.firstChild.nodeValue=t.value?t12(t.value):"⏰";l.classList.toggle("on",!!t.value)}return}
+ if("sjcmp"in D){ui.sjcmp=ui.sjcmp||[SJ.mine()[0]?.id,SJ.mine().slice(-1)[0]?.id];ui.sjcmp[+D.sjcmp]=t.value;return}
+ if("whiten"in D&&t.type=="date"){if(t.value)A.whiten({v:t.value});return}
  if("detail"in D){changeDay(x=>{x.detail=t.checked?1:0});return}
- if("first"in D){changeDayAt(addD(day(),1),y=>{y.first=t.value});return}
- if(D.truck){changeDay(x=>{x.truck??={};x.truck[D.truck]=t.checked?1:0;if(["m1","m2","sh","fr","el"].every(k=>x.truck[k]))x.done.truck=1;else delete x.done.truck});return}
+ if("first"in D){changeDayAt(wakeDay(),y=>{y.first=t.value});return}
+ if(D.truck){changeDay(x=>{x.truck??={};x.truck[D.truck]=t.checked?1:0;if(["m1","m2","sh","fr"].every(k=>x.truck[k]))x.done.truck=1;else delete x.done.truck});return}
  if(D.five){const [id,k]=D.five.split("|");changeMe(p=>{const x=(p.five||[]).find(y=>y.id==id);if(x){x.chk??={};x.chk[k]=t.checked?1:0}});return}
  if(D.rt){changeMe(p=>{const x=p.routine.find(y=>y.id==D.rt);if(x){if(t.value)x.rt=t.value;else delete x.rt}});pushPlan();return}
+ if(D.ndaily){changeMe(p=>{p.nprefs??={off:{}};p.nprefs.daily??={};if(D.ndaily=="on")p.nprefs.daily.on=t.checked?1:0;else p.nprefs.daily.max=+t.value});pushPlan(1);return}
  if(D.npref){changeMe(p=>{p.nprefs??={off:{}};p.nprefs.off??={};for(const k of D.npref.split(",")){if(t.checked)delete p.nprefs.off[k];else p.nprefs.off[k]=1}});pushPlan(1);return}
  if(D.meal){changeMe(p=>{p.nprefs??={};p.nprefs.meals??={};p.nprefs.meals[D.meal]=t.value});pushPlan(1);return}
  if(D.nquiet){changeMe(p=>{p.nprefs??={};p.nprefs.quiet??={};p.nprefs.quiet[D.nquiet]=t.type=="checkbox"?(t.checked?1:0):t.value});pushPlan(1);return}
@@ -2750,9 +2965,10 @@ setInterval(()=>{const b=$("#bedcd");if(b){const h=bedLine();if(h)b.innerHTML=h}
 /* Test hook (read-only helpers for automated checks) */
 window.__ibty={L:()=>L,setDb:d=>{db=d},mergeDay,onRemote,render,day,calDay,dayLevel,weekCheats,workoutToday,liftWeek,sunday,dayScore,totalXP:p=>totalXP(p),reminderItems,ciBar,go:p=>go(p),get page(){return page}};
 /* ========== Boot ========== */
-L=load();try{render()}catch(e){}(async()=>{L=await loadState();for(const k in L.days){const x=L.days[k];if(x.p==L.me&&x.done&&(x.done.prot_b||x.done.prot_l||x.done.prot_d)&&!x.mc){mealCarry(x);touch("days/"+k)}}if(L.me)for(const k in L.days){const x=L.days[k];if(x.p==L.me)recordHist(L.me,x.date)}render();Weather.get();save();
+let BOOTED=false,PICK=null;
+L=load();try{render()}catch(e){}(async()=>{L=await loadState();if(PICK){L.me=PICK;PICK=null;ui.view=null;page="today"}BOOTED=true;for(const k in L.days){const x=L.days[k];if(x.p==L.me&&x.done&&(x.done.prot_b||x.done.prot_l||x.done.prot_d)&&!x.mc){mealCarry(x);touch("days/"+k)}}if(L.me)for(const k in L.days){const x=L.days[k];if(x.p==L.me)recordHist(L.me,x.date)}render();Weather.get();save();
  try{if(HOSTED&&navigator.storage?.persist)navigator.storage.persist()}catch(e){}
- if(/open=chat/.test(location.search))setTimeout(()=>{if(L.me)openChat()},600);if(/open=plan/.test(location.search))setTimeout(()=>{if(L.me)planSheet()},700);
+ if(/open=chat/.test(location.search))setTimeout(()=>{if(L.me)openChat()},600);if(/open=plan/.test(location.search))setTimeout(()=>{if(L.me)planSheet()},700);{const m=/open=([a-z]+)/.exec(location.search);if(m&&!["chat","plan","today"].includes(m[1]))setTimeout(()=>{if(L.me&&PG[m[1]])go(m[1])},650)}
  const fb=await startFirebase();if(fb){if(!(await joinCheck(fb))&&!(await autoJoin(fb))){syncState="Enter your squad code to sync";window.__fb=fb;if(L.me)joinSheet();soft();return}db=fb;syncState="Synced";subAll();soft();sendPending();pushPlan(1);ensurePush();loadTick();return}
  window.claude?.use?.("db").then(d=>{if(!d){syncState="Local only";return}db=d;syncState="Synced";subAll();soft()}).catch(()=>{})})();
 setInterval(()=>Weather.get(),18e5);
