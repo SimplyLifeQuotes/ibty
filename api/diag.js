@@ -10,6 +10,7 @@ module.exports = (req, res) => {
     parsesAsJSON: json, fields: keys, privateKeyLength: pk,
     hasBegin: raw.includes("BEGIN PRIVATE KEY"), hasEnd: raw.includes("END PRIVATE KEY"),
     curlyQuotes: /[“”]/.test(raw), longestBase64Run: Math.max(0, ...b64.map(s => s.length)),
+    keyUsable: (() => { try { require("crypto").createPrivateKey(require("./_lib.js").readSA().private_key); return true; } catch (e) { return false; } })(),
     deployedAt: process.env.VERCEL_GIT_COMMIT_SHA ? process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7) : null
   });
 };

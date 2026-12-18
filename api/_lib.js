@@ -12,6 +12,16 @@ function db() {
   return _db;
 }
 /* FIREBASE_SA may hold the whole service-account file, or just its private key. */
+/* A key pasted by hand can carry one stray character (often a leftover "n" from "\n").
+   Try it as is, then without each single character, and keep the first that is a real key. */
+function repairB64(b) {
+  const crypto = require("crypto");
+  const ok = x => { try { crypto.createPrivateKey("-----BEGIN PRIVATE KEY-----\n" + x.match(/.{1,64}/g).join("\n") + "\n-----END PRIVATE KEY-----\n"); return true; } catch (e) { return false; } };
+  if (ok(b)) return b;
+  for (let i = 0; i < b.length; i++) { const x = b.slice(0, i) + b.slice(i + 1); if (x.length % 4 == 0 && ok(x)) return x; }
+  for (let i = 0; i < b.length - 1; i++) { const x = b.slice(0, i) + b.slice(i + 2); if (x.length % 4 == 0 && ok(x)) return x; }
+  return b;
+}
 function readSA() {
   const raw = (process.env.FIREBASE_SA || "").trim();
   const tries = [raw, "{" + raw.replace(/^[{\s,]+|[}\s,]+$/g, "") + "}"];
@@ -21,7 +31,7 @@ function readSA() {
   const m = body.match(/-----BEGIN PRIVATE KEY-----([\s\S]*?)-----END PRIVATE KEY-----/);
   if (m) body = m[1];
   const runs = body.replace(/\\[nrt]/g, "").split(/[^A-Za-z0-9+\/=\s]/).map(x => x.replace(/\s+/g, "")).sort((a, b) => b.length - a.length);
-  const b64 = runs[0] || "";
+  const b64 = repairB64(runs[0] || "");
   const em = raw.match(/firebase-adminsdk-[a-z0-9]+@[a-z0-9-]+\.iam\.gserviceaccount\.com/);
   return { project_id: "ibty-7b1ac", client_email: em ? em[0] : "firebase-adminsdk-fbsvc@ibty-7b1ac.iam.gserviceaccount.com",
     private_key: "-----BEGIN PRIVATE KEY-----\n" + b64.match(/.{1,64}/g).join("\n") + "\n-----END PRIVATE KEY-----\n" };
@@ -129,4 +139,4 @@ async function sendTo(who, payload, opts = {}) {
 }
 const delivered = r => r.held ? false : r.results.some(x => x.status >= 200 && x.status < 300);
 
-module.exports = { memberOK, setVerifier, vapidKeys, db, setDb, setSender, ct, addDays, tmin, hm, t12, stampAt, NAME, other, cors, body, codeOK, secretOK, prefsOf, held, sendTo, delivered, INSTANT };
+module.exports = { readSA, memberOK, setVerifier, vapidKeys, db, setDb, setSender, ct, addDays, tmin, hm, t12, stampAt, NAME, other, cors, body, codeOK, secretOK, prefsOf, held, sendTo, delivered, INSTANT };
