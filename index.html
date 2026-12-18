@@ -774,7 +774,6 @@ const S_ROUTINE=[
  ["s_pmeye","night","Eye cream","CeraVe Skin Renewing Eye Cream, tap under the eyes.",0],
  ["s_lash","night","5. Lash + brow serum","The Ordinary Multi-Peptide. Lash line and brows, once your face is dry.",0],
  ["s_stache","night","Mustache check","Don't shave it. Trim at the lip line once it grows past. Minoxidil 5% foam only after a pharmacist OKs it.",0,[0]],
- ["s_stamp","night","Dermastamp","0.5 mm, soaked in alcohol. Stamp, lift, move. No tretinoin tonight.",0,[0]],
  ["s_mag","night","Magnesium + potassium","Santa Cruz Paleo caps, before bed.",0],
  ["s_pcase","night","Fresh pillowcase","Swap to a clean one tonight. Every 2–3 days keeps oil and bacteria off your face.",0,[3,6]],
  ["s_sheets","night","Wash sheets + pillowcases, hot","Hottest the care label allows, fragrance-free detergent, no softener or dryer sheets. Dry all the way before it goes back on.",1,[0]],
@@ -882,7 +881,6 @@ const G_SILAS=[
  ["Skin: night, exactly",`<ol><li>Gentle cleanser 60 sec, pat dry.</li><li>Wait until your face is fully dry (about 5 min). Wet skin plus tretinoin stings.</li><li>Tretinoin, pea-size, whole face. Skip the eyes, lips and upper lip (mustache).</li><li>10 min later, barrier cream.</li><li>Mon / Wed / Fri instead: no tretinoin. Mix 3 tanning drops into the barrier cream. Wash your hands.</li><li>Eye cream, tapped under the eyes.</li><li>Lash and brow serum once your face is dry.</li></ol><p class="mut sm">Tretinoin or Differin, never both. Acne can purge for a few weeks, then clears by week 8–12.</p>`],
  ["Tan that looks real",`<ol><li>L'Oréal Sublime Bronze drops, 3 drops in your night cream, 3 nights a week (not on tretinoin nights).</li><li>Build slowly. More drops = darker.</li><li>Blend into your hairline, ears and neck.</li><li>Wash your hands right after.</li><li>It's not sun protection. SPF stays every morning.</li></ol>`],
  ["Teeth",`<ol><li>Sensodyne Pronamel twice a day. Spit, don't rinse.</li><li>Floss at night, scrape your tongue in the morning.</li><li>Mouthwash after lunch, not right after brushing.</li><li>Whitening: 2 weeks on Pronamel first, then strips for the days on the box. Twice a year.</li><li>Check with your dentist first. Stop if it hurts.</li></ol>`],
- ["Beard microneedling (optional)",`<ol><li>Sunday: 0.5 mm stamp, soaked in alcohol before and after.</li><li>Clean, dry skin. Stamp, lift, move. Never drag.</li><li>No tretinoin or vitamin C that night or the next morning.</li><li>New stamp every ~10 uses. Photo every 6 weeks.</li></ol><p class="mut sm">Evidence for beard growth is thin. Genetics decide a lot.</p>`],
  ["Hair",`<ol><li>Shampoo every other day, conditioner on the ends.</li><li>2-min scalp massage in the shower.</li><li>Low heat. Trim every 6–8 weeks.</li></ol>`],
  ["Gym after work",`<ol><li>Train 3–5 PM.</li><li>Snack at 2 PM: banana or rice cakes + yogurt.</li><li>16–20 oz water in the hour before.</li><li>Still lightheaded? Stop, sit, and mention it to a doctor.</li></ol>`]];
 const G_PRESTON=[
@@ -966,8 +964,6 @@ const PROD_S=[
  ["bw","Vanicream Gentle Body Wash","Dry or irritated days","Hair and body",AZ("Vanicream gentle body wash"),0],
  ["bp","PanOxyl 4% Creamy Wash","Only for body breakouts. It bleaches towels","Hair and body",AZ("PanOxyl 4% creamy wash"),0],
  ["sm","Silicone scalp massager","Shower scalp massage","Hair and body",AZ("silicone scalp massager"),0],
- ["ds","Dermastamp, 0.5 mm","Sunday, beard and mustache","Beard and lashes",AZ("dermastamp 0.5mm"),0],
- ["ipa","70% isopropyl alcohol","Sanitize the stamp","Beard and lashes",AZ("70% isopropyl alcohol"),0],
  ["lash","The Ordinary Multi-Peptide Lash and Brow Serum","Nightly, lash line and brows. Fuller look in 6–8 weeks","Beard and lashes",AZ("The Ordinary multi-peptide lash and brow serum"),0],
  ["minox","Minoxidil 5% foam (optional)","Upper lip only. Ask a pharmacist first since you use tretinoin","Beard and lashes",AZ("minoxidil 5% foam"),0],
  ["d3k2","Vitamin D3 + K2","With breakfast","Supplements",AZ("vitamin D3 K2 softgels"),0],
@@ -1199,9 +1195,10 @@ function migrateP(p){let ch=false;
    for(const t of p.routine)if(times[t.id]&&!t.rt)t.rt=times[t.id]}
   p.rv=Math.max(p.rv||0,12);ch=true}
  if((p.rv||0)<14){if(p.id=="silas"){const src=mkRoutine(S_ROUTINE);p.routine=p.routine||[];
-   for(const id of ["s_shave","s_spf","s_eye","s_ada","s_tan","s_lash","s_stamp"]){const t=p.routine.find(x=>x.id==id),n=src.find(x=>x.id==id);if(t&&n){t.t=n.t;t.n=n.n}}
+   for(const id of ["s_shave","s_spf","s_eye","s_ada","s_tan","s_lash"]){const t=p.routine.find(x=>x.id==id),n=src.find(x=>x.id==id);if(t&&n){t.t=n.t;t.n=n.n}}
    for(const [id,after] of [["s_pmeye","s_tan"],["s_stache","s_lash"]])if(!p.routine.some(t=>t.id==id)){const ai=p.routine.findIndex(t=>t.id==after);p.routine.splice(ai<0?p.routine.length:ai+1,0,{...src.find(x=>x.id==id)})}}
   p.rv=Math.max(p.rv||0,14);ch=true}
+ if((p.rv||0)<15){if(p.id=="silas")p.routine=(p.routine||[]).filter(t=>t.id!="s_stamp");p.rv=Math.max(p.rv||0,15);ch=true}
  if((p.rv||0)<11){if(p.id=="preston"){p.routine=p.routine||[];if(!p.routine.some(t=>t.id=="p_pray"))p.routine.unshift(mkRoutine(P_ROUTINE).find(t=>t.id=="p_pray"));p.routine=p.routine.map(t=>t.id=="p_face"?{...t,n:"Lips closed, nose breathing, tongue resting on the roof of your mouth, sit tall."}:t);
    if(typeof p.about=="string"&&p.about.startsWith("I'm Preston, from Franklin, Tennessee. This is about how I look and dress."))p.about=p.about.replace("I'm Preston, from Franklin, Tennessee. This is about how I look and dress.",ABOUT_P.split("\n")[0]);
    p.goals=p.goals||[];for(const g of goalsPBiz())if(!p.goals.some(x=>x.id==g.id))p.goals.push(g)}
