@@ -6,12 +6,23 @@ let _db = null;
 function db() {
   if (_db) return _db;
   if (!admin.apps.length) {
-    const sa = JSON.parse(process.env.FIREBASE_SA || "{}");
-    if (sa.private_key) sa.private_key = sa.private_key.replace(/\\n/g, "\n");
-    admin.initializeApp({ credential: admin.credential.cert(sa) });
+    admin.initializeApp({ credential: admin.credential.cert(readSA()) });
   }
   _db = admin.firestore();
   return _db;
+}
+/* FIREBASE_SA may hold the whole service-account file, or just its private key. */
+function readSA() {
+  let raw = (process.env.FIREBASE_SA || "").trim();
+  let sa;
+  try { sa = JSON.parse(raw); } catch (e) { sa = null; }
+  if (!sa || typeof sa != "object") {
+    let k = raw.replace(/^"+|"+,?$/g, "").replace(/\\n/g, "\n").replace(/-----(BEGIN|END) PRIVATE KEY-----/g, "").replace(/\s+/g, "");
+    k = "-----BEGIN PRIVATE KEY-----\n" + k.match(/.{1,64}/g).join("\n") + "\n-----END PRIVATE KEY-----\n";
+    sa = { project_id: "ibty-7b1ac", client_email: "firebase-adminsdk-fbsvc@ibty-7b1ac.iam.gserviceaccount.com", private_key: k };
+  }
+  if (sa.private_key) sa.private_key = sa.private_key.replace(/\\n/g, "\n");
+  return sa;
 }
 // Lets tests swap in a fake database.
 function setDb(d) { _db = d; }
