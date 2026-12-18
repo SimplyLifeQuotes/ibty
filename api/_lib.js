@@ -13,16 +13,18 @@ function db() {
 }
 /* FIREBASE_SA may hold the whole service-account file, or just its private key. */
 function readSA() {
-  let raw = (process.env.FIREBASE_SA || "").trim();
-  let sa;
-  try { sa = JSON.parse(raw); } catch (e) { sa = null; }
-  if (!sa || typeof sa != "object") {
-    let k = raw.replace(/^"+|"+,?$/g, "").replace(/\\n/g, "\n").replace(/-----(BEGIN|END) PRIVATE KEY-----/g, "").replace(/\s+/g, "");
-    k = "-----BEGIN PRIVATE KEY-----\n" + k.match(/.{1,64}/g).join("\n") + "\n-----END PRIVATE KEY-----\n";
-    sa = { project_id: "ibty-7b1ac", client_email: "firebase-adminsdk-fbsvc@ibty-7b1ac.iam.gserviceaccount.com", private_key: k };
-  }
-  if (sa.private_key) sa.private_key = sa.private_key.replace(/\\n/g, "\n");
-  return sa;
+  const raw = (process.env.FIREBASE_SA || "").trim();
+  const tries = [raw, "{" + raw.replace(/^[{\s,]+|[}\s,]+$/g, "") + "}"];
+  for (const t of tries) { try { const sa = JSON.parse(t); if (sa && sa.private_key) { sa.private_key = sa.private_key.replace(/\\n/g, "\n"); return sa; } } catch (e) {} }
+  // Only part of the file was pasted: pull the key body out of whatever is there.
+  let body = raw.replace(/\\n/g, "\n");
+  const m = body.match(/-----BEGIN PRIVATE KEY-----([\s\S]*?)-----END PRIVATE KEY-----/);
+  if (m) body = m[1];
+  const runs = body.replace(/\\[nrt]/g, "").split(/[^A-Za-z0-9+\/=\s]/).map(x => x.replace(/\s+/g, "")).sort((a, b) => b.length - a.length);
+  const b64 = runs[0] || "";
+  const em = raw.match(/firebase-adminsdk-[a-z0-9]+@[a-z0-9-]+\.iam\.gserviceaccount\.com/);
+  return { project_id: "ibty-7b1ac", client_email: em ? em[0] : "firebase-adminsdk-fbsvc@ibty-7b1ac.iam.gserviceaccount.com",
+    private_key: "-----BEGIN PRIVATE KEY-----\n" + b64.match(/.{1,64}/g).join("\n") + "\n-----END PRIVATE KEY-----\n" };
 }
 // Lets tests swap in a fake database.
 function setDb(d) { _db = d; }
