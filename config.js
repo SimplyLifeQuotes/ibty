@@ -1,4 +1,5 @@
-// Import the functions you need from the SDKs you need
+
+window.IBTY_PUSH_URL = "https://ibty-push.vercel.app";// Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 // TODO: Add SDKs for Firebase products that you want to use
