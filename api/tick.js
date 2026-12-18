@@ -63,7 +63,8 @@ async function runTick(nowDate = new Date()) {
     const qs = await d.collection(col).where("pushed", "==", false).limit(20).get();
     for (const s of qs.docs) {
       const v = s.data(), age = nowDate.getTime() - (v.at || 0);
-      if (age < 30000 || age > 2 * 864e5) continue;
+      if (age < 30000) continue;
+      if (age > 15 * 60000) { await s.ref.update({ pushed: "expired" }).catch(() => {}); continue; } // too old to be useful
       try { log.safety.push({ col, id: s.id, r: await pushDoc(col, s.id) }); } catch (e) { log.safety.push({ col, id: s.id, error: e.message }); }
     }
   }

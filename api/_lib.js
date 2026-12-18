@@ -132,7 +132,8 @@ async function sendTo(who, payload, opts = {}) {
     } catch (e) {
       const code = e.statusCode || 0;
       results.push({ id: doc.id, status: code, host, error: String(e.body || e.message || "").slice(0, 120) });
-      if (code === 404 || code === 410) await doc.ref.delete().catch(() => {});
+      // Gone, or signed up under an old server key: drop it; the phone re-subscribes on its next open.
+      if (code === 404 || code === 410 || /VapidPkHashMismatch|BadJwtToken/.test(String(e.body || ""))) await doc.ref.delete().catch(() => {});
     }
   }));
   return { who, results };
