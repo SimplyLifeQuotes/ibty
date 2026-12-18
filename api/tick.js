@@ -5,6 +5,7 @@
    day's doc, and each phone publishes its own timed list (routine, tasks, events, plans) to remind/{who}. */
 const L = require("./_lib");
 const { pushDoc } = require("./push");
+const { dailyFor } = require("./daily");
 
 const WINDOW = 15; // minutes: a reminder missed by a late tick still goes out if it's this fresh
 
@@ -84,6 +85,9 @@ async function runTick(nowDate = new Date()) {
       await ref.update({ to, held: r.held || null, status: r.results.map(x => x.status) });
       (r.held ? log.skipped : log.sent).push({ to, id: it.id, at: it.at, held: r.held, status: r.results.map(x => x.status) });
     }
+    // 4. Daily pushes (3-6 a day, spaced out, written from live data).
+    try { const dl = await dailyFor(who, rem, now, nowDate.getTime(), items); if (dl) (dl.held ? log.skipped : log.sent).push({ to: who, id: "daily:" + dl.key, held: dl.held, status: dl.status }); }
+    catch (e) { log.skipped.push({ to: who, id: "daily", error: String(e.message || e).slice(0, 120) }); }
   }
 
   // 1. Heartbeat last, so it also proves the whole run finished.

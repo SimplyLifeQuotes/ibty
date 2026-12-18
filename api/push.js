@@ -5,7 +5,7 @@ const L = require("./_lib");
 
 const TEXT = {
   msgs: d => ({ to: d.to, title: L.NAME[d.from] || "Message", body: d.img ? (d.text ? "📷 " + d.text : "📷 Photo") : d.text, type: "msg", tag: "msg", url: "./?open=chat" }),
-  nudges: d => ({ to: d.to, title: (L.NAME[d.from] || "") + " nudged you", body: d.msg, type: "nudge", tag: "nudge", url: "./?open=today" }),
+  nudges: d => ({ to: d.to, title: L.NAME[d.from] || "Nudge", body: d.msg, type: "nudge", tag: "nudge", url: "./?open=today" }),
   iron: d => ({ to: d.to, title: "Iron sharpens iron", body: (L.NAME[d.from] || "") + " challenged you: " + d.text, type: "iron", tag: "iron", url: "./?open=today" })
 };
 
