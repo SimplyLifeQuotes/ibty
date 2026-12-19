@@ -114,6 +114,13 @@ function held(prefs, type, nowCT, nowMs) {
 }
 
 /* Send one notification to every saved phone of one player. Deletes dead subscriptions. */
+/* Classic fields for the service worker, plus Declarative Web Push (iOS 18.4+) so Safari can show it without running the worker. */
+const APP_URL = "https://simplylifequotes.github.io/ibty/";
+function pushBody(payload) {
+  const url = payload.url || "./", tag = payload.tag || payload.type;
+  let nav = APP_URL; try { nav = new URL(url, APP_URL).href; } catch (e) {}
+  return JSON.stringify({ web_push: 8030, notification: { title: payload.title || "I'm Better Than You", body: payload.body || "", navigate: nav, tag: tag ? "ibty-" + tag : undefined, lang: "en-US", dir: "ltr" }, title: payload.title, body: payload.body, tag, url });
+}
 async function sendTo(who, payload, opts = {}) {
   const d = db(), nowMs = opts.nowMs || Date.now(), nowCT = ct(new Date(nowMs));
   const prefs = opts.prefs || await prefsOf(who);
@@ -127,7 +134,7 @@ async function sendTo(who, payload, opts = {}) {
     try { host = new URL(s.endpoint).hostname; } catch (e) {}
     if (!/(^|\.)(push\.apple\.com|googleapis\.com|mozilla\.com|mozaws\.net|notify\.windows\.com)$/.test(host)) { results.push({ id: doc.id, status: "bad-endpoint" }); return; }
     try {
-      const r = await _send({ endpoint: s.endpoint, keys: s.keys }, JSON.stringify({ title: payload.title, body: payload.body, tag: payload.tag || payload.type, url: payload.url || "./" }), { TTL: 86400, urgency: "high" });
+      const r = await _send({ endpoint: s.endpoint, keys: s.keys }, pushBody(payload), { TTL: 86400, urgency: "high" });
       results.push({ id: doc.id, status: r && r.statusCode || 201, host });
     } catch (e) {
       const code = e.statusCode || 0;
