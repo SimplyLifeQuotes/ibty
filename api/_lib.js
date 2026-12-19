@@ -119,7 +119,35 @@ const APP_URL = "https://simplylifequotes.github.io/ibty/";
 function pushBody(payload) {
   const url = payload.url || "./", tag = payload.tag || payload.type;
   let nav = APP_URL; try { nav = new URL(url, APP_URL).href; } catch (e) {}
-  return JSON.stringify({ web_push: 8030, notification: { title: payload.title || "I'm Better Than You", body: payload.body || "", navigate: nav, tag: tag ? "ibty-" + tag : undefined, lang: "en-US", dir: "ltr" }, title: payload.title, body: payload.body, tag, url });
+  const n = { title: payload.title || "I'm Better Than You", body: payload.body || "", navigate: nav, tag: tag ? "ibty-" + tag : undefined, lang: "en-US", dir: "ltr" };
+  if (payload.badge != null) n.app_badge = String(payload.badge);
+  // Always a visible notification (iPhone revokes push for silent ones). Small payload.
+  return JSON.stringify({ web_push: 8030, notification: n, title: payload.title, body: payload.body, tag, url, iid: payload.iid, badge: payload.badge });
+}
+const KIND = { msg: "message", nudge: "nudge", iron: "iron challenge", partner: "partner overslept", ci: "check-in seen", seen: "check-in seen", level: "level-up", test: "test" };
+/* Inbox: every push is also written to meta/inbox_<who>, so the app can list exactly what was sent. */
+async function inboxAdd(who, payload, nowMs) {
+  const d = db(), ref = d.doc("meta/inbox_" + who), iid = payload.iid || (nowMs.toString(36) + Math.random().toString(36).slice(2, 6));
+  let badge = 1;
+  try {
+    await d.runTransaction(async t => {
+      const s = await t.get(ref), v = s.exists ? s.data() : {}, items = (v.items || []).filter(x => nowMs - x.at < 14 * 864e5);
+      items.push({ id: iid, title: String(payload.title || "").slice(0, 80), body: String(payload.body || "").slice(0, 160), kind: KIND[payload.type] || (payload.type === "daily" ? "nudge" : "reminder"), type: payload.type || "", url: payload.url || "./", at: nowMs });
+      const keep = items.slice(-60);
+      const rem = await t.get(d.doc("remind/" + who)), seen = rem.exists ? (rem.data().inboxSeen || {}) : {}, ids = new Set(seen.ids || []);
+      badge = keep.filter(x => x.at > (seen.at || 0) && !ids.has(x.id)).length;
+      t.set(ref, { who, items: keep, at: nowMs }, { merge: true });
+    });
+  } catch (e) {}
+  return { iid, badge };
+}
+async function logPush(who, payload, nowMs, ok) {
+  try {
+    const d = db(), day = ct(new Date(nowMs)).date, ref = d.doc("meta/plog_" + who), s = await ref.get(), v = s.exists ? s.data() : {};
+    const sent = v.date === day ? (v.sent || []) : [];
+    sent.push({ at: nowMs, t: ct(new Date(nowMs)).hm, title: String(payload.title || "").slice(0, 60), type: payload.type || "", ok: !!ok });
+    await ref.set({ who, date: day, sent: sent.slice(-40), last: { at: nowMs, title: payload.title || "", ok: !!ok } }, { merge: true });
+  } catch (e) {}
 }
 async function sendTo(who, payload, opts = {}) {
   const d = db(), nowMs = opts.nowMs || Date.now(), nowCT = ct(new Date(nowMs));
@@ -128,6 +156,7 @@ async function sendTo(who, payload, opts = {}) {
   if (h) return { who, held: h, results: [] };
   const qs = await d.collection("push").where("who", "==", who).get();
   const results = [];
+  if (!opts.noInbox) { const ib = await inboxAdd(who, payload, nowMs); payload = { ...payload, iid: ib.iid, badge: ib.badge }; }
   await Promise.all(qs.docs.map(async doc => {
     const s = doc.data().sub || {};
     let host = "";
@@ -140,9 +169,15 @@ async function sendTo(who, payload, opts = {}) {
       const code = e.statusCode || 0;
       results.push({ id: doc.id, status: code, host, error: String(e.body || e.message || "").slice(0, 120) });
       // Gone, or signed up under an old server key: drop it; the phone re-subscribes on its next open.
-      if (code === 404 || code === 410 || /VapidPkHashMismatch|BadJwtToken/.test(String(e.body || ""))) await doc.ref.delete().catch(() => {});
+      if (code === 404 || code === 410 || /VapidPkHashMismatch|BadJwtToken/.test(String(e.body || ""))) { await doc.ref.delete().catch(() => {}); results[results.length - 1].dropped = true; }
     }
   }));
+  const ok = results.some(x => x.status >= 200 && x.status < 300);
+  // Every sign-up for this player is gone: flag it so the app shows "Notifications stopped. Tap to turn them back on."
+  if (!ok && results.length && results.every(x => x.dropped || x.status === "bad-endpoint")) await d.doc("meta/pushstat_" + who).set({ stopped: nowMs }, { merge: true }).catch(() => {});
+  if (ok) await d.doc("meta/pushstat_" + who).set({ stopped: 0, okAt: nowMs }, { merge: true }).catch(() => {});
+  if (!qs.size) await d.doc("meta/pushstat_" + who).set({ stopped: nowMs, none: true }, { merge: true }).catch(() => {});
+  await logPush(who, payload, nowMs, ok);
   return { who, results };
 }
 const delivered = r => r.held ? false : r.results.some(x => x.status >= 200 && x.status < 300);
