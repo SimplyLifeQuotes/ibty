@@ -1130,11 +1130,10 @@ const S_ROUTINE=[
  ["s_body","shower","3. Body wash + shampoo","CeraVe SA Body Wash with your hands or a silicone scrubber, leave it on 1 min. Shampoo every other day. Last 30 sec cool.",0],
  ["s_dry","shower","4. Pat dry","Separate clean face towel. Pat, don't rub. Swap it every 2–3 days.",0],
  ["s_shave","shower","5. Shave (not the mustache)","Vanicream Shave Cream, sharp blade, with the grain. Skip your upper lip while it grows out. Rinse cool.",0],
- ["s_ha","shower","6. Hyaluronic acid","2–3 drops on a still-damp face.",0],
- ["s_vc","shower","7. Vitamin C","3–4 drops. Wait a minute.",1],
- ["s_spf","shower","8. Tinted SPF","CeraVe Hydrating Mineral Sheer Tint SPF 30, shade Light. Moisturizer first if you feel dry. Two finger-lengths: face, ears, neck.",1],
- ["s_eye","shower","9. Eye cream","CeraVe Skin Renewing Eye Cream. Rice-grain amount, tap under the eyes.",0],
- ["s_lip","shower","10. Lip SPF","Vanicream Lip Protectant SPF 30.",0],
+ ["s_vc","shower","6. Vitamin C","3–4 drops. Wait a minute.",1],
+ ["s_spf","shower","7. Tinted SPF","CeraVe Hydrating Mineral Sheer Tint SPF 30, shade Light. Moisturizer first if you feel dry. Two finger-lengths: face, ears, neck.",1],
+ ["s_eye","shower","8. Eye cream","CeraVe Skin Renewing Eye Cream. Rice-grain amount, tap under the eyes.",0],
+ ["s_lip","shower","9. Lip SPF","Vanicream Lip Protectant SPF 30.",0],
  ["s_brush","shower","Brush + tongue scrape","Sensodyne Pronamel, 2 min. Spit, don't rinse.",1],
  ["s_mob","shower","Mobility, 10 min","Flow in Train.",0],
  ["s_scent","shower","Deodorant + cologne","2 sprays.",0],
@@ -1267,7 +1266,7 @@ const G_SHARED=[
  ["Your room",`<ol><li>Blackout curtains or a sleep mask.</li><li>Warm amber bulbs for night.</li><li>HEPA air purifier; window cracked when the weather's nice.</li><li>Clean pillowcase twice a week (silk if you can).</li><li>Phone charging away from the bed.</li></ol>`],
  ["Lymph flow",`<ol><li>Hop lightly for 1 minute.</li><li>10 slow belly breaths.</li><li>Fingertips or gua sha: neck down to the collarbone, then jaw, cheeks, brows outward.</li></ol><p class="mut sm">Takes down morning puffiness for a few hours.</p>`]];
 const G_SILAS=[
- ["Skin: morning, exactly",`<ol><li>Anua Heartleaf foam: pea-size, lather in wet hands, 60 sec on a wet face. Rinse lukewarm.</li><li>Pat dry with your own clean face towel. Don't rub.</li><li>Growing the beard: no shaving. Neckline only, every 3–4 days (see Look → Beard).</li><li>Hyaluronic acid on a still-damp face.</li><li>Vitamin C, 3–4 drops. Wait a minute.</li><li>Moisturizer if you feel dry.</li><li>CeraVe Hydrating Mineral Sheer Tint SPF 30 (Light), two finger-lengths: face, ears, neck.</li><li>CeraVe eye cream, tapped under the eyes, then lip SPF.</li></ol>`],
+ ["Skin: morning, exactly",`<ol><li>Anua Heartleaf foam: pea-size, lather in wet hands, 60 sec on a wet face. Rinse lukewarm.</li><li>Pat dry with your own clean face towel. Don't rub.</li><li>Growing the beard: no shaving. Neckline only, every 3–4 days (see Look → Beard).</li><li>Vitamin C, 3–4 drops. Wait a minute.</li><li>Moisturizer if you feel dry.</li><li>CeraVe Hydrating Mineral Sheer Tint SPF 30 (Light), two finger-lengths: face, ears, neck.</li><li>CeraVe eye cream, tapped under the eyes, then lip SPF.</li></ol>`],
  ["Skin: night, exactly",`<ol><li>Gentle cleanser 60 sec, pat dry.</li><li>Wait until your face is fully dry (about 5 min). Wet skin plus tretinoin stings.</li><li>Tretinoin, pea-size, whole face. Skip the eyes, lips and upper lip (mustache).</li><li>10 min later, barrier cream.</li><li>Mon / Wed / Fri instead: no tretinoin. Mix 3 tanning drops into the barrier cream. Wash your hands.</li><li>Eye cream, tapped under the eyes.</li><li>Lash and brow serum once your face is dry.</li></ol><p class="mut sm">Tretinoin or Differin, never both. Acne can purge for a few weeks, then clears by week 8–12.</p>`],
  ["Tan that looks real",`<ol><li>L'Oréal Sublime Bronze drops, 3 drops in your night cream, 3 nights a week (not on tretinoin nights).</li><li>Build slowly. More drops = darker.</li><li>Blend into your hairline, ears and neck.</li><li>Wash your hands right after.</li><li>It's not sun protection. SPF stays every morning.</li></ol>`],
  ["Teeth",`<ol><li>Sensodyne Pronamel twice a day. Spit, don't rinse.</li><li>Floss at night, scrape your tongue in the morning.</li><li>Mouthwash after lunch, not right after brushing.</li><li>Whitening: 2 weeks on Pronamel first, then strips for the days on the box. Twice a year.</li><li>Check with your dentist first. Stop if it hurts.</li></ol>`],
@@ -1331,7 +1330,6 @@ const BARBER_SILAS="Classic taper, no skin fade. Keep 3–4 inches on top, sciss
 const AZ=s=>"https://www.amazon.com/s?k="+encodeURIComponent(s);
 const PROD_S=[
  ["dc","Anua Heartleaf Quercetinol Pore Deep Cleansing Foam","Your face wash, morning and night. Pea-size is enough","Skin","https://www.ulta.com/search?search=anua%20heartleaf%20quercetinol%20pore%20deep%20cleansing%20foam",1],
- ["ha","The Ordinary Hyaluronic Acid 2% + B5","Fragrance-free","Skin",AZ("The Ordinary Hyaluronic Acid 2% + B5"),0],
  ["vc","Vitamin C serum","Your current one","Skin","",1],
  ["moi","Moisturizer","Your current one","Skin","",1],
  ["spf","CeraVe Hydrating Mineral Sunscreen SPF 30, Sheer Tint (Light)","100% mineral, fragrance-free, non-comedogenic. Pick shade Light","Skin","https://www.cerave.com/sunscreen/face/hydrating-mineral-sunscreen-spf-30-face-sheer-tint-light",0],
@@ -1592,6 +1590,7 @@ function migrateP(p){let ch=false;const r0=p.rv||0;
    for(const [id,after] of [["s_pmeye","s_tan"],["s_stache","s_lash"]])if(!p.routine.some(t=>t.id==id)){const ai=p.routine.findIndex(t=>t.id==after);p.routine.splice(ai<0?p.routine.length:ai+1,0,{...src.find(x=>x.id==id)})}}
   p.rv=Math.max(p.rv||0,14);ch=true}
  if(r0<15){if(p.id=="silas")p.routine=(p.routine||[]).filter(t=>t.id!="s_stamp");p.rv=Math.max(p.rv||0,15);ch=true}
+ if(r0<20){if(p.id=="silas"&&p.routine){p.routine=p.routine.filter(t=>t.id!="s_ha");const nn={s_vc:"6. Vitamin C",s_spf:"7. Tinted SPF",s_eye:"8. Eye cream",s_lip:"9. Lip SPF"};for(const t of p.routine)if(nn[t.id]&&/^\d+\. /.test(t.t))t.t=nn[t.id];if(p.focus)p.focus=p.focus.filter(f=>f.id!="s_ha")}p.rv=Math.max(p.rv||0,20);ch=true}
  if(r0<19){for(const t of p.routine||[])if(/_plan$/.test(t.id)&&/Tasks → Tomorrow/.test(t.n||""))t.n="Add a task → Tomorrow.";p.rv=Math.max(p.rv||0,19);ch=true}
  if(r0<18){if(p.id=="silas"){const S=mkRoutine(S_ROUTINE);for(const id of ["s_cln","s_pmcln"]){const n=S.find(x=>x.id==id),t=(p.routine||[]).find(x=>x.id==id);if(t&&n){t.t=n.t;t.n=n.n}}}p.rv=Math.max(p.rv||0,18);ch=true}
  if(r0<16){if(p.id=="silas"){const n=mkRoutine(S_ROUTINE).find(x=>x.id=="s_lyte"),t=(p.routine||[]).find(x=>x.id=="s_lyte");if(t&&n){t.t=n.t;t.n=n.n;t.ess=true;if(!t.rt)t.rt="13:45"}}p.rv=Math.max(p.rv||0,16);ch=true}
