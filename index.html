@@ -1103,6 +1103,11 @@ html.pvopen{overflow:hidden}
 .iblist{display:flex;flex-direction:column}.ibrow{display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit;padding:10px 2px;min-height:56px}.ibrow .ibt{flex:1}.ibtm{color:var(--mut);font-weight:700}
 .pstop{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;color:var(--ink);font:inherit;background:color-mix(in srgb,var(--warn) 14%,var(--card))!important}.pstop .ic{width:20px;height:20px;color:var(--warn)}
 .pchk .nck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.pchk .nck b{width:22px;color:var(--warn);font-size:16px}.pchk .nck.ok b{color:var(--ok)}.pchk .nck span{display:flex;flex-direction:column}.pchk small{color:var(--mut);margin-top:2px}
+/* partner check-in */
+.pci{display:flex;align-items:center;gap:12px;padding:10px 12px}
+.pci img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+.pci .av2{width:48px;height:48px}
+.pcit{display:flex;flex-direction:column;line-height:1.25}.pcit b{font-size:15px}.pcit small{color:var(--mut);font-size:13px}
 
 /*V22END*/
 </style>
@@ -1162,7 +1167,6 @@ const S_ROUTINE=[
  ["s_mag","night","Magnesium + potassium","Santa Cruz Paleo caps, before bed.",0],
  ["s_pcase","night","Fresh pillowcase","Swap to a clean one tonight. Every 2–3 days keeps oil and bacteria off your face.",0,[3,6]],
  ["s_sheets","night","Wash sheets + pillowcases, hot","Hottest the care label allows, fragrance-free detergent, no softener or dryer sheets. Dry all the way before it goes back on.",1,[0]],
- ["s_plan","night","Plan tomorrow's tasks","Add a task → Tomorrow.",0],
  ["s_wake","night","Set wake time","One tap in Tonight.",1],
  ["s_off","night","Screens off, warm lights","30 min before bed.",1],
  ["s_lights","night","In bed by bedtime","Shown in Tonight.",1]
@@ -1590,12 +1594,13 @@ function migrateP(p){let ch=false;const r0=p.rv||0;
    for(const [id,after] of [["s_pmeye","s_tan"],["s_stache","s_lash"]])if(!p.routine.some(t=>t.id==id)){const ai=p.routine.findIndex(t=>t.id==after);p.routine.splice(ai<0?p.routine.length:ai+1,0,{...src.find(x=>x.id==id)})}}
   p.rv=Math.max(p.rv||0,14);ch=true}
  if(r0<15){if(p.id=="silas")p.routine=(p.routine||[]).filter(t=>t.id!="s_stamp");p.rv=Math.max(p.rv||0,15);ch=true}
+ if(r0<21){if(p.id=="silas"&&p.routine){p.routine=p.routine.filter(t=>t.id!="s_plan");if(p.focus)p.focus=p.focus.filter(f=>f.id!="s_plan")}p.rv=Math.max(p.rv||0,21);ch=true}
  if(r0<20){if(p.id=="silas"&&p.routine){p.routine=p.routine.filter(t=>t.id!="s_ha");const nn={s_vc:"6. Vitamin C",s_spf:"7. Tinted SPF",s_eye:"8. Eye cream",s_lip:"9. Lip SPF"};for(const t of p.routine)if(nn[t.id]&&/^\d+\. /.test(t.t))t.t=nn[t.id];if(p.focus)p.focus=p.focus.filter(f=>f.id!="s_ha")}p.rv=Math.max(p.rv||0,20);ch=true}
  if(r0<19){for(const t of p.routine||[])if(/_plan$/.test(t.id)&&/Tasks → Tomorrow/.test(t.n||""))t.n="Add a task → Tomorrow.";p.rv=Math.max(p.rv||0,19);ch=true}
  if(r0<18){if(p.id=="silas"){const S=mkRoutine(S_ROUTINE);for(const id of ["s_cln","s_pmcln"]){const n=S.find(x=>x.id==id),t=(p.routine||[]).find(x=>x.id==id);if(t&&n){t.t=n.t;t.n=n.n}}}p.rv=Math.max(p.rv||0,18);ch=true}
  if(r0<16){if(p.id=="silas"){const n=mkRoutine(S_ROUTINE).find(x=>x.id=="s_lyte"),t=(p.routine||[]).find(x=>x.id=="s_lyte");if(t&&n){t.t=n.t;t.n=n.n;t.ess=true;if(!t.rt)t.rt="13:45"}}p.rv=Math.max(p.rv||0,16);ch=true}
  if(r0<17){const src=mkRoutine(p.id=="silas"?S_ROUTINE:P_ROUTINE),order=src.filter(t=>t.g=="night").map(t=>t.id);p.routine=p.routine||[];
-   const pl=p.id=="silas"?"s_plan":"p_plan";if(!p.routine.some(t=>t.id==pl)){const wi=p.routine.findIndex(t=>/_wake$/.test(t.id)&&t.g=="night");p.routine.splice(wi<0?p.routine.length:wi,0,{...src.find(t=>t.id==pl)})}
+   const pl=p.id=="silas"?"s_plan":"p_plan";if(p.id!="silas"&&!p.routine.some(t=>t.id==pl)){const wi=p.routine.findIndex(t=>/_wake$/.test(t.id)&&t.g=="night");p.routine.splice(wi<0?p.routine.length:wi,0,{...src.find(t=>t.id==pl)})}
    const night=p.routine.filter(t=>t.g=="night"),rank=new Map();let last=-1;night.forEach((t,i)=>{const r=order.indexOf(t.id);last=r>=0?r:last+0.001;rank.set(t,last)});
    const sorted=[...night].sort((x,y)=>rank.get(x)-rank.get(y));let k=0;p.routine=p.routine.map(t=>t.g=="night"?sorted[k++]:t);
    p.rv=Math.max(p.rv||0,17);ch=true}
@@ -1645,7 +1650,9 @@ const isOpt=(p,t)=>isExtra(p,t)||/optional/i.test(String(t.t||""));
 function sizeOf(p,t){if(isOpt(p,t))return "opt";const tx=String(t.t||"").replace(/^\d+\.\s*/,"");return BIG_RE.test(tx)&&!BIG_NOT.test(tx)?"big":t.ess?"key":"norm"}
 const taskSize=()=>"task";
 const liveTasks=x=>(x.tasks||[]).filter(t=>!t.moved&&!t.dropped);
-function dayScore(p,d){const per=P_(p),x=getDay(p,d),st=(x.min?visibleSteps(p,d,x):stepsFor(p,d)),on=t=>!!(x.done||{})[t.id];let xp=0,dw=0,tw=0;
+const APP_V="v25";
+function dayScore(p,d){if(p!=L.me){const y=L.days[dkey(p,d)];if(y&&y.sc&&y.sc.v==APP_V&&y.sc.d==d)return{xp:y.sc.xp,pct:y.sc.pct,all:!!y.sc.all,dw:0,tw:1,pub:1}}return dayScore0(p,d)}
+function dayScore0(p,d){const per=P_(p),x=getDay(p,d),st=(x.min?visibleSteps(p,d,x):stepsFor(p,d)),on=t=>!!(x.done||{})[t.id];let xp=0,dw=0,tw=0;
  for(const t of st){const z=SZ[sizeOf(p,t)];tw+=z.w;if(on(t)){dw+=z.w;xp+=z.xp}}
  const tk=liveTasks(x);for(const t of tk){const z=SZ[taskSize(t)];tw+=z.w;if(t.done){dw+=z.w;xp+=z.xp}}
  const wGoal=per.water||128,wf=Math.max(0,Math.min(1,(x.water||0)/wGoal));tw+=3;dw+=3*wf;xp+=Math.round(40*wf);
@@ -1724,6 +1731,7 @@ function touch(path){if(path.startsWith("squad/")||path.startsWith("days/"))setT
  dirty.add(path);save();flush()}
 function flush(){clearTimeout(flushT);flushT=setTimeout(async()=>{if(!db)return;for(const path of [...dirty]){if(!mine(path)&&!forced.has(path))continue;dirty.delete(path);forced.delete(path);
  const [col,id]=path.split("/"),data=col=="squad"?L.people[id]:L.days[id];if(!data)continue;
+ if(col=="days"&&data.p==L.me&&data.date){try{const sc=dayScore0(L.me,data.date);data.sc={pct:sc.pct,xp:sc.xp,all:sc.all?1:0,v:APP_V,d:data.date,at:Date.now()}}catch(e){}}
  try{const pay=JSON.parse(JSON.stringify(data));if(pay.ci?.trim){delete pay.ci;await db.doc(path).set(pay,{merge:true})}else await db.doc(path).set(pay);syncState="Synced"}catch(e){syncState="Couldn't sync. Saved on this phone.";dirty.add(path)}}},700)}
 function changeDay(fn,msg){const d=myDay(day());fn(d);recordHist(L.me,d.date);touch("days/"+dkey(L.me,d.date));touch("squad/"+L.me);render();if(msg)toast(msg)}
 function changeMe(fn,msg,undo){const before=JSON.stringify(P_(L.me));fn(P_(L.me));touch("squad/"+L.me);render();if(msg)toast(msg,undo?()=>{L.people[L.me]=JSON.parse(before);touch("squad/"+L.me);render()}:null)}
@@ -2011,6 +2019,8 @@ function prestonNight(d,x){if(L.me!="preston")return "";let h="";const ly=P_("pr
  if(isWorkday("preston",addD(d,1))){const tk=x.truck||{},all=["m1","m2","sh","fr"].every(k=>tk[k]);h+=`<div class="truck ${all?"done":""}"><p class="k">Packed for the truck</p><div class="tchk">${[["m1","Protein meal"],["m2","Protein meal 2"],["sh","Shake"],["fr","Fruit"]].map(([k,l])=>`<label class="mchk ${tk[k]?"on":""}"><input type="checkbox" data-truck="${k}" ${tk[k]?"checked":""}>${l}</label>`).join("")}</div></div>`}
  return h}
 /* Wake check-in, old card style. After the check-in it shrinks to one line. */
+function partnerCi(){const o=other(),d=calDay(),x=getDay(o,d);if(!x.ci)return "";const nm=ME[o].name,late=x.ci.v=="fail";
+ return `<div class="card pci" data-phg="pci">${x.ci.img?`<img src="${esc(x.ci.img)}" alt="${nm}'s check-in" data-ph="ci:${o}|${d}" role="button" tabindex="0" aria-label="Open ${nm}'s check-in photo">`:`<span class="av2" style="background:${ME[o].col}">${nm[0]}</span>`}<span class="pcit"><b>${nm} checked in ${esc(x.ci.t||"")}</b><small>${late?"Photo didn't pass the check":x.ci.dare?"Dare: "+esc(x.ci.dare):"Tap the photo to see it full size"}</small></span></div>`}
 function ciCard(){const d=calDay(),x=getDay(L.me,d),o=other(),on=ME[o].name,n=nowMin(),cam=(lbl,m="")=>`<button class="btn ink" data-a="cistart" data-m="${m}">${lbl}</button>`;
  if(x.ci){const seen=seenBy(L.me,d);if(x.ci.v=="fail")return `<div class="ci late"><div style="flex:1"><p class="k">Wake check-in</p><p class="ci-h big">Photo didn't pass</p><p class="sm" style="margin:0">${esc(x.ci.why||"It doesn't show the dare.")}</p></div>${cam("Retake","re")}</div>`;
   return `<div class="ci1 slim"><span class="cick">${svgI(I.check)}</span><span class="cit">Checked in ${esc(x.ci.t)}<small>${seen?`${on} saw it`:`Sent to ${on}`}${x.ci.v=="checking"?" · checking photo":""}</small></span>${x.ci.img?`<img class="ciimg" src="${esc(x.ci.img)}" alt="" data-ph="ci:${L.me}|${day()}" role="button" tabindex="0" aria-label="Open photo">`:""}<button class="lnk" data-a="cistart" data-m="re">Redo</button></div>`}
@@ -2040,7 +2050,7 @@ const todayPage=()=>{const me=P_(L.me),td=day(),d=td,x=getDay(L.me,d),xp=totalXP
  ${ir&&!ir.done?`<div class="iron"><p class="k">Iron sharpens iron · from ${ME[ir.from].name}</p><p class="big ir-t">${esc(ir.text)}</p><button class="btn sm ink" data-a="irondone">Done</button></div>`:ir?.done?`<div class="iron done"><p class="k">This week's challenge</p><p style="margin:0;font-weight:700">${esc(ir.text)} ✓</p></div>`:""}
  ${!weekPlanned(L.me,planWeek())&&(dow(d)==0||dow(d)==1||(dow(d)==6&&nowMin()>=1020))?`<div class="alert"><p><b>Plan my week.</b> 5 minutes: lift days, people time, a create block, focus 3.</p><button class="btn sm ink" data-a="plan">Plan</button></div>`:""}
  ${fz&&!consDay(L.me,yd)&&(P_(L.me).hist[yd])?`<div class="mintog"><div><b>Yesterday broke your streak</b><small>You have ${fz} streak freeze${fz>1?"s":""} from perfect weeks.</small></div><button class="btn sm go" data-a="freeze">Use one</button></div>`:""}
- ${ciCard()}
+ ${ciCard()}${partnerCi()}
  <div class="card water ${wp>=100?"gold":""}"><div class="jug"><i style="height:${wp}%"></i><b>${wp}%</b></div><div><p class="k">Water</p><p class="wnum">${x.water} <span class="mut" style="font-size:17px">/ ${wGoal} oz</span></p><div class="wbtns"><button class="btn sm go" data-a="water" data-v="${btl}">${btl==64?"+ ½ gallon":"+ Owala"}</button><button class="btn sm" data-a="water" data-v="16">+16</button><button class="btn sm ghost" data-a="water" data-v="-16" aria-label="Remove 16 ounces">−16</button></div></div></div>
  <button class="gym ${x.trained?"gold":""}" data-go="train"><span class="t"><span class="k">${wk=="Rest"?"Recovery":"Lift"}${wk!="Rest"&&lt?" · "+t12(lt):""} · ${lw.done}/${lw.planned} this week</span><span class="w big">${x.trained&&x.workout?esc(x.workout=="Rest"?"Rest day":x.workout):wk=="Rest"?"Rest day":esc(wk)}</span></span><span class="go2">${x.trained?"✓ Done":"Start"}</span></button>
  ${weighCard(L.me,d)}
@@ -2228,7 +2238,7 @@ function sharedPhotos(){const A=Object.values(SP||{});if(!A.length)return "";con
 /* ===== v22 Squad ===== */
 const PL=["silas","preston"],IRON_CH=["Phone-free after 9 PM","10k steps every day","Call someone you've been avoiding","No sugar Mon–Thu","Read 50 pages","Cold plunge 3 days","In bed by 10:30 all week","Gallon every day","No fast food this week","Wake up before 7 every day","Post 3 times this week","Pray before every meal"];
 function pctOn(p,d){const td=calDay();if(d>td)return null;return d==td?dayScore(p,d).pct:((P_(p).hist[d]||[])[1]||0)}
-function avatar(p,big){const cx=getDay(p,calDay());return `<span class="av2 ${big?"big":""}" style="--pc:${ME[p].col}">${cx.ci?.img&&cx.ci.v!="fail"?`<img src="${esc(cx.ci.img)}" alt="" data-ph="ci:${p}|${calDay()}" role="button" tabindex="0" aria-label="Open photo">`:ME[p].name[0]}</span>`}
+function avatar(p,big){const cx=getDay(p,calDay());return `<span class="av2 ${big?"big":""}" style="--pc:${ME[p].col}">${cx.ci?.img?`<img src="${esc(cx.ci.img)}" alt="" data-ph="ci:${p}|${calDay()}" role="button" tabindex="0" aria-label="Open photo">`:ME[p].name[0]}</span>`}
 function pingLine(){const o=other(),x=getDay(o,calDay()),sc=dayScore(o,calDay()),nm=ME[o].name,cls=ME[o].cls;
  const t=sc.pct>=100?`${nm} just hit 100%`:sc.pct>=80?`${nm} just hit 80%`:x.trained&&x.workout!="Rest"?`${nm} just finished the lift`:x.ci?`${nm} checked in at ${x.ci.t}`:(x.water||Object.keys(x.done||{}).length)?`${nm} is at ${sc.pct}% today`:`${nm} hasn't started today`;
  return `<p class="ping ${cls}"><i class="pdot"></i>${esc(t)}</p>`}
@@ -2284,7 +2294,8 @@ const squadPage=()=>{const t=day(),m=sunday(calDay()),o=other(),pa=dayScore("sil
  const duel=(lbl,x,y)=>{const s=x+y||1;return `<div class="hh"><div class="lbl"><span style="color:var(--sil)">${x}</span><span>${lbl}</span><span style="color:var(--pre)">${y}</span></div><div class="bars"><i style="width:${x/s*100}%;background:var(--sil)"></i><i style="width:${y/s*100}%;background:var(--pre)"></i></div></div>`};
  const prs=p=>Object.entries(P_(p).prs||{}).sort((a,b)=>b[1].e-a[1].e).slice(0,6);
  const sent=ironFor(o),got=ironFor(L.me);
- return `<h1 style="font-size:56px;margin:14px 0 2px">Squad</h1>${pingLine()}
+ const ox=L.days[dkey(o,calDay())],stale=ox&&Object.keys(ox.done||{}).length&&(!ox.sc||ox.sc.v!=APP_V);
+ return `<h1 style="font-size:56px;margin:14px 0 2px">Squad</h1>${pingLine()}${stale?`<div class="alert hint"><p><b>${ME[o].name}'s app is out of date</b>, so his % may look off. Have him swipe the app closed and open it again.</p></div>`:""}
  <div class="vs">${vsCard("silas",lead=="silas")}<span class="vsb" aria-hidden="true">VS</span>${vsCard("preston",lead=="preston")}</div>
  ${betCard()}
  <h2>The race</h2><div class="card race" id="race">${raceInner()}</div>
@@ -2953,6 +2964,7 @@ document.addEventListener("submit",async e=>{const f=e.target;if(f.id=="vform")r
  if(f.id=="fitform"){const n=v("name");if(!n)return;if(!ui.pick.size)return toast("Pick at least one piece");const p2=[...ui.pick],ed=ui.editFit;closeSheet();return changeMe(p=>{p.fits??=[];const x=ed&&p.fits.find(x=>x.id==ed);if(x){x.name=n;x.pieces=p2}else p.fits.push({id:uid(),name:n,pieces:p2})},ed?"Outfit updated":"Outfit saved")}});
 $("#timer").onclick=()=>{clearInterval(timerT);$("#timer").classList.remove("on")};
 function dayFlip(){if(day()==lastDay)return false;const was=lastDay;lastDay=day();try{if(L?.me)recordHist(L.me,was)}catch(e){}if(!ui.pd||ui.pd==was)ui.pd=day();if(!ui.sd||ui.sd==was)ui.sd=day();subAll();render();return true}
+setInterval(()=>{if(!L?.me)return;const k=dkey(L.me,calDay()),x=L.days[k];if(!x)return;const sc=dayScore0(L.me,calDay());if(!x.sc||x.sc.pct!=sc.pct||x.sc.xp!=sc.xp||x.sc.v!=APP_V)touch("days/"+k)},180000);
 let lastWD="";setInterval(()=>{const c=$("#clock");if(c)c.textContent=clock();if(!dayFlip()){const w=wakeDay();if(lastWD&&w!=lastWD)soft();lastWD=w}else lastWD=wakeDay()},10000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(!dayFlip())soft()}});
 
@@ -3313,7 +3325,10 @@ async function startFirebase(){if(!HOSTED)return null;let cfg=null;
   window.firebase.initializeApp(cfg);const u=await window.firebase.auth().signInAnonymously();FB_UID=u?.user?.uid||"";return window.firebase.firestore()}catch(e){syncState="Couldn't reach Firebase. Saved on this phone.";return null}}
 /* installable app: manifest, icon and offline cache, only on the hosted copy */
 if(HOSTED){try{const h=document.head,ln=(r,hr)=>{const l=document.createElement("link");l.rel=r;l.href=hr;h.appendChild(l)};ln("manifest","manifest.webmanifest");ln("apple-touch-icon","icon-180.png");
- if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}catch(e){}}
+ if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  /* Stay current: check for a new version whenever the app comes back, and reload once when it takes over. */
+  const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl&&!document.querySelector("#sheet.open input:focus,textarea:focus")){rl=true;location.reload()}});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{})})}}catch(e){}}
 
 /* ========== Iron sharpens iron ========== */
 async function sendIron(text){const o=other(),k=sunday(calDay())+"_"+o,doc={id:k,from:L.me,to:o,text,done:false,at:Date.now(),pushed:false};L.iron[k]=doc;save();render();if(db){try{await db.doc("iron/"+k).set(doc);pushNow("iron",k)}catch(e){toast("Couldn't send it: "+(e.code||e.message));return}}toast("Sent to "+ME[o].name)}
@@ -3372,7 +3387,7 @@ async function enablePush(){let step="";try{
  if(!pushOK())return toast(isIOS()&&!standalone()?"Add to Home Screen first: Share → Add to Home Screen, then open it from the icon.":"This browser can't do notifications");
  if(!db)return toast("Enter your squad code first");
  if(!PUSH_URL)return toast("The notification server isn't connected yet");
- step="asking for permission";const p=await Notification.requestPermission();pstate.perm=p;if(p!="granted"){soft();return toast(p=="denied"?"Notifications are blocked. iPhone: Settings → Notifications → I'm Better Than You → Allow.":"Permission wasn't given")}
+ step="asking for permission";const p=await Notification.requestPermission();pstate.perm=p;if(p=="granted"){L.local.pushOnce=1;save()}if(p!="granted"){soft();return toast(p=="denied"?"Notifications are blocked. iPhone: Settings → Notifications → I'm Better Than You → Allow.":"Permission wasn't given")}
  step="subscribing this phone";const r=await navigator.serviceWorker.ready;const sub=await subscribe(r);pstate.sub=true;
  step="saving this phone";pstate.saved=await savedSub(sub);if(!pstate.saved)throw new Error(pstate.err||"save failed");
  step="sending a test";const j=await api("/api/test",{who:L.me});const ok=(j.out?.[0]?.results||[]).some(x=>x.status>=200&&x.status<300);pushPlan(1);soft();
@@ -3420,7 +3435,7 @@ function pushPlan(force){if(!db||!L.me)return;clearTimeout(pushPlan.t);pushPlan.
 const pushRemind=pushPlan;
 function notifBanner(){if(!HOSTED||!L.me)return "";const perm="Notification" in window?Notification.permission:"";
  if(isIOS()&&!standalone())return L.local.hintA2HS?"":`<div class="alert hint"><p>Add to Home Screen to get notifications.</p><button class="x2" data-a="hintoff" aria-label="Dismiss">×</button></div>`;
- if(!pushOK()||perm=="denied")return "";if(perm=="granted"&&L.local.pushId&&pstate.sub!==false)return "";
+ if(!pushOK()||perm=="denied")return "";if(L.local.pushOnce||(perm=="granted"&&L.local.pushId))return "";
  return `<div class="alert pushask"><p><b>Turn on notifications</b> for ${ME[other()].name}'s messages and your reminders.</p><button class="btn sm ink" data-a="pushon">Turn on</button></div>`}
 async function checkServer(){if(!PUSH_URL){pstate.server=false;return}try{const r=await fetch(PUSH_URL+"/api/vapid");pstate.server=r.ok}catch(e){pstate.server=false}}
 function dailyLogHtml(){if(db&&!dailyLogHtml.at||Date.now()-(dailyLogHtml.at||0)>60000){dailyLogHtml.at=Date.now();db?.doc("nudgelog/"+L.me+"_"+calDay()).get().then(s=>{const v=s.exists?s.data():{};const old=JSON.stringify(dailyLogHtml.v||null);dailyLogHtml.v=v;if(old!=JSON.stringify(v))soft()}).catch(()=>{})}
