@@ -119,7 +119,7 @@ const APP_URL = "https://simplylifequotes.github.io/ibty/";
 function pushBody(payload) {
   const url = payload.url || "./", tag = payload.tag || payload.type;
   let nav = APP_URL; try { nav = new URL(url, APP_URL).href; } catch (e) {}
-  const n = { title: payload.title || "I'm Better Than You", body: payload.body || "", navigate: nav, tag: tag ? "ibty-" + tag : undefined, lang: "en-US", dir: "ltr" };
+  const n = { title: payload.title || "Iron Sharpens Iron", body: payload.body || "", navigate: nav, tag: tag ? "ibty-" + tag : undefined, lang: "en-US", dir: "ltr" };
   if (payload.badge != null) n.app_badge = String(payload.badge);
   // Always a visible notification (iPhone revokes push for silent ones). Small payload.
   return JSON.stringify({ web_push: 8030, notification: n, title: payload.title, body: payload.body, tag, url, iid: payload.iid, badge: payload.badge });

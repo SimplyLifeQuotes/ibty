@@ -1,4 +1,4 @@
-# I'm Better Than You (IBTY)
+# Iron Sharpens Iron
 
 A two-player habit tracker for Silas and Preston. Live at https://simplylifequotes.github.io/ibty/
 

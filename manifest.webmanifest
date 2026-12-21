@@ -1,15 +1,28 @@
 {
-  "name": "I'm Better Than You",
-  "short_name": "IBTY",
-  "description": "Two-player self-improvement tracker.",
+  "name": "Iron Sharpens Iron",
+  "short_name": "Iron Sharpens Iron",
+  "description": "Two-player accountability tracker. Iron sharpens iron.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0E0E10",
   "theme_color": "#0E0E10",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
