@@ -1109,6 +1109,7 @@ html.pvopen{overflow:hidden}
 .pci .av2{width:48px;height:48px}
 .pcit{display:flex;flex-direction:column;line-height:1.25}.pcit b{font-size:15px}.pcit small{color:var(--mut);font-size:13px}
 
+.osync{margin:-6px 0 12px;font-size:12.5px;color:var(--mut);font-weight:600}.osync.bad{color:var(--warn)}
 /*V22END*/
 </style>
 <script>
@@ -1650,8 +1651,9 @@ const isOpt=(p,t)=>isExtra(p,t)||/optional/i.test(String(t.t||""));
 function sizeOf(p,t){if(isOpt(p,t))return "opt";const tx=String(t.t||"").replace(/^\d+\.\s*/,"");return BIG_RE.test(tx)&&!BIG_NOT.test(tx)?"big":t.ess?"key":"norm"}
 const taskSize=()=>"task";
 const liveTasks=x=>(x.tasks||[]).filter(t=>!t.moved&&!t.dropped);
-const APP_V="v25";
-function dayScore(p,d){if(p!=L.me){const y=L.days[dkey(p,d)];if(y&&y.sc&&y.sc.v==APP_V&&y.sc.d==d)return{xp:y.sc.xp,pct:y.sc.pct,all:!!y.sc.all,dw:0,tw:1,pub:1}}return dayScore0(p,d)}
+const APP_V="v26";let OREM=null;
+function pubScore(p,d){if(p==L.me)return null;const y=L.days[dkey(p,d)],a=y&&y.sc&&y.sc.v==APP_V&&y.sc.d==d?y.sc:null,lv=OREM&&OREM.who==p&&OREM.live&&OREM.live.v==APP_V&&OREM.live.d==d?{pct:OREM.live.pct,xp:OREM.live.xp,all:OREM.live.all,at:OREM.at||0}:null;if(a&&lv)return (lv.at||0)>(a.at||0)?lv:a;return a||lv}
+function dayScore(p,d){const ps=pubScore(p,d);if(ps)return{xp:ps.xp||0,pct:ps.pct||0,all:!!ps.all,dw:0,tw:1,pub:1};return dayScore0(p,d)}
 function dayScore0(p,d){const per=P_(p),x=getDay(p,d),st=(x.min?visibleSteps(p,d,x):stepsFor(p,d)),on=t=>!!(x.done||{})[t.id];let xp=0,dw=0,tw=0;
  for(const t of st){const z=SZ[sizeOf(p,t)];tw+=z.w;if(on(t)){dw+=z.w;xp+=z.xp}}
  const tk=liveTasks(x);for(const t of tk){const z=SZ[taskSize(t)];tw+=z.w;if(t.done){dw+=z.w;xp+=z.xp}}
@@ -1726,13 +1728,14 @@ function sub(path){if(!db||subs[path])return;try{subs[path]=db.doc(path).onSnaps
 function subAll(){if(!db||!L.me)return;subMsgs();for(const p of ["silas","preston"])sub("squad/"+p);
  if(!subs.days&&HOSTED&&!L.local.backfill){db.collection("days").get().then(qs=>{for(const d of qs.docs){const r=JSON.parse(JSON.stringify(d.data()));if(r?.p&&r?.date)mergeDay(dkey(r.p,r.date),r)}L.local.backfill=Date.now();save();soft()}).catch(()=>{})}
  if(!subs.days){try{subs.days=(HOSTED?db.collection("days").where("date",">=",addD(day(),-45)):db.collection("days")).onSnapshot(qs=>{for(const d of qs.docs){const r=JSON.parse(JSON.stringify(d.data()));if(!r?.p||!r?.date)continue;const id=dkey(r.p,r.date);if(mergeDay(id,r)&&r.p==L.me){dirty.add("days/"+id)}}flush();{const from=P_(L.me)?.xp23||calDay();for(const k in L.days){const x=L.days[k];if(x.p==L.me&&x.date>=from)recordHist(L.me,x.date)}}save();soft()},()=>{})}catch(e){}}
- subIron();subPhotos();subShared();subInbox();if(!subs.nudges){try{subs.nudges=db.collection("nudges").where("to","==",L.me).onSnapshot(qs=>{L.nudges=qs.docs.map(d=>({...d.data(),id:d.data().id||d.id}));save();soft()},()=>{})}catch(e){}}}
+ for(const f of [subIron,subPhotos,subShared,subInbox,subOther])try{f()}catch(e){console.warn(e)}if(!subs.nudges){try{subs.nudges=db.collection("nudges").where("to","==",L.me).onSnapshot(qs=>{L.nudges=qs.docs.map(d=>({...d.data(),id:d.data().id||d.id}));save();soft()},()=>{})}catch(e){}}}
 function touch(path){if(path.startsWith("squad/")||path.startsWith("days/"))setTimeout(()=>pushPlan(),0);if(path.startsWith("squad/"))L.people[path.slice(6)].updatedAt=Date.now();else{const k=path.slice(5);if(L.days[k])L.days[k].updatedAt=Date.now()}
  dirty.add(path);save();flush()}
 function flush(){clearTimeout(flushT);flushT=setTimeout(async()=>{if(!db)return;for(const path of [...dirty]){if(!mine(path)&&!forced.has(path))continue;dirty.delete(path);forced.delete(path);
  const [col,id]=path.split("/"),data=col=="squad"?L.people[id]:L.days[id];if(!data)continue;
+ if(col=="days"&&data.wlog&&Array.isArray(data.wlog.ex)&&data.wlog.ex.some(Array.isArray))data.wlog.ex=data.wlog.ex.map(e=>Array.isArray(e)?{n:e[0],s:e[1]||[]}:e);
  if(col=="days"&&data.p==L.me&&data.date){try{const sc=dayScore0(L.me,data.date);data.sc={pct:sc.pct,xp:sc.xp,all:sc.all?1:0,v:APP_V,d:data.date,at:Date.now()}}catch(e){}}
- try{const pay=JSON.parse(JSON.stringify(data));if(pay.ci?.trim){delete pay.ci;await db.doc(path).set(pay,{merge:true})}else await db.doc(path).set(pay);syncState="Synced"}catch(e){syncState="Couldn't sync. Saved on this phone.";dirty.add(path)}}},700)}
+ try{const pay=JSON.parse(JSON.stringify(data));if(pay.ci?.trim){delete pay.ci;await db.doc(path).set(pay,{merge:true})}else await db.doc(path).set(pay);syncState="Synced";if(L.local.syncErr&&L.local.syncErrPath==path){L.local.syncErr="";L.local.syncErrPath=""}}catch(e){syncState="Couldn't sync. Saved on this phone.";L.local.syncErr=(path+": "+(e.code||"")+" "+(e.message||e)).slice(0,160);L.local.syncErrPath=path;dirty.add(path);pushPlan(1)}}},700)}
 function changeDay(fn,msg){const d=myDay(day());fn(d);recordHist(L.me,d.date);touch("days/"+dkey(L.me,d.date));touch("squad/"+L.me);render();if(msg)toast(msg)}
 function changeMe(fn,msg,undo){const before=JSON.stringify(P_(L.me));fn(P_(L.me));touch("squad/"+L.me);render();if(msg)toast(msg,undo?()=>{L.people[L.me]=JSON.parse(before);touch("squad/"+L.me);render()}:null)}
 
@@ -2086,7 +2089,7 @@ function jCard(p,d){const x=getDay(p,d),h=P_(p).hist[d]||[],sc=d==calDay()?daySc
  let secs="";
  const tk=(x.tasks||[]).filter(t=>!t.dropped);if(tk.length){const dn=tk.filter(t=>t.done).length,xp=tk.filter(t=>t.done&&!t.moved).reduce((a,t)=>a+SZ[taskSize(t)].xp,0);secs+=jSec(I.check,`Your tasks · ${dn} of ${tk.length} done`,xp,`<ul class="jtasks">${tk.map(t=>`<li class="${t.done?"on":""}"><i>${t.done?"✓":"○"}</i><span>${esc(t.text)}${t.moved?` <small>moved</small>`:""}</span>${t.time?`<small>${t12(t.time)}</small>`:""}</li>`).join("")}</ul>`)}
  const st=stepsFor(p,d).filter(t=>(x.done||{})[t.id]&&sizeOf(p,t)=="big");if(st.length)secs+=jSec(I.bolt,"Big moves",st.length*40,`<ul class="jlist">${st.map(t=>`<li>${esc(String(t.t).replace(/^\d+\.\s*/,""))}</li>`).join("")}</ul>`);
- const wl=x.wlog||(Object.values(x.sets||{}).some(a=>a.length)?{name:x.workout||"Workout",ex:Object.entries(x.sets).filter(([n,a])=>a.length),prs:[]}:null);
+ const wl0=x.wlog,wl=(wl0?{...wl0,ex:(wl0.ex||[]).map(e=>Array.isArray(e)?e:[e.n,e.s||[]])}:null)||(Object.values(x.sets||{}).some(a=>a.length)?{name:x.workout||"Workout",ex:Object.entries(x.sets).filter(([n,a])=>a.length),prs:[]}:null);
  if(wl&&wl.name!="Rest"){const ex=wl.ex||[],sets=ex.reduce((a,[n,b])=>a+b.length,0),vol=Math.round(ex.reduce((a,[n,b])=>a+b.reduce((c,s)=>c+(+s.w||0)*(+s.r||0),0),0)),prs=wl.prs||[];
   secs+=jSec(I.dumb,esc(wl.name),x.wlog?25+15*Math.min(2,prs.length):0,`<div class="jex">${ex.map(([n,b])=>`<div class="jexr"><span>${esc(n)}${prs.includes(n)?` <i class="prb">PR</i>`:""}</span><span>${b.map(s=>(s.w?s.w+"×":"")+s.r).join(" · ")}</span></div>`).join("")}</div><p class="jfoot">${sets} set${sets==1?"":"s"} · ${vol.toLocaleString()} lb moved${prs.length?` · ${prs.length} PR${prs.length>1?"s":""}`:""}</p>`)}
  const sk=SJ.loaded?SJ.mine().filter(e=>e.date==d):[],cut=(P_(p).cuts||[]).filter(c=>c.d==d);let ph="";
@@ -2232,6 +2235,9 @@ function bigMoves(){const ym=day().slice(0,7),A=(L.shared?.goals||[]).filter(g=>
  return `<section class="wb"><p class="k">${fd(day(),{month:"long"})} · both of you</p><h2 class="wbh">Big moves this month.</h2>${A.map(g=>`<label class="wbi ${g.done?"done":""}"><input type="checkbox" class="ck" data-sg="${esc(g.id)}" ${g.done?"checked":""}><span>${esc(g.t)} <small style="opacity:.6">· ${ME[g.by]?.name||""}</small></span><button class="x2" data-a="sgdel" data-id="${esc(g.id)}" aria-label="Remove">×</button></label>`).join("")||'<p style="opacity:.6">2–4 things that would make this month huge for both of you.</p>'}
  <form id="sgadd" class="add"><input name="t" placeholder="Add a shared goal" aria-label="Shared goal" required><button class="btn ink">Add</button></form></section>`}
 async function sharedSet(fn){L.shared??={goals:[]};fn(L.shared);L.shared.updatedAt=Date.now();save();render();if(db)try{await db.doc("squad/shared").set(L.shared)}catch(e){toast("Couldn't sync: "+(e.code||e.message))}}
+/* Shared photos (skin shares etc.). Big full-size copies have no "o" field, so they're never downloaded here. */
+function subPhotos(){if(!db||subs.photos)return;try{subs.photos=db.collection("photos").where("o",">",0).onSnapshot(qs=>{for(const k in SP)delete SP[k];for(const d of qs.docs){const v=d.data();if(v&&v.kind!="big")SP[d.id]={...v,id:d.id}}soft()},()=>{})}catch(e){}}
+function subOther(){if(!db||!L.me||subs.orem)return;try{subs.orem=db.doc("remind/"+other()).onSnapshot(s=>{OREM=s.exists?s.data():null;soft()},()=>{})}catch(e){}}
 function subShared(){if(!db||subs.shared)return;try{subs.shared=db.doc("squad/shared").onSnapshot(s=>{if(!s.exists){const mine2=(P_(L.me).monthly||{})[day().slice(0,7)]||[];if(mine2.length)sharedSet(S=>{for(const g of mine2)if(!S.goals.some(x=>x.id==g.id))S.goals.push({id:g.id,t:g.t,done:!!g.done,by:L.me,ym:day().slice(0,7)})});return}const r=s.data();if((r.updatedAt||0)>=(L.shared?.updatedAt||0)){L.shared=r;save();soft()}},()=>{})}catch(e){}}
 function sharedPhotos(){const A=Object.values(SP||{});if(!A.length)return "";const by=p=>A.filter(x=>x.who==p).sort((a,b)=>(b.o??b.at)-(a.o??a.at)).slice(0,6);
  return `<h2>Progress photos</h2><div class="card">${["silas","preston"].map(p=>`<p class="nm2" style="color:${ME[p].col}">${ME[p].name}</p><div class="pics sm">${by(p).map(x=>`<button data-a="spopen" data-id="${esc(x.id)}" aria-label="${ME[p].name} ${x.kind} photo"><img src="${esc(x.img)}" alt=""></button>`).join("")||'<p class="mut sm">Nothing shared yet.</p>'}</div>`).join("")}</div>`}
@@ -2294,8 +2300,8 @@ const squadPage=()=>{const t=day(),m=sunday(calDay()),o=other(),pa=dayScore("sil
  const duel=(lbl,x,y)=>{const s=x+y||1;return `<div class="hh"><div class="lbl"><span style="color:var(--sil)">${x}</span><span>${lbl}</span><span style="color:var(--pre)">${y}</span></div><div class="bars"><i style="width:${x/s*100}%;background:var(--sil)"></i><i style="width:${y/s*100}%;background:var(--pre)"></i></div></div>`};
  const prs=p=>Object.entries(P_(p).prs||{}).sort((a,b)=>b[1].e-a[1].e).slice(0,6);
  const sent=ironFor(o),got=ironFor(L.me);
- const ox=L.days[dkey(o,calDay())],stale=ox&&Object.keys(ox.done||{}).length&&(!ox.sc||ox.sc.v!=APP_V);
- return `<h1 style="font-size:56px;margin:14px 0 2px">Squad</h1>${pingLine()}${stale?`<div class="alert hint"><p><b>${ME[o].name}'s app is out of date</b>, so his % may look off. Have him swipe the app closed and open it again.</p></div>`:""}
+ const lv=OREM?.live,ago=OREM?.at?Math.round((Date.now()-OREM.at)/60000):null,ov=lv?.v||"old",stale=ov!=APP_V;
+ return `<h1 style="font-size:56px;margin:14px 0 2px">Squad</h1>${pingLine()}<p class="osync ${stale||lv?.syncErr?"bad":""}">${ME[o].name}'s app: <b>${ov}</b>${ago!=null?` · synced ${ago<1?"just now":ago<60?ago+" min ago":Math.round(ago/60)+"h ago"}`:" · hasn't synced yet"}${stale?` · needs ${APP_V}: swipe the app closed and reopen it`:""}${lv?.syncErr?` · his phone can't save: ${esc(lv.syncErr)}`:""}</p>${L.local.syncErr?`<p class="osync bad">This phone couldn't save: ${esc(L.local.syncErr)}</p>`:""}
  <div class="vs">${vsCard("silas",lead=="silas")}<span class="vsb" aria-hidden="true">VS</span>${vsCard("preston",lead=="preston")}</div>
  ${betCard()}
  <h2>The race</h2><div class="card race" id="race">${raceInner()}</div>
@@ -2887,7 +2893,7 @@ const A={
   const k=workoutToday(L.me,d),pr=P_(L.me).prs||{};
   const dr=(L.local.wd||{})[d]||{};for(const n in dr){const q=dr[n];if(q&&q.dirty&&+q.r>0){changeDayAt(d,x=>{x.sets??={};(x.sets[n]??=[]).push({w:+q.w||0,r:+q.r,t:Date.now()})});const prev=pr[n],ee=e1(+q.w||0,+q.r);if(!prev||ee>prev.e)changeMe(p=>{(p.prs??={})[n]={w:+q.w||0,r:+q.r,e:ee,d}})}}if(L.local.wd)delete L.local.wd[d];
   changeDayAt(d,x=>{const ex=Object.entries(x.sets||{}).filter(([n,a])=>a.length);x.trained=1;x.workout=k;
-   x.wlog={name:k,ex:ex.map(([n,a])=>[n,a.map(s=>({w:s.w,r:s.r}))]),sets:ex.reduce((a,[n,b])=>a+b.length,0),vol:Math.round(ex.reduce((a,[n,b])=>a+b.reduce((c,s)=>c+(+s.w||0)*(+s.r||0),0),0)),prs:ex.map(([n])=>n).filter(n=>pr[n]?.d==d),at:Date.now()}});
+   x.wlog={name:k,ex:ex.map(([n,a])=>({n,s:a.map(s=>({w:s.w,r:s.r}))})),sets:ex.reduce((a,[n,b])=>a+b.length,0),vol:Math.round(ex.reduce((a,[n,b])=>a+b.reduce((c,s)=>c+(+s.w||0)*(+s.r||0),0),0)),prs:ex.map(([n])=>n).filter(n=>pr[n]?.d==d),at:Date.now()}});
   const lid=L.me=="silas"?"s_lift":"p_lift";if(getDay(L.me,d).done?.[lid])toast(k=="Rest"?"Rest day logged":"Workout saved · +25 XP");else toast(k=="Rest"?"Rest day logged. Tick Workout on Today?":"Workout saved. Tick Workout on Today?",()=>changeDayAt(d,x=>{x.done[lid]=1}),"Tick it");if(k!="Rest")confetti()},
  goal(D){goalSheet(D.id)},goaladd(){goalForm(null)},goaledit(D){goalForm(P_(L.me).goals.find(g=>g.id==D.id))},
  async goaldel(D){if(!await confirmIt("Delete this goal?","Delete"))return;changeMe(p=>{p.goals=p.goals.filter(g=>g.id!=D.id)},"Goal deleted",1)},
@@ -2965,6 +2971,8 @@ document.addEventListener("submit",async e=>{const f=e.target;if(f.id=="vform")r
 $("#timer").onclick=()=>{clearInterval(timerT);$("#timer").classList.remove("on")};
 function dayFlip(){if(day()==lastDay)return false;const was=lastDay;lastDay=day();try{if(L?.me)recordHist(L.me,was)}catch(e){}if(!ui.pd||ui.pd==was)ui.pd=day();if(!ui.sd||ui.sd==was)ui.sd=day();subAll();render();return true}
 setInterval(()=>{if(!L?.me)return;const k=dkey(L.me,calDay()),x=L.days[k];if(!x)return;const sc=dayScore0(L.me,calDay());if(!x.sc||x.sc.pct!=sc.pct||x.sc.xp!=sc.xp||x.sc.v!=APP_V)touch("days/"+k)},180000);
+function publishNow(){if(!L?.me||!db)return;for(const k in L.days){const x=L.days[k];if(x.p==L.me&&x.wlog&&Array.isArray(x.wlog.ex)&&x.wlog.ex.some(Array.isArray))touch("days/"+k)}const k=dkey(L.me,calDay());if(L.days[k])touch("days/"+k);pushPlan(1)}
+setTimeout(publishNow,2500);document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")setTimeout(publishNow,1200)});
 let lastWD="";setInterval(()=>{const c=$("#clock");if(c)c.textContent=clock();if(!dayFlip()){const w=wakeDay();if(lastWD&&w!=lastWD)soft();lastWD=w}else lastWD=wakeDay()},10000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(!dayFlip())soft()}});
 
@@ -3424,14 +3432,14 @@ function reminderItems(){const p=L.me,per=P_(p),td=day(),out=[],add=(id,date,tim
 /* Publish this phone's reminders and preferences to remind/{me}. */
 /* A small snapshot of today the server uses to write daily pushes. */
 function liveData(){const p=L.me,o=p=="silas"?"preston":"silas",d=calDay(),x=getDay(p,d),per=P_(p),st=stepsFor(p,d),on=t=>{const a=autoDone(p,t,x,d);return a?a.on:!!(x.done||{})[t.id]};
- let sc={pct:0};try{sc=dayScore(p,d)}catch(e){}let os=0;try{os=dayScore(o,d).pct}catch(e){}
+ let sc={pct:0};try{sc=dayScore0(p,d)}catch(e){}let os=0;try{os=dayScore(o,d).pct}catch(e){}
  const lift=workoutToday(p,d),night=st.filter(t=>t.g=="night"&&!on(t)).map(t=>String(t.t).replace(/^\d+\.\s*/,"").slice(0,40)),
   tasks=(x.tasks||[]).filter(t=>!t.done&&!t.moved).map(t=>String(t.text).slice(0,40)),stepsT=st.find(t=>/_steps$/.test(t.id)),v=verseOf(d),tmr=getDay(p,addD(d,1));
  let bed=null;try{if(tmr.wake||tmr.bedPlan){const b=bedOf(tmr);bed=b}}catch(e){}
  const keyOpen={},keyNames={};for(const g of ["wake","day","night"]){const o=st.filter(t=>t.g==g&&!on(t)&&(t.ess||sizeOf(p,t)=="big"));keyOpen[g]=o.length;keyNames[g]=o.slice(0,3).map(t=>String(t.t).replace(/^\d+\.\s*/,"").slice(0,30)).join(" · ")}
- return{keyOpen,keyNames,co:!!(x.rate||(x.grat||[]).some(Boolean)),d,pct:sc.pct||0,water:x.water||0,wgoal:per.water||128,lift:lift=="Rest"?"":lift,trained:!!x.trained,tasks:tasks.slice(0,6),taskN:tasks.length,night,stepsLeft:!!(stepsT&&!on(stepsT)),verse:v?v[0]:"",streak:streak(p),other:os,wake:x.wake||"",bed}}
+ return{v:APP_V,xp:sc.xp||0,all:sc.all?1:0,sync:syncState,syncErr:L.local.syncErr||"",keyOpen,keyNames,co:!!(x.rate||(x.grat||[]).some(Boolean)),d,pct:sc.pct||0,water:x.water||0,wgoal:per.water||128,lift:lift=="Rest"?"":lift,trained:!!x.trained,tasks:tasks.slice(0,6),taskN:tasks.length,night,stepsLeft:!!(stepsT&&!on(stepsT)),verse:v?v[0]:"",streak:streak(p),other:os,wake:x.wake||"",bed}}
 function pushPlan(force){if(!db||!L.me)return;clearTimeout(pushPlan.t);pushPlan.t=setTimeout(()=>{const items=reminderItems(),pr=prefsOf();let live=null;try{live=liveData()}catch(e){}const k=JSON.stringify([items,pr,live]);if(!force&&pushPlan.k==k)return;pushPlan.k=k;
- db.doc("remind/"+L.me).set({who:L.me,items,prefs:{off:pr.off||{},quiet:pr.quiet||{},present:pr.present||0,meals:pr.meals||{},daily:{on:pr.daily?.on!==0,max:+pr.daily?.max||6}},live,at:Date.now()}).catch(()=>{})},force?50:2500)}
+ db.doc("remind/"+L.me).set({who:L.me,items,prefs:{off:pr.off||{},quiet:pr.quiet||{},present:pr.present||0,meals:pr.meals||{},daily:{on:pr.daily?.on!==0,max:+pr.daily?.max||6}},live,inboxSeen:{at:(L.local.ibSeen||{}).at||0,ids:Object.keys((L.local.ibSeen||{}).ids||{})},at:Date.now()}).catch(()=>{})},force?50:2500)}
 const pushRemind=pushPlan;
 function notifBanner(){if(!HOSTED||!L.me)return "";const perm="Notification" in window?Notification.permission:"";
  if(isIOS()&&!standalone())return L.local.hintA2HS?"":`<div class="alert hint"><p>Add to Home Screen to get notifications.</p><button class="x2" data-a="hintoff" aria-label="Dismiss">×</button></div>`;
@@ -3657,7 +3665,7 @@ setInterval(()=>{const c=$("#cicd"),box=c?.closest(".ci");if(!c||!box.dataset.wa
 setInterval(()=>{const b=$("#bedcd");if(b){const h=bedLine();if(h)b.innerHTML=h}},30000);
 
 /* Test hook (read-only helpers for automated checks) */
-window.__ibty={L:()=>L,setDb:d=>{db=d},mergeDay,onRemote,render,day,calDay,dayLevel,weekCheats,workoutToday,liftWeek,sunday,dayScore,totalXP:p=>totalXP(p),reminderItems,ciBar,go:p=>go(p),get page(){return page},dareFor,sizeOf,stepsFor,recordHist,save:()=>save(),getDay,addD,ui:()=>ui,SJ:()=>SJ,origPut,IB:()=>IB,ibCard,ibUnseen,P_:p=>P_(p)};
+window.__ibty={L:()=>L,setDb:d=>{db=d},mergeDay,onRemote,render,day,calDay,dayLevel,weekCheats,workoutToday,liftWeek,sunday,dayScore,totalXP:p=>totalXP(p),reminderItems,ciBar,go:p=>go(p),get page(){return page},dareFor,sizeOf,stepsFor,recordHist,save:()=>save(),getDay,addD,ui:()=>ui,SJ:()=>SJ,origPut,IB:()=>IB,ibCard,ibUnseen,P_:p=>P_(p),subAll:()=>subAll(),publishNow:()=>publishNow(),dayScore0};
 /* ========== Boot ========== */
 /* ===== v22 slide engine: one gesture for tab bar, switches, ratings, race, sleep bars, photo select =====
    A slide starts on a sideways first move (>6px, more x than y) or a press-and-hold. A mostly vertical first move (>9px) is a page scroll.
