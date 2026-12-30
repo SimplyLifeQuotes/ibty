@@ -1,5 +1,5 @@
 /* On-device Spanish listener: opens the mic itself and recognizes speech inside the page (Vosk, small Spanish model).
-   Nothing recorded leaves the phone. Three passes hear each answer: open vocabulary, lesson words only, and whole lesson phrases. */
+   Nothing recorded leaves the phone. Three passes hear each answer: open vocabulary, lesson words only, and the phrase just asked for against a few others. */
 const Ears=(()=>{
   const MODEL="model/vosk-model-small-es-0.3.tar.gz";
   let ctx=null, stream=null, node=null, model=null, loading=null, recs=null, cur=null, idle=0; const E={onStatus(){},onLevel(){},hold:false,ok:!!(navigator.mediaDevices?.getUserMedia&&window.WebAssembly)};
@@ -18,11 +18,13 @@ const Ears=(()=>{
     await Promise.race([run,new Promise(r=>setTimeout(r,800))]) };
   E.close=()=>{ try{node&&(node.onaudioprocess=null,node.src.disconnect(),node.disconnect())}catch{} stream?.getTracks().forEach(t=>t.stop()); stream=node=null };
   E.cancel=()=>cur?.end("stop");
-  const build=(phrases,extra)=>{ const P=[...new Set(phrases.map(norm).filter(Boolean))], W=[...new Set(P.flatMap(p=>p.split(" ")))], sr=ctx.sampleRate;
-    recs=[undefined,JSON.stringify([...W,...extra,"[unk]"]),JSON.stringify([...P,...extra,"[unk]"])].map(g=>{const r=new model.KaldiRecognizer(sr,g),o={r,n:0,text:"",part:"",done:null}; const got=t=>{o.n--;if(t)o.text+=" "+t;if(o.n===0&&o.done){const f=o.done;o.done=null;f()}};
-      r.on("result",m=>{o.part="";got(m.result.text)}); r.on("partialresult",m=>{o.part=m.result.partial||"";got()}); return o}) };
+  const make=g=>{const r=new model.KaldiRecognizer(ctx.sampleRate,g&&JSON.stringify([...g,"[unk]"])),o={r,n:0,text:"",part:"",done:null}; const got=t=>{o.n--;if(t)o.text+=" "+t;if(o.n===0&&o.done){const f=o.done;o.done=null;f()}};
+      r.on("result",m=>{o.part="";got(m.result.text)}); r.on("partialresult",m=>{o.part=m.result.partial||"";got()}); return o};
+  let P=null;
+  const build=(phrases,extra,target)=>{ P||=[...new Set(phrases.map(norm).filter(Boolean))]; recs||=[make(),make([...new Set(P.flatMap(p=>p.split(" "))),...extra]),null]; recs[2]?.r.remove();
+    const t=target&&norm(target), others=P.filter(p=>p!==t).sort(()=>Math.random()-.5).slice(0,t?8:P.length); recs[2]=make([...(t?[t]:[]),...others,...extra]) };
   /* → {free,words,phrase}; throws "silent", "off", "load" or "stop" */
-  E.listen=async({phrases,extra=[],expect=3,wait=8000,max=13000})=>{ await E.open(); await E.load(); if(!recs)build(phrases,extra); await new Promise(r=>setTimeout(r,120));
+  E.listen=async({phrases,extra=[],target="",expect=3,wait=8000,max=13000})=>{ await E.open(); await E.load(); build(phrases,extra,target); await new Promise(r=>setTimeout(r,120));
     for(const o of recs){o.text="";o.part="";o.n=0}
     const why=await new Promise(done=>{ const t0=Date.now(); let last="",at=t0,heard=0; const fin=w=>{if(!cur)return;clearInterval(tick);cur=null;E.onLevel(0);done(w)};
       cur={end:fin,feed:d=>{for(const o of recs){o.n++;o.r.acceptWaveformFloat(d,ctx.sampleRate)}heard++}};

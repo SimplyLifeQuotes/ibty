@@ -63,7 +63,7 @@ setInterval(()=>{ if(document.hidden||(!driving&&now()-touch>9e4))return; addMin
 const syn=window.speechSynthesis, IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let tts=null, tok=0, synBad=false; use("tts").then(t=>tts=t); syn?.getVoices();
 const player=new Audio(), packs={}; player.preload="auto";
-const pack=n=>packs[n]||=fetch("audio/"+n+".mp3").then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).catch(e=>{delete packs[n];throw e});
+const pack=n=>packs[n]||=fetch("audio/"+n+".mp3?v=2").then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).catch(e=>{delete packs[n];throw e});
 const clip=async k=>{const [p,o,n]=AUDIO[k];return URL.createObjectURL(new Blob([(await pack(p)).slice(o,o+n)],{type:"audio/mpeg"}))};
 /* phones only allow sound after a tap: the first tap plays a silent clip so later clips can start on their own */
 const SILENT=(()=>{const b=new Uint8Array(44+800).fill(128),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,"RIFF");v.setUint32(4,836,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,"data");v.setUint32(40,800,true);return "data:audio/wav;base64,"+btoa(String.fromCharCode(...b))})();
@@ -87,10 +87,22 @@ const cue=n=>speak(n,"en",1,"sys");
 /* ---------- voice in ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition; const EARS=!window.claude&&typeof Ears!=="undefined"&&Ears.ok?Ears:null; let micOff=!SR&&!EARS, rec=null, micWhy=SR||EARS?"":"unsupported";
 const INCLAUDE=!!window.claude, MICMSG=INCLAUDE?"The mic is blocked in this window. If you're in the Claude app, open this page in Safari or Chrome instead (see the Drive tab).":"The mic is blocked. Tap the site settings button beside the address, set Microphone to Allow, then reload.";
-const CMD={repite:"again",repetir:"again",repeat:"again","otra vez":"again",siguiente:"skip",skip:"skip",next:"skip",alto:"stop",stop:"stop"};
-async function hearES(btn,target){ if(rec){EARS.cancel();throw "stop"} hush(); rec=EARS; btn?.classList.add("on");
-  try{ const r=await EARS.listen({phrases:COURSE.flatMap(s=>s.p.map(p=>plain(p.es))),extra:["repite","siguiente","alto"],expect:target?words(target).length:3}); micOff=false; const h=[r.words,r.free,r.phrase].filter(Boolean); h.ph=r.phrase; const c=[r.phrase,r.words].find(x=>CMD[x]); return c?[c]:h }
-  catch(e){ if(e==="off"){micOff=true;micWhy=EARS.why||"blocked"} throw e==="silent"?"no-speech":e }
+const CMD={repite:"again",repetir:"again",repeat:"again","otra vez":"again",siguiente:"skip",skip:"skip",next:"skip",alto:"stop",stop:"stop",repit:"again",ripit:"again",repita:"again",esquip:"skip",estop:"stop"};
+/* Chrome's own recognizer copes better with accents, so use it there (it sends audio to Google). iPhones and other browsers use the on-device one. */
+const CHROME=/Chrome\//.test(navigator.userAgent)&&!IOS, PHONE=/Android/.test(navigator.userAgent); let natOff=!SR||!CHROME, nat=null;
+const natHear=()=>new Promise((res,rej)=>{ const r=nat=new SR(); let got=null,out=0; const fin=x=>{if(out)return;out=1;clearTimeout(t);if(nat===r)nat=null;x?rej(x):got?res(got):rej("no-speech")}, t=setTimeout(()=>{try{r.abort()}catch{}fin("deaf")},12e3);
+  r.lang="es-US"; r.maxAlternatives=5; r.interimResults=false; r.onresult=e=>{got=[...e.results[e.results.length-1]].map(a=>a.transcript)}; r.onerror=e=>{if(/network|not-allowed|service|language/.test(e.error))natOff=true;fin(e.error)}; r.onend=()=>fin();
+  if(PHONE){r.onspeechstart=()=>EARS.onLevel(.6);r.onspeechend=()=>EARS.onLevel(0)} try{r.start()}catch{fin("retry")} });
+async function hearES(btn,target){ if(rec){try{nat?.abort()}catch{}EARS.cancel();throw "stop"} hush(); rec=EARS; btn?.classList.add("on");
+  const own=async()=>{ const r=await EARS.listen({phrases:COURSE.flatMap(s=>s.p.map(p=>plain(p.es))),extra:["repite","siguiente","alto"],target:target?plain(target):"",expect:target?words(target).length:3}); const h=[r.words,r.free,r.phrase].filter(Boolean); h.ph=r.phrase; const c=[r.phrase,r.words].find(x=>CMD[x]); return c?[c]:h };
+  const good=h=>h&&(CMD[words(h[0]).join(" ")]||(target&&grade(target,h).ok));
+  try{ let h;
+    if(natOff)h=await own();
+    else if(PHONE)h=await natHear().catch(e=>{if(natOff)return own();throw e});
+    else { const err=[]; const a=natHear().catch(e=>(err[0]=e,null)), b=own().catch(e=>(err[1]=e,null));
+      h=await new Promise(r=>{let n=0,k=[null,null];[a,b].forEach((p,i)=>p.then(x=>{k[i]=x;n++;if(good(x)||n===2||(i===0&&x))r(good(k[1])?k[1]:k[0]||k[1])}))}); try{nat?.abort()}catch{} EARS.cancel(); await b; if(!h)throw err[1]==="silent"||!err[1]?"silent":err[1] }
+    micOff=false; return h }
+  catch(e){ if(e==="off"||e==="not-allowed"){micOff=true;micWhy=EARS.why||"blocked";throw "off"} throw e==="silent"?"no-speech":e }
   finally{ rec=null; btn?.classList.remove("on") } }
 if(EARS){ EARS.onStatus=t=>{$("toast").textContent=t;$("toast").hidden=!t}; EARS.onLevel=v=>document.documentElement.style.setProperty("--lv",v.toFixed(2)) }
 function listen(lang,btn,limit=0,target){ if(EARS&&lang[0]==="e"&&lang[1]==="s")return hearES(btn,target); return new Promise((res,rej)=>{ if(!SR)return rej("off"); if(rec){const r=rec;rec=null;r.stop?.();return rej("stop")} hush();
@@ -111,8 +123,9 @@ function grade(target,heards){ const toks=target.split(/\s+/).map(t=>({t:plain(t
     const T=Array.from({length:n+1},()=>Array(m+1).fill(0)); for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=Math.max(T[i+1][j],T[i][j+1],T[i+1][j+1]+sc(toks[i],H[j]));
     let i=0,j=0;const out=toks.map(x=>({...x,s:0,h:""})); while(i<n&&j<m){const s=sc(toks[i],H[j]);if(s&&T[i][j]===T[i+1][j+1]+s){out[i].s=s;out[i].h=H[j];i++;j++}else if(T[i][j]===T[i+1][j])i++;else j++}
     const g=out.filter(x=>!x.free&&x.w), score=g.reduce((a,x)=>a+x.s,0)/(g.length||1); if(!best||score>best.score)best={score,out,h} }
-  const same=heards.ph&&words(heards.ph).join(" ")===toks.filter(x=>!x.free&&x.w).map(x=>x.w).join(" ");
-  if(same&&best.score>=.5&&best.score<.99){best.score=1;best.h=heards.ph;best.out.forEach(x=>x.s=1)} return {...best,ok:best.score>=.85} }
+  if(heards.ph&&best.score<.85){ const g=toks.filter(x=>!x.free&&x.w), H=words(heards.ph); let k=0,m=0; for(const x of g){const at=H.indexOf(x.w,k);if(at>=0){m++;k=at+1;x.hit=1}} const t=m/(g.length||1);
+    if(t>=.8||(t>=.5&&best.score>0)){best.out.forEach((x,i)=>{if(toks[i].hit)x.s=1;else if(!x.s)x.s=.5});return {...best,h:t===1?heards.ph:best.h,ok:true,score:1}} }
+  return {...best,ok:best.score>=.85} }
 const TIPS=[[/ll/,"ll sounds like the y in yes"],[/ñ/,"ñ is the ny in canyon"],[/rr|^r/,"roll this r: flutter your tongue behind your top teeth"],[/j|g[ei]/,"j (and g before e or i) is a strong h from the throat"],[/^h/,"the h is silent"],[/qu/,"qu is just k, with no w sound"],[/z|c[ei]/,"z and soft c sound like s here"],[/v/,"v sounds close to a soft b"],[/r/,"this r is a quick tap, like the tt in butter"],[/d/,"d between vowels is soft, like th in this"],[/[aeiou]$/,"keep the last vowel short and pure, with no glide"]];
 const tipNo=w=>{const i=TIPS.findIndex(t=>t[0].test(w));return i<0?11:i};
 const tip=w=>TIPS[tipNo(w)]?.[1]||"say each vowel short and clear";
@@ -214,20 +227,20 @@ async function drive(){ const id=driving=now(), on=()=>driving===id, seen=new Se
     try{ const h=await listen("es-US",null,11e3,p.es); deaf=0; const w=words(h[0]).join(" "); if(CMD[w]&&words(p.es).join(" ")!==w)return CMD[w]; put("Heard: "+h[0]); return h }
     catch(e){ if(!on())return null; if(e==="off"||e==="load"){live=false;await cue("nomic");return null} if(e==="deaf"&&++deaf>=3){live=false;await cue("nomic");return null} return "silent" } };
   const run=async(it,p)=>{ const es=plain(p.es), s=stopOf(it.s), was=pct(s);
-    if(it.m==="teach"){ seen.add(it.s+it.i); put("New phrase",p.en); if(!await cue("newp")||!await speak(p.en,"en"))return; await nap(250,id); put("Listen",es); if(!on()||!await speak(es))return; await nap(500,id); if(!on()||!await speak(es,"es",.6))return; await nap(300,id); if(!on()||!await cue("sayit"))return }
+    if(it.m==="teach"){ seen.add(it.s+it.i); put("New phrase",p.en); if(!await cue("newp")||!await speak(p.en,"en"))return; await nap(250,id); put("Listen",es); if(!on()||!await speak(es,"es",1))return; await nap(150,id); if(!on())return }
     else { put("How do you say",p.en); if(!await cue("how")||!await speak(p.en,"en"))return }
     for(let n=0;n<3&&on();n++){ const a=await answer(p); if(!on())return;
       if(a==="stop")return halt(true); if(a==="skip")return; 
       if(a==="again"){ put("Listen",es); await speak(es,"es",.6); if(!on())return; continue }
-      if(a===null){ put("Listen",es); await speak(es); if(!on())return; await nap(600,id); if(!on())return; await speak(es,"es",.6); if(!on())return; put("Repeat it"); await nap($("dGap").value*700,id); if(it.m==="teach")q.splice(2,0,{...it,m:"say"}); return }
-      if(a==="silent"){ put("Listen",es); await cue("silent"); if(!on())return; await speak(es); if(!on())return; await nap(300,id); if(it.m!=="teach"){mark(s,it.i,false);it.m="teach"} if(n===2)break; if(!on()||!await cue("sayit"))return; continue }
+      if(a===null){ put("Listen",es); await speak(es); if(!on())return; put("Repeat it"); if(it.m==="teach")await cue("ding"); await nap($("dGap").value*700,id); if(it.m==="teach")q.splice(2,0,{...it,m:"say"}); return }
+      if(a==="silent"){ put("Listen",es); await cue("silent"); if(!on())return; await speak(es); if(!on())return; await nap(300,id); if(it.m!=="teach"){mark(s,it.i,false);it.m="teach"} if(n===2)break; continue }
       const g=grade(p.es,a); put(g.ok?"Got it":"Heard: "+g.h,es);
-      if(g.ok){ await cue("g"+Math.floor(Math.random()*4)); if(!on())return; if(it.m==="say"){mark(s,it.i,true);if(was<100&&pct(s)===100){await cue("full")}else if(n===0&&it.again)q.splice(6,0,{...it,again:0})} else q.splice(2,0,{s:it.s,i:it.i,m:"say",again:1}); return }
+      if(g.ok){ await cue("ok"); if(!on())return; if(it.m==="say"){mark(s,it.i,true);if(was<100&&pct(s)===100){await cue("full")}else if(n===0&&it.again)q.splice(6,0,{...it,again:0})} else q.splice(2,0,{s:it.s,i:it.i,m:"say",again:1}); return }
       if(it.m==="say"){mark(s,it.i,false);it.m="teach"}
       if(n===2)break;
       const x=g.out.find(o=>!o.free&&o.w&&o.s<1), w=x&&x.t.replace(/[¿?¡!.,]/g,"").toLowerCase();
-      if(w){ if(!await cue("miss"))return; put("This word",w); if(!await speak(w,"es",1,"w"))return; if(!await cue("t"+tipNo(x.w)))return; if(!await speak(w,"es",1,"w"))return; await nap(300,id) }
-      if(!on())return; put("Listen",es); if(!await speak(es,"es",.6))return; await nap(300,id); if(!on()||!await cue("again"))return }
+      if(w){ if(!await cue("miss"))return; put("This word",w); if(!await speak(w,"es",1,"w"))return; if(!await cue("t"+tipNo(x.w)))return; await nap(200,id) }
+      if(!on())return; put("Listen",es); if(!await speak(es,"es",.6))return; await nap(150,id); if(!on())return }
     if(on()){ await cue("later"); q.splice(3,0,{s:it.s,i:it.i,m:"say"}) } };
   if(live){put("Starting","Get ready");if(!await cue("intro")&&!on())return}
   while(on()){ if(!q.length)q=refill(seen); const it=q.shift(), p=it&&stopOf(it.s)?.p[it.i]; if(!p){await nap(500,id);continue} touch=now(); await run({...it},p); await nap(700,id) } }
