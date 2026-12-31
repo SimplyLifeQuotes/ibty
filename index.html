@@ -328,6 +328,15 @@ h2.sec,.sec{font:800 22px/1.1 Archivo,system-ui,sans-serif;font-stretch:85%;marg
 /* calm: missed is gray, never red */
 .wr .wrf{stroke:var(--missed)}
 @media (prefers-reduced-motion:reduce){.hero.mesh,.pdot.live,.segbar i.pend,.lvbadge.blk::after,.coin3{animation:none!important}.recap .s1,.recap .s2,.recap .s3,.recap .s4,.recap .s5,.recap .s6{opacity:1!important;transform:none!important;transition:none!important}.rcf{transition:none!important}}
+
+.roll{display:inline-block;animation:roll .42s var(--ease)}@keyframes roll{0%{transform:translateY(45%);opacity:0;filter:blur(1px)}100%{transform:none;opacity:1;filter:none}}
+.rlane.overtake .rfill,.rlane.overtake .rav{transition:left .5s var(--ease),width .5s var(--ease)}.rlane.overtake{animation:overt .5s var(--ease)}@keyframes overt{40%{transform:translateX(6px)}}
+.rlead.flash,.vsc.flash .vsn b{animation:goldflash .9s ease-out}@keyframes goldflash{30%{color:var(--gold)}}
+.srow.trow2{background:var(--bg)!important}.trow2 .tclk{display:inline-flex;align-items:center;gap:4px}.trow2 .tclk svg{width:13px;height:13px}
+.av2{background:var(--pc,var(--me))!important}
+.hero.mesh.g3 .ring .pr{stroke:#FFE58A;filter:drop-shadow(0 0 6px rgba(255,194,26,.6))}
+.hero.pass .segbar i.pend{animation:glint .3s var(--ease) both}@keyframes glint{0%{opacity:.2}100%{opacity:1;box-shadow:0 0 10px rgba(255,212,0,.8)}}
+@media (prefers-reduced-motion:reduce){.roll,.rlane.overtake,.rlead.flash,.vsc.flash .vsn b{animation:none!important}}
 </style>
 </head><body>
 <style>
@@ -2054,6 +2063,12 @@ function slides(S,share){let i=0;const el=document.createElement("div");el.class
  addEventListener("touchmove",e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy<=0||scrollY>0){if(ind)ind.style.opacity=0;return}pulling=Math.min(110,dy);if(!ind){ind=document.createElement("div");ind.className="ptr";ind.innerHTML='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/></svg>';document.body.appendChild(ind)}ind.style.opacity=Math.min(1,pulling/60);ind.style.setProperty("--p",Math.min(1,pulling/80))},{passive:true});
  addEventListener("touchend",()=>{if(y0==null)return;y0=null;if(ind){const go2=pulling>=80;if(go2){ind.classList.add("spin");syncNow();setTimeout(()=>{ind?.remove();ind=null},1300)}else{ind.remove();ind=null}}pulling=0},{passive:true})}
 
+/* ========== v29 motion: number roll, race overtake ========== */
+const ODO=new Map();
+function motion29(){if(!L?.me)return;const rm=RM();
+ document.querySelectorAll(".hero .ring b,.wv,.lvrow small,.hlvl small").forEach((el,i)=>{const k=page+"|"+i+"|"+el.className,v=el.textContent;const was=ODO.get(k);ODO.set(k,v);if(rm||was==null||was==v)return;el.classList.remove("roll");void el.offsetWidth;el.classList.add("roll")});
+ if(page=="squad"){const a=dayScore("silas",calDay()).pct,b=dayScore("preston",calDay()).pct,ld=a>b?"silas":b>a?"preston":"";if(ld&&L.local.lead&&ld!=L.local.lead&&!rm){const lane=document.querySelector(`#race .rlane.${ME[ld].cls}`);lane?.classList.add("overtake");document.querySelector("#race .rlead")?.classList.add("flash");document.querySelector(`.vsc.${ME[ld].cls}`)?.classList.add("flash");setTimeout(()=>{lane?.classList.remove("overtake");document.querySelector("#race .rlead")?.classList.remove("flash")},900)}if(ld&&ld!=L.local.lead){L.local.lead=ld;save()}}}
+
 /* ========== Icons ========== */
 const I={alarm:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M4 5.5l3-2.5M20 5.5l-3-2.5"/>',chat:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 13v4M10 15h4"/>',journal:'<path d="M20.5 3.5C13 4.5 7.5 10 5.5 20.5"/><path d="M20.5 3.5c-.5 7-5 11.5-12.5 12.5"/><path d="M9.5 11.5l4-1.5"/><path d="M3.5 21.5l2-1"/>',today:'<path d="M2.5 18.5h19"/><path d="M6.5 18.5a5.5 5.5 0 0 1 11 0"/><path d="M12 4.5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6"/><path d="M9 22h6"/>',
  squad:'<path d="M4 3.5l10.5 10.5M20 3.5L9.5 14"/><path d="M4 3.5h3.5M4 3.5V7M20 3.5h-3.5M20 3.5V7"/><path d="M7 13.5l3.5 3.5M17 13.5l-3.5 3.5"/><path d="M5.5 18.5l2.5-2.5M18.5 18.5L16 16"/><circle cx="4.5" cy="19.5" r="1.5"/><circle cx="19.5" cy="19.5" r="1.5"/>',
@@ -2353,7 +2368,7 @@ function ciCard(){const d=calDay(),x=getDay(L.me,d),o=other(),on=ME[o].name,n=no
 const todayPage=()=>{const me=P_(L.me),td=calDay(),d=ED(),yv=d!=td,x=getDay(L.me,d),sc=dayScore(L.me,d),lvl=lvlSelf(L.me),wx=Weather.now(),o=other();
  const wGoal=me.water||128,wp=Math.min(100,Math.round((x.water||0)/wGoal*100)),steps=visibleSteps(L.me,d,x),wk=workoutToday(L.me,d),vs=verseOf(td),lw=liftWeek(L.me,d),ws=sunday(d),lt=(me.wk?.[ws]?.times||{})[dow(d)];
  const nudges=(L.nudges||[]).filter(n=>!n.seen),btl=me.bottle||(L.me=="silas"?64:43),ir=ironFor(L.me),yd=addD(td,-1),fz=freezes(L.me),wc=weekCheats(L.me);
- const tk=liveTasks(x),tBlk=t=>{const m=tm(t.time);return m<BLOCK_END.wake?"wake":m<BLOCK_END.day?"day":"night"},timed=tk.filter(t=>t.time).sort((a,b)=>a.time.localeCompare(b.time));
+ const tk=liveTasks(x),tBlk=t=>{const m=tm(t.time);return m<BLOCK_END.wake?"wake":m<BLOCK_END.day?"day":"night"},timed=[];
  const groups=GROUPS.map(([g,label])=>{const all=steps.filter(t=>t.g==g),l=all.filter(t=>!isExtra(L.me,t)),ex=all.filter(t=>isExtra(L.me,t)),on=t=>!!(x.done||{})[t.id],tt=timed.filter(t=>tBlk(t)==g);return{g,label,l,ex,tt,n:l.length+tt.length,dn:l.filter(on).length+tt.filter(t=>t.done).length}}).filter(b=>b.l.length||b.ex.length||b.tt.length||(b.g=="night"&&L.me=="preston"));
  const ci=curBlock(d,groups),now=groups[ci],picks=pathPicks(L.me,d),pend=dayPts(sc.pct);
  const body=b=>{const on=t=>!!(x.done||{})[t.id],op=b.l.filter(t=>!on(t)),dn=b.l.filter(on);return `${b.g=="gym"&&L.me=="preston"?`<label class="mchk dt ${x.detail?"on":""}"><input type="checkbox" data-detail ${x.detail?"checked":""}>Detailing day</label>`:""}${b.tt.map(t=>taskRow(t,d,1)).join("")}${op.map(t=>stepRow(L.me,t,x,d)).join("")}${dn.map(t=>stepRow(L.me,t,x,d)).join("")}${b.g=="night"?prestonNight(d,x):""}${b.ex.length?fold("ex"+b.g,`Extras · ${b.ex.filter(on).length}/${b.ex.length}`,b.ex.map(t=>stepRow(L.me,t,x,d)).join("")):""}`};
@@ -3109,9 +3124,9 @@ function sjReminders(add,td){const last=P_(L.me).skinLast||SJ.last()?.date;for(l
 
 /* Tasks: today, tomorrow (saved to tomorrow's date, so they become today's at midnight), and
    unfinished ones from yesterday, which only move when you tap Move to today. */
-function taskRow(t,d,today){return `<div class="tsw" data-tid="${esc(t.id)}" data-td="${d}"><button class="tdel2" data-a="tdel" data-id="${esc(t.id)}" data-d="${d}" tabindex="-1">Delete</button><div class="row trow2 ${t.done?"done":""}" data-tid="${esc(t.id)}" data-td="${d}">${today?`<input type="checkbox" class="ck" data-task="${esc(t.id)}" ${t.done?"checked":""} aria-label="${esc(t.text)}">`:`<input type="checkbox" class="ck" disabled aria-label="${esc(t.text)}, tomorrow">`}<button class="rt" data-a="tedit" data-id="${esc(t.id)}" data-d="${d}" aria-label="${esc(t.text)}${t.done?", done":""}. Hold for options"><span class="rtl"><span class="rtt">${esc(t.text)}</span></span>${t.time?`<small class="rsub tclk">${svgI(I.clock)}${t12(t.time)}</small>`:""}</button></div></div>`}
+function taskRow(t,d,today){return `<div class="tsw" data-tid="${esc(t.id)}" data-td="${d}"><button class="tdel2" data-a="tdel" data-id="${esc(t.id)}" data-d="${d}" tabindex="-1">Delete</button><div class="row srow trow2 ${t.done?"done":""}" style="--ac:var(--gold)" data-tid="${esc(t.id)}" data-td="${d}">${today?`<input type="checkbox" class="ck" data-task="${esc(t.id)}" ${t.done?"checked":""} aria-label="${esc(t.text)}">`:`<input type="checkbox" class="ck" disabled aria-label="${esc(t.text)}, tomorrow">`}<button class="rt" data-a="tedit" data-id="${esc(t.id)}" data-d="${d}" aria-label="${esc(t.text)}${t.done?", done":""}. Hold for options"><span class="rtl"><span class="rtt">${esc(t.text)}</span></span>${t.time?`<small class="rsub tclk">${svgI(I.clock)}${t12(t.time)}</small>`:""}</button></div></div>`}
 function taddSheet(day0){const tom=day0=="tomorrow";ui.tadd=tom?"Tomorrow":"Today";sheet("Add a task",`<form id="taddf"><label class="f">Task<input name="t" required autocomplete="off" enterkeyhint="done" placeholder="Call the carrier"></label>${seg("tadd",["Today","Tomorrow"],ui.tadd)}<label class="f">Time (optional)<input type="time" name="tm"></label><p class="mut sm" style="margin:4px 2px 0">A task with a time goes into Wake up, Midday or Night. Without one it sits in Tasks.</p>${seg("tsz",["Medium · +15","Big · +40"],"Medium · +15")}<button class="btn go wide" style="margin-top:14px">Add task</button></form>`);ui.tsz="Medium · +15";setTimeout(()=>$("#taddf input[name=t]")?.focus(),330)}
-function tasksBlock(td){const yd=addD(td,-1),tm1=addD(td,1),x=getDay(L.me,td),old=(getDay(L.me,yd).tasks||[]).filter(t=>!t.done&&!t.moved&&!t.dropped),tmr=liveTasks(getDay(L.me,tm1)),un=liveTasks(x).filter(t=>!t.time);
+function tasksBlock(td){const yd=addD(td,-1),tm1=addD(td,1),x=getDay(L.me,td),old=(getDay(L.me,yd).tasks||[]).filter(t=>!t.done&&!t.moved&&!t.dropped),tmr=liveTasks(getDay(L.me,tm1)),un=liveTasks(x).slice().sort((a,b)=>(a.time||"99").localeCompare(b.time||"99"));
  const tl=tmr.length?`<details class="fold tmrf" data-fold="tmr" ${ui.open.tmr?"open":""}><summary>Tomorrow · ${tmr.length}</summary><div class="list">${tmr.map(t=>taskRow(t,tm1,0)).join("")}</div></details>`:"";
  if(!un.length&&!old.length)return tl?`<div class="tmrline">${tl}</div>`:"";
  const dn=un.filter(t=>t.done).length;
@@ -4100,7 +4115,7 @@ function badgeUpdate(){if(!L?.me||!navigator.setAppBadge)return;try{const d=day(
 /* Keep the screen on during a workout. */
 let wakeLk=null;async function wakeLockSync(){try{if(page=="train"&&document.visibilityState=="visible"&&"wakeLock"in navigator){if(!wakeLk){wakeLk=await navigator.wakeLock.request("screen");wakeLk.addEventListener?.("release",()=>{wakeLk=null})}}else if(wakeLk){await wakeLk.release();wakeLk=null}}catch(e){wakeLk=null}}
 document.addEventListener("visibilitychange",()=>{wakeLockSync();if(document.visibilityState=="visible"){IB.shown=false;setTimeout(()=>ibCard(),600);try{ensurePush()}catch(e){}}});
-function afterRender(){try{if(L?.me&&page=="today"){if(!L.local.lv29)migrationSheet();else{recapShow();yearInIron()}}}catch(e){console.warn(e)}levelCheck();clearTimeout(afterRender.t);afterRender.t=setTimeout(badgeUpdate,600);wakeLockSync()}
+function afterRender(){try{motion29()}catch(e){}try{if(L?.me&&page=="today"){if(!L.local.lv29)migrationSheet();else{recapShow();yearInIron()}}}catch(e){console.warn(e)}levelCheck();clearTimeout(afterRender.t);afterRender.t=setTimeout(badgeUpdate,600);wakeLockSync()}
 
 /* ===== v23 photo viewer: one full-screen viewer for every image, sharp at any zoom ===== */
 DB.orig=["p01-orig","o",{keyPath:"id"}];
