@@ -359,7 +359,7 @@ body{background:var(--bg)}
 .hero.v30 .htop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .hgreet{margin:0 0 4px;font:italic 400 17px var(--serif)!important;color:rgba(255,255,255,.9);font-weight:600}
 .hero.v30 .dw{font:900 44px/1 Archivo,system-ui,sans-serif;font-stretch:80%;margin:0;color:#fff}.hero.v30 .dd{margin:4px 0 0;font:600 16px Archivo,system-ui,sans-serif;color:rgba(255,255,255,.9)}
-.hright{display:flex;align-items:flex-start;gap:4px;white-space:nowrap;flex:none}.hmore{flex:none}.hero.v30 .wrings,.hero.v30 .wrl{margin-right:58px!important;width:auto!important}.hero.v30 .clk{background:none;border:0;color:#fff;text-align:right;padding:4px 2px;min-height:44px;cursor:pointer;font:inherit}.hero.v30 .clk b{display:block;font:700 17px Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}.hero.v30 .clk span{font:600 13px Archivo,system-ui,sans-serif;color:rgba(255,255,255,.9)}
+.hright{display:flex;align-items:flex-start;gap:4px;white-space:nowrap;flex:none}.hmore{flex:none}.hlrow{display:flex;align-items:center;gap:10px;min-height:52px;margin-top:4px}.hlrow .hline{flex:1;margin:0}.hlrow .ironm{position:relative;right:auto;bottom:auto;width:52px;height:52px;flex:none}.hero.v30 .clk{background:none;border:0;color:#fff;text-align:right;padding:4px 2px;min-height:44px;cursor:pointer;font:inherit}.hero.v30 .clk b{display:block;font:700 17px Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}.hero.v30 .clk span{font:600 13px Archivo,system-ui,sans-serif;color:rgba(255,255,255,.9)}
 .hmore{width:44px;height:44px;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}.hmore svg{width:20px;height:20px}
 .hero.v30 .hstats{display:flex;align-items:center;gap:18px;margin:20px 0 6px}
 .hero.v30 .ring{width:120px;height:120px}.hero.v30 .ring .tr{stroke:rgba(0,0,0,.18)}.hero.v30 .ring .pr{stroke:var(--gold)!important;transition:stroke-dashoffset .9s var(--ease)}.hero.v30 .ring b{font:900 34px Archivo,system-ui,sans-serif;font-stretch:82%;color:#fff}
@@ -439,7 +439,7 @@ button:active .i3,.i3.bounce{animation:ibounce .38s var(--ease)}@keyframes iboun
 .rchip{font-style:normal;font:800 10px Archivo,system-ui,sans-serif;letter-spacing:.08em;padding:5px 8px;border-radius:99px}.rchip.done{background:var(--gold);color:#141414}.rchip.now{background:var(--me);color:#fff}.rchip.next{border:1px solid var(--line);color:var(--mut)}.rchip.open{border:1px solid var(--me);color:var(--ink)}.rchip.miss{background:var(--fill);color:var(--mut)}
 .tin{display:grid;grid-template-columns:1fr auto 52px;gap:8px;margin-top:14px}.tin input{min-height:52px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:0 14px}.tin input[type=time]{width:110px;padding:0 8px}.tin .btn{min-height:52px;padding:0}.tin .btn svg{width:20px;height:20px}
 .tintog{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;padding:4px;border-radius:99px;background:var(--card2)}.tintog button{min-height:44px;border:0;border-radius:99px;background:none;color:var(--mut);font:700 14px Archivo,system-ui,sans-serif;cursor:pointer}.tintog button.on{background:var(--gold);color:#141414}
-.ccard .srow.trow2{background:var(--card)!important}.tonight .wc{min-height:44px;min-width:48px}.hero.v30 .wr{min-width:44px}
+.ccard .srow.trow2{background:var(--card)!important}.tonight .wc{min-height:44px;min-width:48px}.hero.v30 .wrings{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:0!important}.hero.v30 .wr{min-width:0!important;min-height:48px}
 .empty1{margin:12px 0 0;color:var(--mut)}
 .tasks .fromy{margin-top:10px}
 .corow{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 20px;margin:0 0 16px;border-radius:24px;background:var(--card);color:var(--mut);font:600 15px Archivo,system-ui,sans-serif}
@@ -514,6 +514,16 @@ button:active .i3,.i3.bounce{animation:ibounce .38s var(--ease)}@keyframes iboun
 .mcard small,.mcard .k{font-size:11px!important}
 #nav button svg{width:24px;height:24px}#nav button span{font:700 11px Archivo,system-ui,sans-serif!important}
 .npill{background:color-mix(in srgb,var(--me) 30%,transparent)!important}#nav button.on,#nav button[aria-current=page]{color:var(--me)!important}
+</style>
+
+<style id="v30polish">
+:root{--wintx:light-dark(#9A6A00,#FFC21A)}
+.vrow2 .win,.chr.lead .tnum,.wcard.full .wnum b,.wgold,.stepg.on,.bdl .bdt,.gex.done b,.tonight .bcnt{color:var(--wintx)!important}
+.wgold svg,.bdl .bdt svg{stroke:var(--wintx)!important}
+.jsc2{display:flex;align-items:center;gap:8px}.jpill{display:inline-grid;place-items:center;min-width:64px;height:36px;padding:0 12px;border-radius:99px;font:800 20px Archivo,system-ui,sans-serif;font-stretch:72%}.jpill.pass{background:var(--gold);color:#141414}.jpill.miss{background:var(--fill);color:var(--mut)}.jseg{font-style:normal;color:var(--xp);letter-spacing:2px;font-size:14px}
+.mpro.food b{color:light-dark(#128A4C,#2ED47A)!important}.mcard{min-height:120px}
+.bdl{animation:bdin .3s var(--ease)}.bdl .i3{animation:gpulse .6s var(--ease) .2s}@keyframes bdin{from{opacity:.4;transform:scaleY(.7)}}@keyframes gpulse{50%{box-shadow:0 0 0 6px rgba(255,194,26,.45)}}@media (prefers-reduced-motion:reduce){.bdl,.bdl .i3{animation:none}}
+.rosebtn2{background:#FF6FAE!important;color:#fff!important}
 </style>
 
 <style id="v30i">
@@ -2851,8 +2861,8 @@ const todayPage=()=>{const me=P_(L.me),td=calDay(),d=ED(),yv=d!=td,x=getDay(L.me
   <div class="htop"><div><p class="hgreet serif">${greetLine()}</p><p class="dw">${fd(d,{weekday:"long"})}</p><p class="dd">${fd(d,{month:"long",day:"numeric"})}</p></div>
    <div class="hright"><button class="clk" data-a="wxsheet" aria-label="Time and weather"><b id="clock">${clock()}</b>${wx?`<span>${Math.round(wx.t)}° · ${WMO(wx.code)}</span>`:""}</button><button class="hmore" data-a="heromenu" aria-label="More">${svgI('<circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/>')}</button></div></div>
   <div class="hstats"><div class="hring">${ring(sc.pct)}<em class="pword" aria-hidden="true"></em></div><button class="hlvl" data-a="xpinfo" aria-label="Level ${lvl.level}">${lvBadge(lvl)}${segBar(lvl,pend)}<small>${pend?"Counts tonight":`${lvl.left} more 80% day${lvl.left==1?"":"s"} to Level ${lvl.level+1}`}</small></button></div>
-  ${dl?`<p class="hline">${dl}</p>`:""}
-  ${weekRings(L.me)}${!yv&&x.ci?ciCard():""}${mascot()}</section>
+  <div class="hlrow"><p class="hline">${dl||""}</p>${mascot()}</div>
+  ${weekRings(L.me)}${!yv&&x.ci?ciCard():""}</section>
  ${waterCard(d,x)}
  ${countdownChip()}
  ${!yv?finishYChip():""}
@@ -2904,7 +2914,7 @@ function jCard(p,d){const x=getDay(p,d),h=P_(p).hist[d]||[],sc=d==calDay()?daySc
  const g=(x.grat||[]).filter(Boolean),im=(x.impv||[]).filter(Boolean);
  if(x.rate||x.energy||x.conf||x.mood||g.length||im.length){const bar=(l,v,n)=>v?`<div class="jbar"><span>${l}</span><i><i style="width:${v/n*100}%"></i></i><b>${v}/${n}</b></div>`:"";
   secs+=jSec(I.moon,"Check out",(g.length>=3?10:0)+(im.length?5:0),`${bar("How was today",x.rate,10)}${bar("Energy",x.energy,5)}${bar("Confidence",x.conf,5)}${x.mood?`<p class="jmood">Mood: <b>${esc(x.mood)}</b></p>`:""}${g.length?`<p class="jpl">Grateful</p><ul class="jlist">${g.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${im.length?`<p class="jpl">Be better</p><ul class="jlist">${im.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}`)}
- return `<article class="jd2 ${ui.jflash==d?"flash":""}" id="jd-${d}"><header class="jdh"><div><b>${lbl}</b><small>${fd(d,{month:"long",day:"numeric"})}</small></div><span class="jsc ${pass?"pass":""}">${sc.pct}% · +${sc.xp} XP</span></header><div class="jpage">${chips.length?`<div class="jchips">${chips.map(c=>`<span>${c}</span>`).join("")}</div>`:""}${secs||`<p class="mut">Nothing saved yet${d==td?". Check things off on Today and they show up here.":"."}</p>`}</div></article>`}
+ return `<article class="jd2 ${ui.jflash==d?"flash":""}" id="jd-${d}"><header class="jdh"><div><b>${lbl}</b><small>${fd(d,{month:"long",day:"numeric"})}</small></div><span class="jsc2"><b class="jpill ${pass?"pass":"miss"} tnum">${sc.pct}%</b>${dayPts(sc.pct)?`<i class="jseg">${"▮".repeat(dayPts(sc.pct))}</i>`:""}</span></header><div class="jpage">${chips.length?`<div class="jchips">${chips.map(c=>`<span>${c}</span>`).join("")}</div>`:""}${secs||`<p class="mut">Nothing saved yet${d==td?". Check things off on Today and they show up here.":"."}</p>`}</div></article>`}
 PG.journal=()=>{const p=L.me;if(!SJ.loaded)SJ.load().then(()=>soft());const from=ui.jfrom&&ui.jfrom<=calDay()?ui.jfrom:null,n=ui.jn||14;
  let D=jDays(p).filter(d=>!from||d<=from).filter(d=>d==calDay()||d==from||jHas(p,d));if(!from&&!D.includes(calDay()))D.unshift(calDay());if(from&&!D.includes(from))D.unshift(from);
  const shown=D.slice(0,n),more=D.length>n;
@@ -3425,7 +3435,7 @@ function skinJourneyCard(p){if(p!=L.me)return `<div class="mintog"><div><b>Skin 
  if(!SJ.loaded){SJ.load().then(()=>soft());}
  const m=SJ.mine(),l=m[m.length-1],ago=l?Math.round((dt(day())-dt(l.date))/864e5):null;
  return `<div class="card sjcard"><p class="k">Skin Journey · private</p><p class="big" style="font-size:22px;margin:2px 0 6px">${l?`Last check ${ago==0?"today":ago==1?"yesterday":ago+" days ago"}`:"Start your Skin Journey"}</p>${l?`<p class="mut sm" style="margin:0 0 8px">Breakouts: <b>${esc(l.brk||"–")}</b> · Skin feels <b>${esc(l.feel||"–")}</b> · ${m.length} check-in${m.length==1?"":"s"}</p>`:`<p class="mut sm" style="margin:0 0 8px">Three photos and a few taps. Under 30 seconds.</p>`}
- <div class="row2"><button class="btn go" data-a="sjstart">Skin check</button><button class="btn ghost" data-a="sjjournal">See journey</button></div></div>`}
+ <div class="row2"><button class="btn rosebtn2" data-a="sjstart">Skin check</button><button class="btn ghost" data-a="sjjournal">See journey</button></div></div>`}
 
 /* Journal → Skin Journey */
 function sjSummary(m){const now=day(),mo=m.filter(e=>e.date>addD(now,-30));if(!mo.length)return "Do a few checks and your monthly summary shows up here.";const cnt={};for(const e of mo)for(const z of e.zones||[])cnt[z]=(cnt[z]||0)+1;
@@ -3440,7 +3450,7 @@ function sjLine(m,f,mx,label,col){const W=320,H=110,P=14;if(m.length<1)return ""
 function sjJournalBody(){if(!SJ.loaded){SJ.load().then(()=>soft());return '<p class="mut" style="margin-top:16px">Loading…</p>'}
  const m=SJ.mine(),col=ME[L.me].col;if(!m.length)return `<div class="card" style="margin-top:12px"><p style="margin:0 0 10px">No check-ins yet. Three photos and a few taps, under 30 seconds.</p><button class="btn go wide" data-a="sjstart">Skin check</button></div>`;
  const heat={};for(const e of m)for(const z of e.zones||[])heat[z]=(heat[z]||0)+1;const r=[...m].reverse(),cmp=ui.sjcmp||[r[r.length-1].id,r[0].id];
- return `<div class="row2" style="margin-top:12px"><button class="btn go" data-a="sjstart">Skin check</button><button class="btn ghost" data-a="sjexport">Send my skin data</button></div>
+ return `<div class="row2" style="margin-top:12px"><button class="btn rosebtn2" data-a="sjstart">Skin check</button><button class="btn ghost" data-a="sjexport">Send my skin data</button></div>
  <p class="sjsum">${esc(sjSummary(m))}</p>
  <div class="sjgrid">${r.map(e=>`<button class="sjcell" data-a="sjview" data-id="${esc(e.id)}" data-ang="front"><img src="${e.thumbs?.front||e.thumbs?.left||e.thumbs?.right||""}" alt="Check-in ${fd(e.date,{month:"short",day:"numeric"})}" loading="lazy"><span class="sjd">${fd(e.date,{month:"short",day:"numeric"})}</span><span class="sjb l${sjLvl(e.brk)}">${esc(e.brk||"–")}</span>${e.sid?'<span class="sjs">shared</span>':""}</button>`).join("")}</div>
  ${m.length>1?`<div class="card"><p class="k">Compare</p><div class="two"><label class="f">Before<select data-sjcmp="0">${r.map(e=>`<option value="${e.id}" ${cmp[0]==e.id?"selected":""}>${fd(e.date,{month:"short",day:"numeric",year:"numeric"})}</option>`).join("")}</select></label><label class="f">After<select data-sjcmp="1">${r.map(e=>`<option value="${e.id}" ${cmp[1]==e.id?"selected":""}>${fd(e.date,{month:"short",day:"numeric",year:"numeric"})}</option>`).join("")}</select></label></div>${seg("sjang",SJ_ANG.map(a=>a[1]),ui.sjang||"Front")}<div class="row2"><button class="btn ghost" data-a="sjcompare" data-mode="side">Side by side</button><button class="btn ghost" data-a="sjcompare" data-mode="wipe">Slider</button></div></div>`:""}
@@ -3514,7 +3524,7 @@ function skinSection(p){if(p!=L.me)return `<div class="card priv"><p style="marg
  if(!SJ.loaded){SJ.load().then(()=>soft());return '<p class="mut" style="margin-top:16px">Loading…</p>'}
  const items=sjFlat(),bytes=items.reduce((a,it)=>a+(it.blob?.size||0),0),ch=sjChecks(),col=ME[L.me].col,bk=L.local.sjBackup||0,nudge=items.length&&Date.now()-bk>30*864e5&&L.local.sjNudge!=calDay().slice(0,7);
  const heat={};for(const e of ch)for(const z of e.zones||[])heat[z]=(heat[z]||0)+1;const r=[...ch].reverse(),cmp=ui.sjcmp||[r[r.length-1]?.id,r[0]?.id];
- return `<div class="row2" style="margin-top:12px"><button class="btn go" data-a="sjstart">Skin check</button><button class="btn ghost" data-a="sjadd">${svgI(I.plus)} Add photos</button></div>
+ return `<div class="row2" style="margin-top:12px"><button class="btn rosebtn2" data-a="sjstart">Skin check</button><button class="btn ghost" data-a="sjadd">${svgI(I.plus)} Add photos</button></div>
  <p class="sjsum">${esc(sjSummary(ch))}</p>
  ${nudge?`<div class="card bnudge"><p style="margin:0 0 8px"><b>Your skin photos only live on this phone.</b> Save all to Photos? Deleting the Home Screen app deletes them.</p><div class="row2"><button class="btn sm go" data-a="sjsaveall">Save all to Photos</button><button class="btn sm ghost" data-a="sjlater">Later</button></div></div>`:""}
  ${sjBar(items,bytes)}
@@ -4072,7 +4082,7 @@ PG.life=()=>{const v=ui.lv||"Food",p=who();let b="";
   ${fold("glay"+st,`How ${st} is laid out`,`<p>${esc(GROC_LAYOUT[st])}</p>`)}
   ${G.map(([sec,items])=>{const n=items.filter(([it])=>L.local.groc[st+"|"+it]).length;return fold("gs"+st+sec,`${esc(sec)} <span class="fcount">${n}/${items.length}</span>`,`<div class="list">${items.map(([it,where])=>{const key=st+"|"+it;return `<label class="step ${L.local.groc[key]?"done":""}"><input type="checkbox" class="ck" data-groc="${esc(key)}" ${L.local.groc[key]?"checked":""}><span class="t"><b>${esc(it)}</b>${where?`<small>${esc(where)}</small>`:""}</span></label>`}).join("")}</div>`)}).join("")}<button class="mini" data-a="grocclear">Clear checks</button>
   <h2>Meals</h2>${seg("mt",W,mt)}
-  <div class="mgrid">${ML.map(r=>`<button class="mcard" data-a="meal" data-v="${esc(r[0])}"><span class="mpro"><b>${r[2]}g</b><small>PROTEIN</small></span><span class="mname">${esc(r[0])}</span></button>`).join("")||'<p class="mut">No meals here yet.</p>'}</div>`}
+  <div class="mgrid">${ML.map(r=>`<button class="mcard" data-a="meal" data-v="${esc(r[0])}"><span class="mpro food"><b>${r[2]}g</b><small>PROTEIN</small></span><span class="mname">${esc(r[0])}</span></button>`).join("")||'<p class="mut">No meals here yet.</p>'}</div>`}
  if(v=="Sleep")b=sleepTab(p);
  if(v=="Eat out"){const a=EATOUT[ui.area]?ui.area:"Legacy";b=`<div class="seg segx">${Object.keys(EATOUT).map(k=>`<button class="${k==a?"on":""}" data-a="area" data-v="${esc(k)}">${k}</button>`).join("")}</div>
   ${EATOUT[a].map(r=>`<div class="eat"><div style="flex:1"><b>${esc(r[0])}</b><p>${esc(r[2])}</p></div><a class="btn sm ghost" href="${MAP(r[0]+" "+r[1]+(r[1].includes("TN")?"":", TN"))}" target="_blank" rel="noopener noreferrer">Maps</a></div>`).join("")}
