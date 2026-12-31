@@ -19,7 +19,7 @@ self.addEventListener("push", e => {
     if (navigator.setAppBadge) { try { const n = +d.badge || 0; n > 0 ? await navigator.setAppBadge(n) : await navigator.clearAppBadge(); } catch (x) {} }
     try { const c = await caches.open("ibty-meta"); await c.put("/__lastpush", new Response(JSON.stringify({ at: Date.now(), title: d.title || "" }))); } catch (x) {}
     // Always visible. iPhone stops push for apps that receive pushes without showing one.
-    await self.registration.showNotification(d.title || "Iron Sharpens Iron", { body: d.body || "", tag: d.tag ? "ibty-" + d.tag + "-" + Date.now() : undefined, icon: "icon-192.png", badge: "icon-192.png", data: { url: d.url || "./", iid: d.iid || "" } });
+    await self.registration.showNotification(d.title || "Iron Sharpens Iron", { body: d.body || "", tag: d.live ? "ibty-live" : d.tag ? "ibty-" + d.tag + "-" + Date.now() : undefined, renotify: !!(d.live && d.renotify), icon: "icon-192.png", badge: "icon-192.png", data: { url: d.url || "./", iid: d.iid || "" } });
   })());
 });
 self.addEventListener("notificationclick", e => {

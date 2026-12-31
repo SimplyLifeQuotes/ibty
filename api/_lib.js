@@ -121,8 +121,9 @@ function pushBody(payload) {
   let nav = APP_URL; try { nav = new URL(url, APP_URL).href; } catch (e) {}
   const n = { title: payload.title || "Iron Sharpens Iron", body: payload.body || "", navigate: nav, tag: tag ? "ibty-" + tag : undefined, lang: "en-US", dir: "ltr" };
   if (payload.badge != null) n.app_badge = String(payload.badge);
+  if (payload.renotify) n.renotify = true;
   // Always a visible notification (iPhone revokes push for silent ones). Small payload.
-  return JSON.stringify({ web_push: 8030, notification: n, title: payload.title, body: payload.body, tag, url, iid: payload.iid, badge: payload.badge });
+  return JSON.stringify({ web_push: 8030, notification: n, title: payload.title, body: payload.body, tag, url, iid: payload.iid, badge: payload.badge, live: payload.live ? 1 : 0, renotify: payload.renotify ? 1 : 0 });
 }
 const KIND = { msg: "message", nudge: "nudge", iron: "iron challenge", partner: "partner overslept", ci: "check-in seen", seen: "check-in seen", level: "level-up", test: "test" };
 /* Inbox: every push is also written to meta/inbox_<who>, so the app can list exactly what was sent. */
