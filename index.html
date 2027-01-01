@@ -590,6 +590,81 @@ summary .i3{margin-right:10px;vertical-align:middle}
 :root[data-page=life] .sleep-tab .btn.go,:root[data-page=life] .slt{background:#8B7BFF!important}
 @media (prefers-reduced-motion:reduce){#aurora{animation:none}.bbar i::after,.wbar i::after,.segbar i.on::after,.srow.flash::after,.bdl .i3,#sheet.open>div,.coin3{animation:none!important}body:has(#sheet.open) #main{transform:none;opacity:1}}
 </style>
+
+<style id="v31">
+/* ===== v31 Refined: one type scale, smaller, nothing condensed ===== */
+:root{--r-lg:20px;--r-md:16px;--r-sm:12px;--gap:12px}
+*{font-stretch:100%!important}
+body{font-size:15px;letter-spacing:-.005em}
+#main{padding-left:16px!important;padding-right:16px!important}
+.ptitle{font:800 30px/1.05 Archivo,system-ui,sans-serif!important;letter-spacing:-.025em!important;margin:16px 0 12px!important}
+h1{letter-spacing:-.02em}
+.sec{font-size:19px!important;letter-spacing:-.015em;margin:22px 0 10px!important}
+/* surfaces: tinted, one radius system, hairline edge */
+.bcard,.ccard,.wcard,.vsbig,.card,.lvcard{border-radius:var(--r-lg)!important;padding:16px!important;margin:0 0 var(--gap)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07)}
+.card{margin:var(--gap) 0!important}
+@media (prefers-color-scheme:light){.bcard,.ccard,.wcard,.vsbig,.card,.lvcard{box-shadow:0 1px 2px rgba(16,18,27,.05),0 8px 22px -16px rgba(16,18,27,.22)!important;border:1px solid #E6E8EE!important}}
+/* hero */
+.hero.v30{border-radius:24px!important;padding:16px 16px 14px!important;margin-bottom:var(--gap)!important}
+.hgreet{font-size:14px!important;margin:0 0 2px!important}
+.hero.v30 .dw{font:800 30px/1.05 Archivo,system-ui,sans-serif!important;letter-spacing:-.025em}
+.hero.v30 .dd{font-size:14px!important}
+.hero.v30 .ring{width:92px!important;height:92px!important}.hero.v30 .ring b{font-size:24px!important}
+.hstats{gap:14px!important;margin-top:10px!important}
+.hlrow{min-height:0!important;margin-top:6px!important}.hline{font-size:13.5px!important}
+.clk b{font-size:15px!important}
+.ironm{display:none!important}
+/* water */
+.wnum{font-size:26px!important}.wnum b{font-size:34px!important;letter-spacing:-.02em}
+.wcard .btn,.wmain{min-height:44px!important;font-size:15px!important}
+/* block cards and rows */
+.bhd h2,.chd h2{font-size:17px!important;letter-spacing:-.01em}
+.bhd .i3,.chd .i3{width:30px!important;height:30px!important}
+.srow{min-height:50px!important;padding:10px 0!important;font-size:15px}
+.srow .rt b,.srow .rt>span:first-child{font-size:15px}
+.srow small,.srow .sub{font-size:12.5px!important}
+.ck{width:24px!important;height:24px!important}
+/* compact tiles: every one visible, no sideways scroll */
+.tiles{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px!important;overflow:visible!important;padding:2px 0 4px!important;margin:0 0 14px!important}
+.tile{width:auto!important;height:74px!important;border-radius:var(--r-md)!important;gap:6px!important;font:700 12.5px Archivo,system-ui,sans-serif!important;padding:0 4px;min-width:0}
+.tile b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile .i3{width:30px!important;height:30px!important}
+.tile.on{box-shadow:inset 0 0 0 1.5px var(--tc)!important;background:color-mix(in srgb,var(--tc) 12%,var(--card))!important}
+/* meals and chips */
+.mcard{min-height:100px!important;padding:12px!important;gap:10px!important;border-radius:var(--r-md)!important}
+.mpro b{font-size:24px!important}.mname{font-size:13.5px!important}
+.frc{font-size:12.5px!important;padding:6px 11px!important}
+.chip,.seg button,.pill{font-size:13.5px!important}
+.seg.scrolls button,.seg.scrolls .chip{min-height:44px!important;padding:0 14px!important}
+summary{font-size:15px!important}
+.fold>summary,.fold summary{min-height:48px!important}
+/* squad: side-by-side versus cards, tighter */
+.vs{gap:8px!important;margin-bottom:var(--gap)}
+.vsc{border-radius:var(--r-lg)!important;padding:12px 10px!important}
+.vring{width:84px!important;height:84px!important;margin:6px auto 8px!important}.vring svg{width:84px!important;height:84px!important}.vring b{font-size:21px!important}
+.vsc .vrow{font-size:12.5px;min-height:30px}
+.vsn b{font-size:15px}
+.momb{min-height:44px!important;font-size:15px!important}
+/* buttons: calmer, smaller */
+.btn{font-size:15px;border-radius:14px}
+.btn.wide{min-height:46px}
+.msgbtn{min-height:48px!important;font-size:15px!important;border-radius:16px!important}
+/* verse line */
+.verse1{font-size:16px!important;line-height:1.45!important;margin:20px 4px 10px!important}
+/* tab bar: Liquid Glass, tucks in while scrolling down */
+nav#nav{border-radius:26px!important;box-shadow:0 10px 30px -10px rgba(0,0,0,.5),inset 0 0 0 .5px rgba(255,255,255,.12)!important;transition:transform .35s cubic-bezier(.32,.72,0,1),opacity .35s}
+nav#nav button{min-height:48px!important;font-size:10px!important}
+nav#nav button svg{width:21px!important;height:21px!important}
+nav#nav.tuck{transform:translateY(8px) scale(.9);opacity:.92}
+@media (prefers-reduced-motion:reduce){nav#nav{transition:none}nav#nav.tuck{transform:none}}
+/* tap sizes and small labels */
+.wnum{min-height:44px;align-items:center}.mrings .mring *{font-size:11px!important}
+/* goals */
+.achg{grid-template-columns:repeat(4,1fr)!important;gap:8px!important}.achg .shield{zoom:.8}.achb small{font-size:11.5px!important}
+.ins{padding:14px!important;border-radius:var(--r-lg)!important}.ins b{font-size:18px!important}.ins small{font-size:12.5px!important}
+/* aurora: quieter */
+#aurora{opacity:.75}
+</style>
 </style>
 </head><body>
 <style>
@@ -2063,7 +2138,7 @@ const isOpt=(p,t)=>isExtra(p,t)||/optional/i.test(String(t.t||""));
 function sizeOf(p,t){if(isOpt(p,t))return "opt";const tx=String(t.t||"").replace(/^\d+\.\s*/,"");return BIG_RE.test(tx)&&!BIG_NOT.test(tx)?"big":t.ess?"key":"norm"}
 const taskSize=()=>"task";
 const liveTasks=x=>(x.tasks||[]).filter(t=>!t.moved&&!t.dropped);
-const APP_V="v30";let OREM=null;
+const APP_V="v31";let OREM=null;
 function pubScore(p,d){if(p==L.me)return null;{const c=cardDay(p,d);if(c)return c}const okV=v=>+(String(v||"").slice(1))>=26,y=L.days[dkey(p,d)],a=y&&y.sc&&okV(y.sc.v)&&y.sc.d==d?y.sc:null,lv=OREM&&OREM.who==p&&OREM.live&&okV(OREM.live.v)&&OREM.live.d==d?{pct:OREM.live.pct,xp:OREM.live.xp,all:OREM.live.all,at:OREM.at||0}:null;if(a&&lv)return (lv.at||0)>(a.at||0)?lv:a;return a||lv}
 function dayScore(p,d){const ps=pubScore(p,d);if(ps)return{xp:ps.xp||0,pct:ps.pct||0,all:!!ps.all,dw:0,tw:1,pub:1};if(p!=L.me&&L.me&&d<calDay()){const h=P_(p).hist[d];if(h)return{xp:h[0]||0,pct:h[1]||0,all:!!h[7],dw:0,tw:1,pub:1}}return dayScore0(p,d)}
 function dayScore0(p,d){const per=P_(p),x=getDay(p,d),st=(x.min?visibleSteps(p,d,x):stepsFor(p,d)),on=t=>!!(x.done||{})[t.id];let xp=0,dw=0,tw=0;
@@ -2519,7 +2594,7 @@ function vsBig(){const S=vsStat("silas"),Pp=vsStat("preston"),lead=S.pct>Pp.pct?
 const TINT={};
 function tintCss(p){const x=getDay(p,calDay()),src=x.ci?.img;if(!src)return "";if(TINT[src]===undefined){TINT[src]=null;const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=16;const g=c.getContext("2d");g.drawImage(im,0,0,16,16);const d=g.getImageData(0,0,16,16).data;let r=0,gg=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];gg+=d[i+1];b+=d[i+2]}const n=d.length/4;r/=n;gg/=n;b/=n;const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);let col;if(mx<60||mx-mn<20)col=ME[p].col;else{const k=255/mx;col=`rgb(${Math.round(Math.min(255,(r-mn)*k*1.4))},${Math.round(Math.min(255,(gg-mn)*k*1.4))},${Math.round(Math.min(255,(b-mn)*k*1.4))})`}TINT[src]=col;soft()}catch(e){TINT[src]=""}};im.src=src}return TINT[src]?`--tint:${TINT[src]}`:""}
 /* Apple Store tiles */
-function tiles(k,list,v,col){return `<div class="tiles" role="tablist">${list.map(([l,ic,c])=>`<button class="tile ${l==v?"on":""}" role="tab" aria-selected="${l==v}" style="--tc:${c}" data-a="tile" data-k="${k}" data-v="${esc(l)}"><span class="tico">${icon3d(ic,c,64)}</span><b>${l}</b></button>`).join("")}</div>`}
+function tiles(k,list,v,col){return `<div class="tiles" role="tablist">${list.map(([l,ic,c])=>`<button class="tile ${l==v?"on":""}" role="tab" aria-selected="${l==v}" style="--tc:${c}" data-a="tile" data-k="${k}" data-v="${esc(l)}"><span class="tico">${icon3d(ic,c,30)}</span><b>${l}</b></button>`).join("")}</div>`}
 /* insights (Dribbble "Sweepy") */
 function insightGrid(){const p=L.me,ws=sunday(calDay());let best=null,act=null,key=0;const wake=[];let water=0;for(let i=0;i<7;i++){const d=addD(ws,i);if(d>calDay())break;const x=getDay(p,d),pc=pctOn(p,d)||0,k=stepsFor(p,d).filter(t=>sizeOf(p,t)=="key"&&(x.done||{})[t.id]).length;water+=x.water||0;if(!best||pc>best[1])best=[d,pc];if(k>key){key=k;act=d}if(x.ci?.at){const t=new Date(x.ci.at);wake.push([t.getHours()*60+t.getMinutes(),d])}}
  const ew=wake.sort((a,b)=>a[0]-b[0])[0],gal=water/128,owl=Math.round(water/(P_(p).bottle||24));
@@ -2604,6 +2679,9 @@ function liftChart(n){const keys=Object.keys(L.days).filter(k=>k.startsWith(L.me
  const W=320,H=150,es=pts.map(p=>p.e),lo=Math.min(...es)*.95,hi=Math.max(...es)*1.03||1,X=i=>pts.length<2?W/2:i/(pts.length-1)*W,Y=v=>H-(v-lo)/(hi-lo||1)*H;
  sheet(n,`<p class="bignum tnum">${pts[pts.length-1].e}<small style="font-size:18px;color:var(--mut)"> lb est. 1-rep max</small></p><svg viewBox="-6 -6 ${W+12} ${H+12}" class="lchart"><polyline points="${pts.map((p,i)=>X(i)+","+Y(p.e)).join(" ")}" class="lcl"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.e)}" r="4" class="lcd"/>`).join("")}</svg>
  <div class="list">${pts.slice().reverse().slice(0,8).map(p=>`<div class="prow"><span>${fd(p.d,{month:"short",day:"numeric"})}</span><b>${p.w?p.w+" × ":""}${p.r} · ${Math.round(p.vol).toLocaleString()} lb</b></div>`).join("")}</div>`)}
+
+/* ========== v31: tab bar tucks in while scrolling down ========== */
+(()=>{let y0=0,tk=0;addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,n=document.getElementById("nav");if(!n)return;if(y>y0+6&&y>140)n.classList.add("tuck");else if(y<y0-6||y<140)n.classList.remove("tuck");y0=y})},{passive:true})})();
 
 /* ========== Icons ========== */
 const I={alarm:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M4 5.5l3-2.5M20 5.5l-3-2.5"/>',chat:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 13v4M10 15h4"/>',journal:'<path d="M20.5 3.5C13 4.5 7.5 10 5.5 20.5"/><path d="M20.5 3.5c-.5 7-5 11.5-12.5 12.5"/><path d="M9.5 11.5l4-1.5"/><path d="M3.5 21.5l2-1"/>',today:'<path d="M2.5 18.5h19"/><path d="M6.5 18.5a5.5 5.5 0 0 1 11 0"/><path d="M12 4.5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6"/><path d="M9 22h6"/>',
@@ -2913,7 +2991,7 @@ const todayPage=()=>{const me=P_(L.me),td=calDay(),d=ED(),yv=d!=td,x=getDay(L.me
   <div class="htop"><div><p class="hgreet serif">${greetLine()}</p><p class="dw">${fd(d,{weekday:"long"})}</p><p class="dd">${fd(d,{month:"long",day:"numeric"})}</p></div>
    <div class="hright"><button class="clk" data-a="wxsheet" aria-label="Time and weather"><b id="clock">${clock()}</b>${wx?`<span>${Math.round(wx.t)}° · ${WMO(wx.code)}</span>`:""}</button><button class="hmore" data-a="heromenu" aria-label="More">${svgI('<circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/>')}</button></div></div>
   <div class="hstats"><div class="hring">${ring(sc.pct)}<em class="pword" aria-hidden="true"></em></div><button class="hlvl" data-a="xpinfo" aria-label="Level ${lvl.level}">${lvBadge(lvl)}${segBar(lvl,pend)}<small>${pend?"Counts tonight":`${lvl.left} more 80% day${lvl.left==1?"":"s"} to Level ${lvl.level+1}`}</small></button></div>
-  <div class="hlrow"><p class="hline">${dl||""}</p>${mascot()}</div>
+  <div class="hlrow"><p class="hline">${dl||""}</p></div>
   ${weekRings(L.me)}${!yv&&x.ci?ciCard():""}</section>
  ${waterCard(d,x)}
  ${countdownChip()}
@@ -3165,8 +3243,9 @@ const squadPage=()=>{const m=sunday(calDay()),o=other(),pa=dayScore("silas",calD
  const duel=(lbl,x,y)=>{const s=x+y||1;return `<div class="hh"><div class="lbl"><span style="color:var(--sil)">${x}</span><span>${lbl}</span><span style="color:var(--pre)">${y}</span></div><div class="bars"><i style="width:${x/s*100}%;background:var(--sil)"></i><i style="width:${y/s*100}%;background:var(--pre)"></i></div></div>`};
  const prs=p=>Object.entries(P_(p).prs||{}).sort((a,b)=>b[1].e-a[1].e).slice(0,6);
  const sent=ironFor(o),got=ironFor(L.me),td2=teamDays(calDay().slice(0,7));
+ const lead=pa>pb?"silas":pb>pa?"preston":null;
  return `<h1 class="ptitle">Squad</h1>
- ${vsBig()}
+ <div class="vs">${vsCard("silas",lead=="silas")}${vsCard("preston",lead=="preston")}</div>
  ${pingLine()}${oldVerNote()}
  <button class="btn wide momb" data-a="moments">${icon3d("camera","#FF5FA2",28)}Moments</button>
  ${feedCard()}
