@@ -67,7 +67,7 @@ async function dailyFor(who, rem, now, nowMs, items) {
   if (!n) return null;
 
   const ref = L.db().doc("nudgelog/" + who + "_" + now.date), snap = await ref.get(), log = snap.exists ? snap.data() : { sent: [] };
-  const sent = log.sent || [];
+  const sent = (log.sent || []).filter(s => !s.free);
   if (sent.length >= n) return null;
   // slot i is due at start + (i + 0.5) * length / n
   const len = win[1] - win[0], due = win[0] + Math.round((sent.length + 0.5) * len / n);
@@ -83,7 +83,7 @@ async function dailyFor(who, rem, now, nowMs, items) {
   // claim the slot first so two ticks can't both send it
   const ok = await L.db().runTransaction(async t => {
     const s = await t.get(ref), v = s.exists ? s.data() : { sent: [] };
-    if ((v.sent || []).length !== sent.length) return false;
+    if ((v.sent || []).filter(s => !s.free).length !== sent.length) return false;
     t.set(ref, { who, date: now.date, sent: (v.sent || []).concat([{ t: now.hm, key: pick.key, title: pick.title, at: nowMs }]) }, { merge: true });
     return true;
   });

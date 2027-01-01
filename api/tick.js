@@ -6,6 +6,7 @@
 const L = require("./_lib");
 const { pushDoc } = require("./push");
 const { dailyFor } = require("./daily");
+const { liveFor } = require("./live");
 
 const WINDOW = 15; // minutes: a reminder missed by a late tick still goes out if it's this fresh
 
@@ -88,6 +89,9 @@ async function runTick(nowDate = new Date()) {
     // 4. Daily pushes (3-6 a day, spaced out, written from live data).
     try { const dl = await dailyFor(who, rem, now, nowDate.getTime(), items); if (dl) (dl.held ? log.skipped : log.sent).push({ to: who, id: "daily:" + dl.key, held: dl.held, status: dl.status }); }
     catch (e) { log.skipped.push({ to: who, id: "daily", error: String(e.message || e).slice(0, 120) }); }
+    // 5. v30 live status pushes and water pace checkpoints.
+    try { for (const lv of await liveFor(who, rem, now, nowDate.getTime())) (lv.held ? log.skipped : log.sent).push({ to: who, id: "live:" + lv.key, held: lv.held }); }
+    catch (e) { log.skipped.push({ to: who, id: "live", error: String(e.message || e).slice(0, 120) }); }
   }
 
   // 1. Heartbeat last, so it also proves the whole run finished.
